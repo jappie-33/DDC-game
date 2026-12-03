@@ -15,7 +15,10 @@
       "Video_pattern_0": "",
       "clk_wiz_0": "",
       "rgb2dvi_0": "",
-      "xlconcat_0": ""
+      "xlconcat_0": "",
+      "CounterFrames_0": "",
+      "RandomSeedGenerator_0": "",
+      "RandomNumberGenerator_0": ""
     },
     "ports": {
       "iRst": {
@@ -166,9 +169,14 @@
           "boundary_crc": "0x0"
         },
         "ports": {
-          "iClk": {
+          "Clk": {
+            "type": "clk",
             "direction": "I",
             "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
               "FREQ_HZ": {
                 "value": "25000000",
                 "value_src": "ip_prop"
@@ -183,7 +191,8 @@
               }
             }
           },
-          "iRst": {
+          "Rst": {
+            "type": "rst",
             "direction": "I"
           },
           "i_CountH": {
@@ -194,6 +203,26 @@
           "i_CountV": {
             "direction": "I",
             "left": "9",
+            "right": "0"
+          },
+          "Color1": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "Color2": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "Color3": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "Color4": {
+            "direction": "I",
+            "left": "2",
             "right": "0"
           },
           "oRed": {
@@ -212,6 +241,9 @@
             "right": "0"
           },
           "oActive": {
+            "direction": "O"
+          },
+          "newFrame": {
             "direction": "O"
           }
         }
@@ -308,9 +340,209 @@
             "value": "24"
           }
         }
+      },
+      "CounterFrames_0": {
+        "vlnv": "xilinx.com:module_ref:CounterFrames:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_CounterFrames_0_0",
+        "xci_path": "ip\\design_1_CounterFrames_0_0\\design_1_CounterFrames_0_0.xci",
+        "inst_hier_path": "CounterFrames_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "CounterFrames",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "newFrame": {
+            "direction": "I"
+          },
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "XFramesPast": {
+            "direction": "O"
+          }
+        }
+      },
+      "RandomSeedGenerator_0": {
+        "vlnv": "xilinx.com:module_ref:RandomSeedGenerator:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_RandomSeedGenerator_0_0",
+        "xci_path": "ip\\design_1_RandomSeedGenerator_0_0\\design_1_RandomSeedGenerator_0_0.xci",
+        "inst_hier_path": "RandomSeedGenerator_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "RandomSeedGenerator",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "Button": {
+            "direction": "I"
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Seed": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        }
+      },
+      "RandomNumberGenerator_0": {
+        "vlnv": "xilinx.com:module_ref:RandomNumberGenerator:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_RandomNumberGenerator_0_0",
+        "xci_path": "ip\\design_1_RandomNumberGenerator_0_0\\design_1_RandomNumberGenerator_0_0.xci",
+        "inst_hier_path": "RandomNumberGenerator_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "RandomNumberGenerator",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "SeedChange": {
+            "direction": "I"
+          },
+          "seed": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "color1": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "color2": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "color3": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "color4": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          }
+        }
       }
     },
     "nets": {
+      "CounterFrames_0_XFramesPast": {
+        "ports": [
+          "CounterFrames_0/XFramesPast",
+          "RandomSeedGenerator_0/Button",
+          "RandomNumberGenerator_0/SeedChange"
+        ]
+      },
+      "RandomNumberGenerator_0_color1": {
+        "ports": [
+          "RandomNumberGenerator_0/color1",
+          "Video_pattern_0/Color1"
+        ]
+      },
+      "RandomNumberGenerator_0_color2": {
+        "ports": [
+          "RandomNumberGenerator_0/color2",
+          "Video_pattern_0/Color2"
+        ]
+      },
+      "RandomNumberGenerator_0_color3": {
+        "ports": [
+          "RandomNumberGenerator_0/color3",
+          "Video_pattern_0/Color3"
+        ]
+      },
+      "RandomNumberGenerator_0_color4": {
+        "ports": [
+          "RandomNumberGenerator_0/color4",
+          "Video_pattern_0/Color4"
+        ]
+      },
+      "RandomSeedGenerator_0_Seed": {
+        "ports": [
+          "RandomSeedGenerator_0/Seed",
+          "RandomNumberGenerator_0/seed"
+        ]
+      },
+      "Video_pattern_0_newFrame": {
+        "ports": [
+          "Video_pattern_0/newFrame",
+          "CounterFrames_0/newFrame"
+        ]
+      },
       "Video_pattern_0_oActive": {
         "ports": [
           "Video_pattern_0/oActive",
@@ -362,9 +594,12 @@
       "clk_wiz_0_clk_out1": {
         "ports": [
           "clk_wiz_0/clk_out1",
-          "rgb2dvi_0/PixelClk",
           "Video_timings_0/iClk",
-          "Video_pattern_0/iClk"
+          "rgb2dvi_0/PixelClk",
+          "RandomSeedGenerator_0/Clk",
+          "CounterFrames_0/Clk",
+          "RandomNumberGenerator_0/Clk",
+          "Video_pattern_0/Clk"
         ]
       },
       "clk_wiz_0_clk_out2": {
@@ -384,7 +619,9 @@
           "iRst",
           "rgb2dvi_0/aRst",
           "Video_timings_0/iRst",
-          "Video_pattern_0/iRst"
+          "RandomSeedGenerator_0/Rst",
+          "CounterFrames_0/Rst",
+          "Video_pattern_0/Rst"
         ]
       },
       "rgb2dvi_0_TMDS_Clk_n": {

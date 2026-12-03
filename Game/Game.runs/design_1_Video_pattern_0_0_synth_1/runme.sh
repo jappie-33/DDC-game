@@ -25,7 +25,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/Users/kuipe/vivado/Game/Game.runs/design_1_Video_pattern_0_0_synth_1'
+HD_PWD='C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/design_1_Video_pattern_0_0_synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

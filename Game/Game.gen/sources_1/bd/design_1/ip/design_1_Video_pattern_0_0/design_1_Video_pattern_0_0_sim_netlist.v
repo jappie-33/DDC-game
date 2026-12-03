@@ -2,10 +2,10 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
-// Date        : Wed Nov 18 20:27:38 2026
+// Date        : Thu Dec  3 16:36:25 2026
 // Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
-//               c:/Users/kuipe/vivado/Game/Game.gen/sources_1/bd/design_1/ip/design_1_Video_pattern_0_0/design_1_Video_pattern_0_0_sim_netlist.v
+//               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_Video_pattern_0_0/design_1_Video_pattern_0_0_sim_netlist.v
 // Design      : design_1_Video_pattern_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -17,542 +17,549 @@
 (* X_CORE_INFO = "Video_pattern,Vivado 2025.2.1" *) 
 (* NotValidForBitStream *)
 module design_1_Video_pattern_0_0
-   (iClk,
-    iRst,
+   (Clk,
+    Rst,
     i_CountH,
     i_CountV,
+    Color1,
+    Color2,
+    Color3,
+    Color4,
     oRed,
     oBlue,
     oGreen,
-    oActive);
-  input iClk;
-  input iRst;
+    oActive,
+    newFrame);
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 Clk CLK" *) (* X_INTERFACE_MODE = "slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME Clk, ASSOCIATED_RESET Rst, FREQ_HZ 25000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN /clk_wiz_0_clk_out1, INSERT_VIP 0" *) input Clk;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 Rst RST" *) (* X_INTERFACE_MODE = "slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME Rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input Rst;
   input [9:0]i_CountH;
   input [9:0]i_CountV;
+  input [2:0]Color1;
+  input [2:0]Color2;
+  input [2:0]Color3;
+  input [2:0]Color4;
   output [7:0]oRed;
   output [7:0]oBlue;
   output [7:0]oGreen;
   output oActive;
+  output newFrame;
 
-  wire \<const0> ;
+  wire Clk;
+  wire [2:0]Color1;
+  wire [2:0]Color2;
+  wire [2:0]Color3;
+  wire [2:0]Color4;
   wire [9:0]i_CountH;
   wire [9:0]i_CountV;
+  wire newFrame;
+  wire newFrame_INST_0_i_1_n_0;
+  wire newFrame_INST_0_i_2_n_0;
+  wire newFrame_INST_0_i_3_n_0;
+  wire newFrame_INST_0_i_4_n_0;
   wire oActive;
-  wire oActive_INST_0_i_1_n_0;
-  wire [7:0]\^oBlue ;
-  wire \oBlue[4]_INST_0_i_1_n_0 ;
-  wire [5:2]\^oGreen ;
-  wire \oGreen[7]_INST_0_i_10_n_0 ;
-  wire \oGreen[7]_INST_0_i_11_n_0 ;
-  wire \oGreen[7]_INST_0_i_12_n_0 ;
-  wire \oGreen[7]_INST_0_i_13_n_0 ;
-  wire \oGreen[7]_INST_0_i_14_n_0 ;
-  wire \oGreen[7]_INST_0_i_15_n_0 ;
-  wire \oGreen[7]_INST_0_i_16_n_0 ;
-  wire \oGreen[7]_INST_0_i_17_n_0 ;
-  wire \oGreen[7]_INST_0_i_18_n_0 ;
-  wire \oGreen[7]_INST_0_i_19_n_0 ;
-  wire \oGreen[7]_INST_0_i_1_n_0 ;
-  wire \oGreen[7]_INST_0_i_20_n_0 ;
-  wire \oGreen[7]_INST_0_i_21_n_0 ;
-  wire \oGreen[7]_INST_0_i_22_n_0 ;
-  wire \oGreen[7]_INST_0_i_23_n_0 ;
-  wire \oGreen[7]_INST_0_i_24_n_0 ;
-  wire \oGreen[7]_INST_0_i_25_n_0 ;
-  wire \oGreen[7]_INST_0_i_26_n_0 ;
-  wire \oGreen[7]_INST_0_i_27_n_0 ;
-  wire \oGreen[7]_INST_0_i_28_n_0 ;
-  wire \oGreen[7]_INST_0_i_29_n_0 ;
-  wire \oGreen[7]_INST_0_i_2_n_0 ;
-  wire \oGreen[7]_INST_0_i_30_n_0 ;
-  wire \oGreen[7]_INST_0_i_31_n_0 ;
-  wire \oGreen[7]_INST_0_i_3_n_0 ;
-  wire \oGreen[7]_INST_0_i_4_n_0 ;
-  wire \oGreen[7]_INST_0_i_5_n_0 ;
-  wire \oGreen[7]_INST_0_i_6_n_0 ;
-  wire \oGreen[7]_INST_0_i_7_n_0 ;
-  wire \oGreen[7]_INST_0_i_8_n_0 ;
-  wire \oGreen[7]_INST_0_i_9_n_0 ;
-  wire [7:1]\^oRed ;
-  wire \oRed[4]_INST_0_i_1_n_0 ;
-  wire \oRed[5]_INST_0_i_1_n_0 ;
-  wire \oRed[5]_INST_0_i_2_n_0 ;
+  wire [6:6]\^oBlue ;
+  wire [7:5]\^oGreen ;
+  wire [6:6]\^oRed ;
 
-  assign oBlue[7] = \^oBlue [7];
-  assign oBlue[6] = \<const0> ;
-  assign oBlue[5:4] = \^oBlue [5:4];
-  assign oBlue[3] = \<const0> ;
-  assign oBlue[2] = \<const0> ;
-  assign oBlue[1:0] = \^oBlue [1:0];
-  assign oGreen[7] = \^oRed [7];
-  assign oGreen[6] = \^oRed [3];
-  assign oGreen[5:2] = \^oGreen [5:2];
-  assign oGreen[1] = \^oRed [1];
-  assign oGreen[0] = \^oRed [1];
-  assign oRed[7] = \^oRed [7];
-  assign oRed[6] = \^oGreen [2];
-  assign oRed[5:3] = \^oRed [5:3];
-  assign oRed[2] = \^oGreen [2];
-  assign oRed[1] = \^oRed [1];
-  assign oRed[0] = \^oRed [1];
-  GND GND
-       (.G(\<const0> ));
-  LUT4 #(
-    .INIT(16'h001F)) 
-    oActive_INST_0
-       (.I0(i_CountH[8]),
-        .I1(i_CountH[7]),
-        .I2(i_CountH[9]),
-        .I3(oActive_INST_0_i_1_n_0),
-        .O(oActive));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
-  LUT5 #(
-    .INIT(32'hEAAAAAAA)) 
-    oActive_INST_0_i_1
-       (.I0(i_CountV[9]),
-        .I1(i_CountV[5]),
-        .I2(i_CountV[6]),
-        .I3(i_CountV[8]),
-        .I4(i_CountV[7]),
-        .O(oActive_INST_0_i_1_n_0));
-  LUT6 #(
-    .INIT(64'h0000100000000000)) 
-    \oBlue[0]_INST_0 
-       (.I0(\oRed[5]_INST_0_i_1_n_0 ),
-        .I1(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_2_n_0 ),
-        .I3(oActive),
-        .I4(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I5(\oRed[4]_INST_0_i_1_n_0 ),
-        .O(\^oBlue [0]));
-  LUT6 #(
-    .INIT(64'h0000000000E00000)) 
-    \oBlue[1]_INST_0 
-       (.I0(\oRed[5]_INST_0_i_1_n_0 ),
-        .I1(\oBlue[4]_INST_0_i_1_n_0 ),
-        .I2(oActive),
-        .I3(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_2_n_0 ),
-        .I5(\oGreen[7]_INST_0_i_1_n_0 ),
-        .O(\^oBlue [1]));
-  LUT6 #(
-    .INIT(64'hF0FEF0F000000000)) 
-    \oBlue[4]_INST_0 
-       (.I0(\oBlue[4]_INST_0_i_1_n_0 ),
-        .I1(\oRed[5]_INST_0_i_1_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_2_n_0 ),
-        .I5(oActive),
-        .O(\^oBlue [4]));
-  LUT6 #(
-    .INIT(64'h5554555450505554)) 
-    \oBlue[4]_INST_0_i_1 
-       (.I0(\oGreen[7]_INST_0_i_19_n_0 ),
-        .I1(i_CountH[8]),
-        .I2(i_CountH[9]),
-        .I3(i_CountH[7]),
-        .I4(\oGreen[7]_INST_0_i_22_n_0 ),
-        .I5(i_CountH[0]),
-        .O(\oBlue[4]_INST_0_i_1_n_0 ));
-  LUT4 #(
-    .INIT(16'hAA08)) 
-    \oBlue[5]_INST_0 
-       (.I0(oActive),
-        .I1(\oGreen[7]_INST_0_i_2_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_3_n_0 ),
-        .O(\^oBlue [5]));
-  LUT5 #(
-    .INIT(32'h00000002)) 
-    \oBlue[7]_INST_0 
-       (.I0(\oGreen[7]_INST_0_i_5_n_0 ),
-        .I1(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I2(\oRed[4]_INST_0_i_1_n_0 ),
-        .I3(\oRed[5]_INST_0_i_1_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_1_n_0 ),
-        .O(\^oBlue [7]));
-  LUT6 #(
-    .INIT(64'h0000FF000000FD00)) 
-    \oGreen[0]_INST_0 
-       (.I0(\oGreen[7]_INST_0_i_2_n_0 ),
-        .I1(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I2(\oRed[5]_INST_0_i_1_n_0 ),
-        .I3(oActive),
-        .I4(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I5(\oRed[4]_INST_0_i_1_n_0 ),
-        .O(\^oRed [1]));
-  LUT4 #(
-    .INIT(16'h0D00)) 
-    \oGreen[2]_INST_0 
-       (.I0(\oGreen[7]_INST_0_i_2_n_0 ),
-        .I1(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I3(oActive),
-        .O(\^oGreen [2]));
-  LUT4 #(
-    .INIT(16'hCC04)) 
-    \oGreen[3]_INST_0 
-       (.I0(\oGreen[7]_INST_0_i_2_n_0 ),
-        .I1(oActive),
-        .I2(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_3_n_0 ),
-        .O(\^oGreen [3]));
-  LUT3 #(
-    .INIT(8'hA8)) 
-    \oGreen[4]_INST_0 
-       (.I0(oActive),
-        .I1(\oRed[4]_INST_0_i_1_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_1_n_0 ),
-        .O(\^oGreen [4]));
-  LUT3 #(
-    .INIT(8'h02)) 
-    \oGreen[5]_INST_0 
-       (.I0(oActive),
-        .I1(\oRed[5]_INST_0_i_1_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_1_n_0 ),
-        .O(\^oGreen [5]));
-  LUT5 #(
-    .INIT(32'h0A080A0A)) 
-    \oGreen[6]_INST_0 
-       (.I0(oActive),
-        .I1(\oRed[5]_INST_0_i_1_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_2_n_0 ),
-        .O(\^oRed [3]));
-  LUT6 #(
-    .INIT(64'h008A00FF008A008A)) 
-    \oGreen[7]_INST_0 
-       (.I0(oActive),
-        .I1(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_2_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_4_n_0 ),
-        .I5(\oGreen[7]_INST_0_i_5_n_0 ),
-        .O(\^oRed [7]));
-  LUT6 #(
-    .INIT(64'h00000000C500C5C5)) 
-    \oGreen[7]_INST_0_i_1 
-       (.I0(\oGreen[7]_INST_0_i_6_n_0 ),
-        .I1(\oGreen[7]_INST_0_i_7_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_8_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_9_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_10_n_0 ),
-        .I5(\oGreen[7]_INST_0_i_11_n_0 ),
-        .O(\oGreen[7]_INST_0_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair7" *) 
-  LUT4 #(
-    .INIT(16'h7FFF)) 
-    \oGreen[7]_INST_0_i_10 
-       (.I0(i_CountH[4]),
-        .I1(i_CountH[6]),
-        .I2(i_CountH[5]),
-        .I3(i_CountH[3]),
-        .O(\oGreen[7]_INST_0_i_10_n_0 ));
-  LUT6 #(
-    .INIT(64'h88888880AAAAAAAA)) 
-    \oGreen[7]_INST_0_i_11 
-       (.I0(i_CountH[9]),
-        .I1(i_CountH[3]),
-        .I2(i_CountH[2]),
-        .I3(i_CountH[1]),
-        .I4(i_CountH[0]),
-        .I5(\oGreen[7]_INST_0_i_13_n_0 ),
-        .O(\oGreen[7]_INST_0_i_11_n_0 ));
-  LUT6 #(
-    .INIT(64'hA0A0A0A003030330)) 
-    \oGreen[7]_INST_0_i_12 
-       (.I0(\oGreen[7]_INST_0_i_24_n_0 ),
-        .I1(\oGreen[7]_INST_0_i_25_n_0 ),
-        .I2(i_CountH[2]),
-        .I3(i_CountH[1]),
-        .I4(i_CountH[0]),
-        .I5(i_CountH[3]),
-        .O(\oGreen[7]_INST_0_i_12_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
-  LUT5 #(
-    .INIT(32'h00000001)) 
-    \oGreen[7]_INST_0_i_13 
-       (.I0(i_CountH[7]),
-        .I1(i_CountH[8]),
-        .I2(i_CountH[6]),
-        .I3(i_CountH[4]),
-        .I4(i_CountH[5]),
-        .O(\oGreen[7]_INST_0_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
-  LUT4 #(
-    .INIT(16'hFECC)) 
-    \oGreen[7]_INST_0_i_14 
-       (.I0(i_CountH[1]),
-        .I1(i_CountH[3]),
-        .I2(i_CountH[0]),
-        .I3(i_CountH[2]),
-        .O(\oGreen[7]_INST_0_i_14_n_0 ));
-  LUT6 #(
-    .INIT(64'h57577777D7575757)) 
-    \oGreen[7]_INST_0_i_15 
-       (.I0(\oGreen[7]_INST_0_i_8_n_0 ),
-        .I1(i_CountV[6]),
-        .I2(i_CountV[5]),
-        .I3(\oGreen[7]_INST_0_i_26_n_0 ),
-        .I4(i_CountV[4]),
-        .I5(\oGreen[7]_INST_0_i_27_n_0 ),
-        .O(\oGreen[7]_INST_0_i_15_n_0 ));
-  LUT6 #(
-    .INIT(64'h000000007FFFFFFF)) 
-    \oGreen[7]_INST_0_i_16 
-       (.I0(i_CountH[2]),
-        .I1(i_CountH[4]),
-        .I2(i_CountH[6]),
-        .I3(i_CountH[5]),
-        .I4(i_CountH[3]),
-        .I5(\oGreen[7]_INST_0_i_9_n_0 ),
-        .O(\oGreen[7]_INST_0_i_16_n_0 ));
+  assign oBlue[7] = \^oBlue [6];
+  assign oBlue[6] = \^oBlue [6];
+  assign oBlue[5] = \^oBlue [6];
+  assign oBlue[4] = \^oBlue [6];
+  assign oBlue[3] = \^oBlue [6];
+  assign oBlue[2] = \^oBlue [6];
+  assign oBlue[1] = \^oBlue [6];
+  assign oBlue[0] = \^oBlue [6];
+  assign oGreen[7] = \^oGreen [7];
+  assign oGreen[6] = \^oGreen [5];
+  assign oGreen[5] = \^oGreen [5];
+  assign oGreen[4] = \^oGreen [5];
+  assign oGreen[3] = \^oGreen [5];
+  assign oGreen[2] = \^oGreen [5];
+  assign oGreen[1] = \^oGreen [5];
+  assign oGreen[0] = \^oGreen [5];
+  assign oRed[7] = \^oRed [6];
+  assign oRed[6] = \^oRed [6];
+  assign oRed[5] = \^oRed [6];
+  assign oRed[4] = \^oRed [6];
+  assign oRed[3] = \^oRed [6];
+  assign oRed[2] = \^oRed [6];
+  assign oRed[1] = \^oRed [6];
+  assign oRed[0] = \^oRed [6];
+  design_1_Video_pattern_0_0_Video_pattern inst
+       (.Clk(Clk),
+        .Color1(Color1),
+        .Color2(Color2),
+        .Color3(Color3),
+        .Color4(Color4),
+        .i_CountH(i_CountH),
+        .i_CountH_9_sp_1(oActive),
+        .i_CountV(i_CountV),
+        .oBlue(\^oBlue ),
+        .oGreen({\^oGreen [7],\^oGreen [5]}),
+        .oRed(\^oRed ));
   LUT6 #(
     .INIT(64'h0000000000000001)) 
-    \oGreen[7]_INST_0_i_17 
-       (.I0(i_CountH[2]),
-        .I1(i_CountH[4]),
-        .I2(i_CountH[8]),
-        .I3(i_CountH[6]),
-        .I4(i_CountH[9]),
-        .I5(i_CountH[0]),
-        .O(\oGreen[7]_INST_0_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
-  LUT4 #(
-    .INIT(16'h0001)) 
-    \oGreen[7]_INST_0_i_18 
-       (.I0(i_CountH[3]),
-        .I1(i_CountH[0]),
+    newFrame_INST_0
+       (.I0(newFrame_INST_0_i_1_n_0),
+        .I1(i_CountH[8]),
         .I2(i_CountH[9]),
-        .I3(i_CountH[5]),
-        .O(\oGreen[7]_INST_0_i_18_n_0 ));
-  LUT6 #(
-    .INIT(64'hBBBBBBBBBBBABABA)) 
-    \oGreen[7]_INST_0_i_19 
-       (.I0(i_CountH[9]),
-        .I1(\oGreen[7]_INST_0_i_28_n_0 ),
-        .I2(i_CountH[5]),
-        .I3(i_CountH[2]),
-        .I4(i_CountH[1]),
-        .I5(i_CountH[3]),
-        .O(\oGreen[7]_INST_0_i_19_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+        .I3(newFrame_INST_0_i_2_n_0),
+        .I4(i_CountV[8]),
+        .I5(i_CountV[9]),
+        .O(newFrame));
   LUT5 #(
-    .INIT(32'hFFF7FFFF)) 
-    \oGreen[7]_INST_0_i_2 
-       (.I0(i_CountH[8]),
-        .I1(i_CountV[5]),
-        .I2(i_CountH[7]),
-        .I3(i_CountH[9]),
-        .I4(\oGreen[7]_INST_0_i_12_n_0 ),
-        .O(\oGreen[7]_INST_0_i_2_n_0 ));
-  LUT6 #(
-    .INIT(64'h0000000057770000)) 
-    \oGreen[7]_INST_0_i_20 
+    .INIT(32'hFFFFFFFE)) 
+    newFrame_INST_0_i_1
        (.I0(i_CountH[5]),
         .I1(i_CountH[4]),
-        .I2(\oGreen[7]_INST_0_i_29_n_0 ),
-        .I3(i_CountH[3]),
-        .I4(\oGreen[7]_INST_0_i_30_n_0 ),
-        .I5(i_CountH[9]),
-        .O(\oGreen[7]_INST_0_i_20_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFFFFFF0000BFFF)) 
-    \oGreen[7]_INST_0_i_21 
-       (.I0(i_CountH[3]),
-        .I1(i_CountH[2]),
-        .I2(i_CountH[6]),
-        .I3(i_CountH[8]),
-        .I4(i_CountH[5]),
-        .I5(\oGreen[7]_INST_0_i_31_n_0 ),
-        .O(\oGreen[7]_INST_0_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+        .I2(i_CountH[7]),
+        .I3(i_CountH[6]),
+        .I4(newFrame_INST_0_i_3_n_0),
+        .O(newFrame_INST_0_i_1_n_0));
+  LUT5 #(
+    .INIT(32'hFFFFFFFE)) 
+    newFrame_INST_0_i_2
+       (.I0(i_CountV[5]),
+        .I1(i_CountV[4]),
+        .I2(i_CountV[7]),
+        .I3(i_CountV[6]),
+        .I4(newFrame_INST_0_i_4_n_0),
+        .O(newFrame_INST_0_i_2_n_0));
   LUT4 #(
-    .INIT(16'h0001)) 
-    \oGreen[7]_INST_0_i_22 
-       (.I0(i_CountH[6]),
+    .INIT(16'hFFEF)) 
+    newFrame_INST_0_i_3
+       (.I0(i_CountH[2]),
+        .I1(i_CountH[3]),
+        .I2(i_CountH[0]),
+        .I3(i_CountH[1]),
+        .O(newFrame_INST_0_i_3_n_0));
+  LUT4 #(
+    .INIT(16'hFFEF)) 
+    newFrame_INST_0_i_4
+       (.I0(i_CountV[2]),
+        .I1(i_CountV[3]),
+        .I2(i_CountV[0]),
+        .I3(i_CountV[1]),
+        .O(newFrame_INST_0_i_4_n_0));
+endmodule
+
+(* ORIG_REF_NAME = "Video_pattern" *) 
+module design_1_Video_pattern_0_0_Video_pattern
+   (oRed,
+    oGreen,
+    oBlue,
+    i_CountH_9_sp_1,
+    Clk,
+    Color4,
+    i_CountV,
+    i_CountH,
+    Color3,
+    Color2,
+    Color1);
+  output [0:0]oRed;
+  output [1:0]oGreen;
+  output [0:0]oBlue;
+  output i_CountH_9_sp_1;
+  input Clk;
+  input [2:0]Color4;
+  input [9:0]i_CountV;
+  input [9:0]i_CountH;
+  input [2:0]Color3;
+  input [2:0]Color2;
+  input [2:0]Color1;
+
+  wire Clk;
+  wire [2:0]Color1;
+  wire [2:0]Color2;
+  wire [2:0]Color3;
+  wire [2:0]Color4;
+  wire [23:7]data1;
+  wire [23:7]data2;
+  wire [23:7]data3;
+  wire [9:0]i_CountH;
+  wire i_CountH_9_sn_1;
+  wire [9:0]i_CountV;
+  wire inSquare3__2;
+  wire inSquare402_in;
+  wire inSquare40__7;
+  wire oActive_INST_0_i_1_n_0;
+  wire [0:0]oBlue;
+  wire [1:0]oGreen;
+  wire [0:0]oRed;
+  wire [7:7]rgb;
+  wire \rgb[14]_i_1_n_0 ;
+  wire \rgb[14]_i_2_n_0 ;
+  wire \rgb[14]_i_3_n_0 ;
+  wire \rgb[14]_i_4_n_0 ;
+  wire \rgb[14]_i_5_n_0 ;
+  wire \rgb[14]_i_6_n_0 ;
+  wire \rgb[15]_i_1_n_0 ;
+  wire \rgb[15]_i_2_n_0 ;
+  wire \rgb[15]_i_3_n_0 ;
+  wire \rgb[23]_i_12_n_0 ;
+  wire \rgb[23]_i_13_n_0 ;
+  wire \rgb[23]_i_14_n_0 ;
+  wire \rgb[23]_i_15_n_0 ;
+  wire \rgb[23]_i_1_n_0 ;
+  wire \rgb[23]_i_2_n_0 ;
+  wire \rgb[23]_i_3_n_0 ;
+  wire \rgb[23]_i_4_n_0 ;
+  wire \rgb[7]_i_1_n_0 ;
+  wire \rgb[7]_i_2_n_0 ;
+  wire \rgb[7]_i_3_n_0 ;
+  wire [23:23]rgb__0;
+
+  assign i_CountH_9_sp_1 = i_CountH_9_sn_1;
+  LUT4 #(
+    .INIT(16'h5700)) 
+    oActive_INST_0
+       (.I0(i_CountH[9]),
         .I1(i_CountH[8]),
-        .I2(i_CountH[4]),
-        .I3(i_CountH[2]),
-        .O(\oGreen[7]_INST_0_i_22_n_0 ));
+        .I2(i_CountH[7]),
+        .I3(oActive_INST_0_i_1_n_0),
+        .O(i_CountH_9_sn_1));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT5 #(
+    .INIT(32'h15555555)) 
+    oActive_INST_0_i_1
+       (.I0(i_CountV[9]),
+        .I1(i_CountV[7]),
+        .I2(i_CountV[8]),
+        .I3(i_CountV[5]),
+        .I4(i_CountV[6]),
+        .O(oActive_INST_0_i_1_n_0));
   LUT6 #(
-    .INIT(64'hFFFFFFFEFFFEFFFE)) 
-    \oGreen[7]_INST_0_i_23 
-       (.I0(i_CountV[8]),
-        .I1(i_CountV[9]),
-        .I2(i_CountV[3]),
-        .I3(i_CountV[4]),
-        .I4(i_CountV[1]),
-        .I5(i_CountV[0]),
-        .O(\oGreen[7]_INST_0_i_23_n_0 ));
+    .INIT(64'h00000000EEE22222)) 
+    \rgb[14]_i_1 
+       (.I0(oGreen[0]),
+        .I1(\rgb[23]_i_2_n_0 ),
+        .I2(\rgb[14]_i_2_n_0 ),
+        .I3(\rgb[14]_i_3_n_0 ),
+        .I4(i_CountH_9_sn_1),
+        .I5(rgb__0),
+        .O(\rgb[14]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000BB88B8B8B8B8)) 
+    \rgb[14]_i_2 
+       (.I0(\rgb[14]_i_4_n_0 ),
+        .I1(inSquare3__2),
+        .I2(\rgb[14]_i_5_n_0 ),
+        .I3(\rgb[14]_i_6_n_0 ),
+        .I4(inSquare402_in),
+        .I5(inSquare40__7),
+        .O(\rgb[14]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  LUT5 #(
+    .INIT(32'hD3000000)) 
+    \rgb[14]_i_3 
+       (.I0(Color4[2]),
+        .I1(Color4[1]),
+        .I2(Color4[0]),
+        .I3(inSquare402_in),
+        .I4(inSquare40__7),
+        .O(\rgb[14]_i_3_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  LUT3 #(
+    .INIT(8'hA6)) 
+    \rgb[14]_i_4 
+       (.I0(Color3[0]),
+        .I1(Color3[2]),
+        .I2(Color3[1]),
+        .O(\rgb[14]_i_4_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  LUT3 #(
+    .INIT(8'hA6)) 
+    \rgb[14]_i_5 
+       (.I0(Color1[0]),
+        .I1(Color1[2]),
+        .I2(Color1[1]),
+        .O(\rgb[14]_i_5_n_0 ));
   (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT3 #(
-    .INIT(8'h01)) 
-    \oGreen[7]_INST_0_i_24 
-       (.I0(i_CountH[5]),
-        .I1(i_CountH[4]),
-        .I2(i_CountH[6]),
-        .O(\oGreen[7]_INST_0_i_24_n_0 ));
-  LUT3 #(
-    .INIT(8'h7F)) 
-    \oGreen[7]_INST_0_i_25 
-       (.I0(i_CountH[5]),
-        .I1(i_CountH[6]),
-        .I2(i_CountH[4]),
-        .O(\oGreen[7]_INST_0_i_25_n_0 ));
-  LUT2 #(
-    .INIT(4'h8)) 
-    \oGreen[7]_INST_0_i_26 
-       (.I0(i_CountV[1]),
-        .I1(i_CountV[0]),
-        .O(\oGreen[7]_INST_0_i_26_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
-  LUT2 #(
-    .INIT(4'h7)) 
-    \oGreen[7]_INST_0_i_27 
-       (.I0(i_CountV[3]),
-        .I1(i_CountV[2]),
-        .O(\oGreen[7]_INST_0_i_27_n_0 ));
+    .INIT(8'hA6)) 
+    \rgb[14]_i_6 
+       (.I0(Color2[0]),
+        .I1(Color2[2]),
+        .I2(Color2[1]),
+        .O(\rgb[14]_i_6_n_0 ));
+  LUT6 #(
+    .INIT(64'h00000000EEE22222)) 
+    \rgb[15]_i_1 
+       (.I0(oGreen[1]),
+        .I1(\rgb[23]_i_2_n_0 ),
+        .I2(\rgb[15]_i_2_n_0 ),
+        .I3(\rgb[15]_i_3_n_0 ),
+        .I4(i_CountH_9_sn_1),
+        .I5(rgb__0),
+        .O(\rgb[15]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000BB88B8B8B8B8)) 
+    \rgb[15]_i_2 
+       (.I0(data1[15]),
+        .I1(inSquare3__2),
+        .I2(data3[15]),
+        .I3(data2[15]),
+        .I4(inSquare402_in),
+        .I5(inSquare40__7),
+        .O(\rgb[15]_i_2_n_0 ));
   (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT5 #(
-    .INIT(32'h1FFFFFFF)) 
-    \oGreen[7]_INST_0_i_28 
-       (.I0(i_CountH[5]),
-        .I1(i_CountH[4]),
-        .I2(i_CountH[7]),
-        .I3(i_CountH[8]),
-        .I4(i_CountH[6]),
-        .O(\oGreen[7]_INST_0_i_28_n_0 ));
+    .INIT(32'hDB000000)) 
+    \rgb[15]_i_3 
+       (.I0(Color4[2]),
+        .I1(Color4[1]),
+        .I2(Color4[0]),
+        .I3(inSquare402_in),
+        .I4(inSquare40__7),
+        .O(\rgb[15]_i_3_n_0 ));
   (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  LUT3 #(
+    .INIT(8'hBC)) 
+    \rgb[15]_i_4 
+       (.I0(Color3[1]),
+        .I1(Color3[2]),
+        .I2(Color3[0]),
+        .O(data1[15]));
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  LUT3 #(
+    .INIT(8'hBC)) 
+    \rgb[15]_i_5 
+       (.I0(Color1[1]),
+        .I1(Color1[2]),
+        .I2(Color1[0]),
+        .O(data3[15]));
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  LUT3 #(
+    .INIT(8'hBC)) 
+    \rgb[15]_i_6 
+       (.I0(Color2[1]),
+        .I1(Color2[2]),
+        .I2(Color2[0]),
+        .O(data2[15]));
+  LUT6 #(
+    .INIT(64'hFFFFFFFFEEE22222)) 
+    \rgb[23]_i_1 
+       (.I0(oRed),
+        .I1(\rgb[23]_i_2_n_0 ),
+        .I2(\rgb[23]_i_3_n_0 ),
+        .I3(\rgb[23]_i_4_n_0 ),
+        .I4(i_CountH_9_sn_1),
+        .I5(rgb__0),
+        .O(\rgb[23]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  LUT3 #(
+    .INIT(8'hE9)) 
+    \rgb[23]_i_10 
+       (.I0(Color1[0]),
+        .I1(Color1[1]),
+        .I2(Color1[2]),
+        .O(data3[23]));
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
+  LUT3 #(
+    .INIT(8'hE9)) 
+    \rgb[23]_i_11 
+       (.I0(Color2[0]),
+        .I1(Color2[1]),
+        .I2(Color2[2]),
+        .O(data2[23]));
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  LUT4 #(
+    .INIT(16'h001F)) 
+    \rgb[23]_i_12 
+       (.I0(i_CountH[7]),
+        .I1(i_CountH[6]),
+        .I2(i_CountH[8]),
+        .I3(i_CountH[9]),
+        .O(\rgb[23]_i_12_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT2 #(
-    .INIT(4'hE)) 
-    \oGreen[7]_INST_0_i_29 
+    .INIT(4'h7)) 
+    \rgb[23]_i_13 
+       (.I0(i_CountV[5]),
+        .I1(i_CountV[6]),
+        .O(\rgb[23]_i_13_n_0 ));
+  LUT5 #(
+    .INIT(32'h55555557)) 
+    \rgb[23]_i_14 
+       (.I0(i_CountV[7]),
+        .I1(i_CountV[3]),
+        .I2(i_CountV[0]),
+        .I3(i_CountV[1]),
+        .I4(i_CountV[2]),
+        .O(\rgb[23]_i_14_n_0 ));
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+    \rgb[23]_i_15 
        (.I0(i_CountH[2]),
         .I1(i_CountH[1]),
-        .O(\oGreen[7]_INST_0_i_29_n_0 ));
-  LUT5 #(
-    .INIT(32'h0000005D)) 
-    \oGreen[7]_INST_0_i_3 
-       (.I0(i_CountH[9]),
-        .I1(\oGreen[7]_INST_0_i_13_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_14_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_15_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_16_n_0 ),
-        .O(\oGreen[7]_INST_0_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
-  LUT2 #(
-    .INIT(4'h1)) 
-    \oGreen[7]_INST_0_i_30 
-       (.I0(i_CountH[8]),
-        .I1(i_CountH[6]),
-        .O(\oGreen[7]_INST_0_i_30_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFF1FFF)) 
-    \oGreen[7]_INST_0_i_31 
-       (.I0(i_CountH[5]),
-        .I1(i_CountH[4]),
-        .I2(i_CountH[1]),
-        .I3(i_CountH[7]),
-        .I4(i_CountH[0]),
-        .I5(i_CountH[9]),
-        .O(\oGreen[7]_INST_0_i_31_n_0 ));
-  LUT5 #(
-    .INIT(32'hFFFF35FF)) 
-    \oGreen[7]_INST_0_i_4 
-       (.I0(\oGreen[7]_INST_0_i_17_n_0 ),
-        .I1(\oGreen[7]_INST_0_i_18_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_19_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_9_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_20_n_0 ),
-        .O(\oGreen[7]_INST_0_i_4_n_0 ));
-  LUT5 #(
-    .INIT(32'h22020202)) 
-    \oGreen[7]_INST_0_i_5 
-       (.I0(oActive),
-        .I1(\oGreen[7]_INST_0_i_21_n_0 ),
         .I2(i_CountH[5]),
-        .I3(\oGreen[7]_INST_0_i_22_n_0 ),
+        .I3(i_CountH[0]),
         .I4(i_CountH[3]),
-        .O(\oGreen[7]_INST_0_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+        .I5(i_CountH[4]),
+        .O(\rgb[23]_i_15_n_0 ));
   LUT4 #(
-    .INIT(16'hFFFE)) 
-    \oGreen[7]_INST_0_i_6 
-       (.I0(\oGreen[7]_INST_0_i_23_n_0 ),
-        .I1(i_CountV[5]),
-        .I2(i_CountV[6]),
-        .I3(i_CountV[2]),
-        .O(\oGreen[7]_INST_0_i_6_n_0 ));
-  LUT4 #(
-    .INIT(16'hFEAA)) 
-    \oGreen[7]_INST_0_i_7 
-       (.I0(i_CountV[6]),
-        .I1(i_CountV[3]),
-        .I2(i_CountV[4]),
-        .I3(i_CountV[5]),
-        .O(\oGreen[7]_INST_0_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
-  LUT3 #(
-    .INIT(8'h01)) 
-    \oGreen[7]_INST_0_i_8 
-       (.I0(i_CountV[7]),
-        .I1(i_CountV[8]),
-        .I2(i_CountV[9]),
-        .O(\oGreen[7]_INST_0_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
-  LUT3 #(
-    .INIT(8'hFE)) 
-    \oGreen[7]_INST_0_i_9 
-       (.I0(i_CountH[8]),
-        .I1(i_CountH[9]),
-        .I2(i_CountH[7]),
-        .O(\oGreen[7]_INST_0_i_9_n_0 ));
+    .INIT(16'hFBFF)) 
+    \rgb[23]_i_2 
+       (.I0(inSquare3__2),
+        .I1(inSquare402_in),
+        .I2(inSquare40__7),
+        .I3(i_CountH_9_sn_1),
+        .O(\rgb[23]_i_2_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000BB88B8B8B8B8)) 
+    \rgb[23]_i_3 
+       (.I0(data1[23]),
+        .I1(inSquare3__2),
+        .I2(data3[23]),
+        .I3(data2[23]),
+        .I4(inSquare402_in),
+        .I5(inSquare40__7),
+        .O(\rgb[23]_i_3_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT5 #(
-    .INIT(32'hFFFE0000)) 
-    \oRed[4]_INST_0 
-       (.I0(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I1(\oRed[4]_INST_0_i_1_n_0 ),
-        .I2(\oRed[5]_INST_0_i_1_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I4(oActive),
-        .O(\^oRed [4]));
+    .INIT(32'hE9000000)) 
+    \rgb[23]_i_4 
+       (.I0(Color4[0]),
+        .I1(Color4[1]),
+        .I2(Color4[2]),
+        .I3(inSquare402_in),
+        .I4(inSquare40__7),
+        .O(\rgb[23]_i_4_n_0 ));
   LUT6 #(
-    .INIT(64'h000000000000EF00)) 
-    \oRed[4]_INST_0_i_1 
-       (.I0(i_CountH[0]),
-        .I1(i_CountH[9]),
-        .I2(\oGreen[7]_INST_0_i_22_n_0 ),
-        .I3(\oGreen[7]_INST_0_i_9_n_0 ),
-        .I4(\oGreen[7]_INST_0_i_19_n_0 ),
-        .I5(\oGreen[7]_INST_0_i_20_n_0 ),
-        .O(\oRed[4]_INST_0_i_1_n_0 ));
-  LUT4 #(
-    .INIT(16'h4044)) 
-    \oRed[5]_INST_0 
-       (.I0(\oGreen[7]_INST_0_i_3_n_0 ),
-        .I1(oActive),
-        .I2(\oGreen[7]_INST_0_i_1_n_0 ),
-        .I3(\oRed[5]_INST_0_i_1_n_0 ),
-        .O(\^oRed [5]));
+    .INIT(64'h0002000000000000)) 
+    \rgb[23]_i_5 
+       (.I0(i_CountH_9_sn_1),
+        .I1(Color4[2]),
+        .I2(Color4[0]),
+        .I3(Color4[1]),
+        .I4(inSquare402_in),
+        .I5(inSquare40__7),
+        .O(rgb__0));
   LUT6 #(
-    .INIT(64'hFBFBFBBBFBFBFBFB)) 
-    \oRed[5]_INST_0_i_1 
-       (.I0(\oGreen[7]_INST_0_i_20_n_0 ),
-        .I1(\oGreen[7]_INST_0_i_9_n_0 ),
-        .I2(\oGreen[7]_INST_0_i_19_n_0 ),
-        .I3(i_CountH[5]),
-        .I4(i_CountH[9]),
-        .I5(\oRed[5]_INST_0_i_2_n_0 ),
-        .O(\oRed[5]_INST_0_i_1_n_0 ));
+    .INIT(64'hAAAAAAAA888A8888)) 
+    \rgb[23]_i_6 
+       (.I0(\rgb[23]_i_12_n_0 ),
+        .I1(i_CountV[9]),
+        .I2(\rgb[23]_i_13_n_0 ),
+        .I3(\rgb[23]_i_14_n_0 ),
+        .I4(i_CountV[4]),
+        .I5(i_CountV[8]),
+        .O(inSquare3__2));
+  LUT6 #(
+    .INIT(64'hFFFFFFFFAEAAAAAA)) 
+    \rgb[23]_i_7 
+       (.I0(i_CountV[8]),
+        .I1(i_CountV[4]),
+        .I2(\rgb[23]_i_14_n_0 ),
+        .I3(i_CountV[5]),
+        .I4(i_CountV[6]),
+        .I5(i_CountV[9]),
+        .O(inSquare402_in));
   (* SOFT_HLUTNM = "soft_lutpair3" *) 
-  LUT2 #(
-    .INIT(4'h1)) 
-    \oRed[5]_INST_0_i_2 
-       (.I0(i_CountH[0]),
-        .I1(i_CountH[3]),
-        .O(\oRed[5]_INST_0_i_2_n_0 ));
+  LUT5 #(
+    .INIT(32'hFEEEAAAA)) 
+    \rgb[23]_i_8 
+       (.I0(i_CountH[9]),
+        .I1(i_CountH[7]),
+        .I2(\rgb[23]_i_15_n_0 ),
+        .I3(i_CountH[6]),
+        .I4(i_CountH[8]),
+        .O(inSquare40__7));
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  LUT3 #(
+    .INIT(8'hE9)) 
+    \rgb[23]_i_9 
+       (.I0(Color3[0]),
+        .I1(Color3[1]),
+        .I2(Color3[2]),
+        .O(data1[23]));
+  LUT6 #(
+    .INIT(64'h00000000EEE22222)) 
+    \rgb[7]_i_1 
+       (.I0(oBlue),
+        .I1(\rgb[23]_i_2_n_0 ),
+        .I2(\rgb[7]_i_2_n_0 ),
+        .I3(\rgb[7]_i_3_n_0 ),
+        .I4(i_CountH_9_sn_1),
+        .I5(rgb),
+        .O(\rgb[7]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000BB88B8B8B8B8)) 
+    \rgb[7]_i_2 
+       (.I0(data1[7]),
+        .I1(inSquare3__2),
+        .I2(data3[7]),
+        .I3(data2[7]),
+        .I4(inSquare402_in),
+        .I5(inSquare40__7),
+        .O(\rgb[7]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  LUT5 #(
+    .INIT(32'hD7000000)) 
+    \rgb[7]_i_3 
+       (.I0(Color4[1]),
+        .I1(Color4[2]),
+        .I2(Color4[0]),
+        .I3(inSquare402_in),
+        .I4(inSquare40__7),
+        .O(\rgb[7]_i_3_n_0 ));
+  LUT5 #(
+    .INIT(32'h00000080)) 
+    \rgb[7]_i_4 
+       (.I0(i_CountH_9_sn_1),
+        .I1(inSquare40__7),
+        .I2(inSquare402_in),
+        .I3(Color4[1]),
+        .I4(Color4[2]),
+        .O(rgb));
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  LUT3 #(
+    .INIT(8'hC6)) 
+    \rgb[7]_i_5 
+       (.I0(Color3[1]),
+        .I1(Color3[2]),
+        .I2(Color3[0]),
+        .O(data1[7]));
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  LUT3 #(
+    .INIT(8'hC6)) 
+    \rgb[7]_i_6 
+       (.I0(Color1[1]),
+        .I1(Color1[2]),
+        .I2(Color1[0]),
+        .O(data3[7]));
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  LUT3 #(
+    .INIT(8'hC6)) 
+    \rgb[7]_i_7 
+       (.I0(Color2[1]),
+        .I1(Color2[2]),
+        .I2(Color2[0]),
+        .O(data2[7]));
+  FDRE \rgb_reg[14] 
+       (.C(Clk),
+        .CE(1'b1),
+        .D(\rgb[14]_i_1_n_0 ),
+        .Q(oGreen[0]),
+        .R(1'b0));
+  FDRE \rgb_reg[15] 
+       (.C(Clk),
+        .CE(1'b1),
+        .D(\rgb[15]_i_1_n_0 ),
+        .Q(oGreen[1]),
+        .R(1'b0));
+  FDRE \rgb_reg[23] 
+       (.C(Clk),
+        .CE(1'b1),
+        .D(\rgb[23]_i_1_n_0 ),
+        .Q(oRed),
+        .R(1'b0));
+  FDRE \rgb_reg[7] 
+       (.C(Clk),
+        .CE(1'b1),
+        .D(\rgb[7]_i_1_n_0 ),
+        .Q(oBlue),
+        .R(1'b0));
 endmodule
 `ifndef GLBL
 `define GLBL

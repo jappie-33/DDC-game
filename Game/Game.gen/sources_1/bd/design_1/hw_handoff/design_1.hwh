@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Nov 18 20:26:27 2026" VIVADOVERSION="2025.2.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec  3 16:35:53 2026" VIVADOVERSION="2025.2.1">
 
   <SYSTEMINFO ARCH="zynq" BOARD="tul.com.tw:pynq-z2:part0:1.0" DEVICE="7z020" NAME="design_1" PACKAGE="clg400" SPEEDGRADE="-1"/>
 
@@ -33,7 +33,9 @@
       <CONNECTIONS>
         <CONNECTION INSTANCE="rgb2dvi_0" PORT="aRst"/>
         <CONNECTION INSTANCE="Video_timings_0" PORT="iRst"/>
-        <CONNECTION INSTANCE="Video_pattern_0" PORT="iRst"/>
+        <CONNECTION INSTANCE="RandomSeedGenerator_0" PORT="Rst"/>
+        <CONNECTION INSTANCE="CounterFrames_0" PORT="Rst"/>
+        <CONNECTION INSTANCE="Video_pattern_0" PORT="Rst"/>
       </CONNECTIONS>
     </PORT>
   </EXTERNALPORTS>
@@ -41,6 +43,116 @@
   <EXTERNALINTERFACES/>
 
   <MODULES>
+    <MODULE COREREVISION="1" FULLNAME="/CounterFrames_0" HWVERSION="1.0" INSTANCE="CounterFrames_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="CounterFrames" VLNV="xilinx.com:module_ref:CounterFrames:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="LIM" VALUE="120"/>
+        <PARAMETER NAME="N" VALUE="7"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_CounterFrames_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="25000000" DIR="I" NAME="Clk" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz_0" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_iRst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="iRst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="XFramesPast" SIGIS="undef" SIGNAME="CounterFrames_0_XFramesPast">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RandomSeedGenerator_0" PORT="Button"/>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="SeedChange"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="newFrame" SIGIS="undef" SIGNAME="Video_pattern_0_newFrame">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Video_pattern_0" PORT="newFrame"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/RandomNumberGenerator_0" HWVERSION="1.0" INSTANCE="RandomNumberGenerator_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="RandomNumberGenerator" VLNV="xilinx.com:module_ref:RandomNumberGenerator:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_RandomNumberGenerator_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="25000000" DIR="I" NAME="Clk" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz_0" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="SeedChange" SIGIS="undef" SIGNAME="CounterFrames_0_XFramesPast">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="CounterFrames_0" PORT="XFramesPast"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="color1" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Video_pattern_0" PORT="Color1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="color2" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Video_pattern_0" PORT="Color2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="color3" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Video_pattern_0" PORT="Color3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="color4" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color4">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Video_pattern_0" PORT="Color4"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="seed" RIGHT="0" SIGIS="undef" SIGNAME="RandomSeedGenerator_0_Seed">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RandomSeedGenerator_0" PORT="Seed"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/RandomSeedGenerator_0" HWVERSION="1.0" INSTANCE="RandomSeedGenerator_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="RandomSeedGenerator" VLNV="xilinx.com:module_ref:RandomSeedGenerator:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="LIM" VALUE="13"/>
+        <PARAMETER NAME="N" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_RandomSeedGenerator_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="Button" SIGIS="undef" SIGNAME="CounterFrames_0_XFramesPast">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="CounterFrames_0" PORT="XFramesPast"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="25000000" DIR="I" NAME="Clk" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz_0" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_iRst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="iRst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="Seed" RIGHT="0" SIGIS="undef" SIGNAME="RandomSeedGenerator_0_Seed">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="seed"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
     <MODULE COREREVISION="1" FULLNAME="/Video_pattern_0" HWVERSION="1.0" INSTANCE="Video_pattern_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="Video_pattern" VLNV="xilinx.com:module_ref:Video_pattern:1.0">
       <DOCUMENTS/>
       <PARAMETERS>
@@ -48,12 +160,32 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" NAME="iClk" SIGIS="undef" SIGNAME="clk_wiz_0_clk_out1">
+        <PORT CLKFREQUENCY="25000000" DIR="I" NAME="Clk" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out1">
           <CONNECTIONS>
             <CONNECTION INSTANCE="clk_wiz_0" PORT="clk_out1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="iRst" SIGIS="undef" SIGNAME="External_Ports_iRst">
+        <PORT DIR="I" LEFT="2" NAME="Color1" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="color1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="Color2" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="color2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="Color3" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="color3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="Color4" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color4">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="color4"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_iRst">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="iRst"/>
           </CONNECTIONS>
@@ -66,6 +198,11 @@
         <PORT DIR="I" LEFT="9" NAME="i_CountV" RIGHT="0" SIGIS="undef" SIGNAME="Video_timings_0_oCountV">
           <CONNECTIONS>
             <CONNECTION INSTANCE="Video_timings_0" PORT="oCountV"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="newFrame" SIGIS="undef" SIGNAME="Video_pattern_0_newFrame">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="CounterFrames_0" PORT="newFrame"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="oActive" SIGIS="undef" SIGNAME="Video_pattern_0_oActive">
@@ -730,9 +867,12 @@
         </PORT>
         <PORT CLKFREQUENCY="25000000" DIR="O" NAME="clk_out1" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out1">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rgb2dvi_0" PORT="PixelClk"/>
             <CONNECTION INSTANCE="Video_timings_0" PORT="iClk"/>
-            <CONNECTION INSTANCE="Video_pattern_0" PORT="iClk"/>
+            <CONNECTION INSTANCE="rgb2dvi_0" PORT="PixelClk"/>
+            <CONNECTION INSTANCE="RandomSeedGenerator_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="CounterFrames_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="Video_pattern_0" PORT="Clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="250000000" DIR="O" NAME="clk_out2" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out2">
