@@ -52,7 +52,7 @@
 
 (* X_CORE_INFO = "CounterFrames,Vivado 2025.2.1" *)
 (* CHECK_LICENSE_TYPE = "design_1_CounterFrames_0_0,CounterFrames,{}" *)
-(* CORE_GENERATION_INFO = "design_1_CounterFrames_0_0,CounterFrames,{x_ipProduct=Vivado 2025.2.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=CounterFrames,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,LIM=120,N=7}" *)
+(* CORE_GENERATION_INFO = "design_1_CounterFrames_0_0,CounterFrames,{x_ipProduct=Vivado 2025.2.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=CounterFrames,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,LIM=300,N=9}" *)
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module design_1_CounterFrames_0_0 (
@@ -74,8 +74,8 @@ input wire Rst;
 output wire XFramesPast;
 
   CounterFrames #(
-    .LIM(120),
-    .N(7)
+    .LIM(300),
+    .N(9)
   ) inst (
     .newFrame(newFrame),
     .Clk(Clk),

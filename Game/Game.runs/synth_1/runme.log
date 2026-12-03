@@ -8,7 +8,7 @@
   **** SW Build 6403652 on Thu Mar 19 19:48:24 GMT 2026
   **** IP Build 6403511 on Thu Mar 19 12:41:45 MDT 2026
   **** SharedData Build 6403650 on Thu Mar 19 14:02:13 MDT 2026
-  **** Start of session at: Thu Dec  3 16:36:27 2026
+  **** Start of session at: Thu Dec  3 18:20:07 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -33,26 +33,28 @@ INFO: [Designutils 20-5440] No compile time benefit to using incremental synthes
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 2520
+INFO: [Synth 8-7075] Helper process launched with PID 28972
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1346.820 ; gain = 541.504
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1344.371 ; gain = 541.855
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'design_1_wrapper' [C:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
 INFO: [Synth 8-6157] synthesizing module 'design_1' [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/synth/design_1.v:13]
-INFO: [Synth 8-6157] synthesizing module 'design_1_CounterFrames_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_CounterFrames_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_CounterFrames_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_CounterFrames_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_RandomNumberGenerator_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_RandomNumberGenerator_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_RandomNumberGenerator_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_RandomNumberGenerator_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_RandomSeedGenerator_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_RandomSeedGenerator_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_RandomSeedGenerator_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_RandomSeedGenerator_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_Video_pattern_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_Video_pattern_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_Video_pattern_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_Video_pattern_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_Video_timings_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_Video_timings_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_Video_timings_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_Video_timings_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_clk_wiz_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_clk_wiz_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_clk_wiz_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_clk_wiz_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_rgb2dvi_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_rgb2dvi_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_rgb2dvi_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-33452-ADQ5QC175DA94/realtime/design_1_rgb2dvi_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_CounterFrames_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_CounterFrames_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_CounterFrames_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_CounterFrames_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_RandomNumberGenerator_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_RandomNumberGenerator_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_RandomNumberGenerator_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_RandomNumberGenerator_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_RandomSeedGenerator_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_RandomSeedGenerator_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_RandomSeedGenerator_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_RandomSeedGenerator_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_ShowColorAtRestart_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_ShowColorAtRestart_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_ShowColorAtRestart_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_ShowColorAtRestart_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_Video_pattern_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_Video_pattern_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_Video_pattern_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_Video_pattern_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_Video_timings_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_Video_timings_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_Video_timings_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_Video_timings_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_clk_wiz_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_clk_wiz_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_clk_wiz_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_clk_wiz_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_rgb2dvi_0_0' [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_rgb2dvi_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_rgb2dvi_0_0' (0#1) [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/.Xil/Vivado-13700-ADQ5QC175DA94/realtime/design_1_rgb2dvi_0_0_stub.v:6]
 INFO: [Synth 8-6157] synthesizing module 'design_1_xlconcat_0_0' [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_xlconcat_0_0/synth/design_1_xlconcat_0_0.v:53]
 INFO: [Synth 8-6157] synthesizing module 'xlconcat_v2_1_7_xlconcat' [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ipshared/9c1a/hdl/xlconcat_v2_1_vl_rfs.v:59]
 INFO: [Synth 8-6155] done synthesizing module 'xlconcat_v2_1_7_xlconcat' (0#1) [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ipshared/9c1a/hdl/xlconcat_v2_1_vl_rfs.v:59]
@@ -161,18 +163,18 @@ WARNING: [Synth 8-7129] Port In101[0] in module xlconcat_v2_1_7_xlconcat is eith
 WARNING: [Synth 8-7129] Port In102[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1468.184 ; gain = 662.867
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1465.438 ; gain = 662.922
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1468.184 ; gain = 662.867
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1465.438 ; gain = 662.922
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1468.184 ; gain = 662.867
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1465.438 ; gain = 662.922
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1468.184 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1465.438 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -191,6 +193,8 @@ Parsing XDC File [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/desi
 Finished Parsing XDC File [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_RandomSeedGenerator_0_0/design_1_RandomSeedGenerator_0_0/design_1_RandomSeedGenerator_0_0_in_context.xdc] for cell 'design_1_i/RandomSeedGenerator_0'
 Parsing XDC File [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_RandomNumberGenerator_0_0/design_1_RandomNumberGenerator_0_0/design_1_RandomNumberGenerator_0_0_in_context.xdc] for cell 'design_1_i/RandomNumberGenerator_0'
 Finished Parsing XDC File [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_RandomNumberGenerator_0_0/design_1_RandomNumberGenerator_0_0/design_1_RandomNumberGenerator_0_0_in_context.xdc] for cell 'design_1_i/RandomNumberGenerator_0'
+Parsing XDC File [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_ShowColorAtRestart_0_0/design_1_ShowColorAtRestart_0_0/design_1_ShowColorAtRestart_0_0_in_context.xdc] for cell 'design_1_i/ShowColorAtRestart_0'
+Finished Parsing XDC File [c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_ShowColorAtRestart_0_0/design_1_ShowColorAtRestart_0_0/design_1_ShowColorAtRestart_0_0_in_context.xdc] for cell 'design_1_i/ShowColorAtRestart_0'
 Parsing XDC File [C:/Users/kuipe/vivado/DDC-game/Game/Game.srcs/constrs_1/imports/pynq-z2_v1.0.xdc/PYNQ-Z2 v1.0.xdc]
 Finished Parsing XDC File [C:/Users/kuipe/vivado/DDC-game/Game/Game.srcs/constrs_1/imports/pynq-z2_v1.0.xdc/PYNQ-Z2 v1.0.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/kuipe/vivado/DDC-game/Game/Game.srcs/constrs_1/imports/pynq-z2_v1.0.xdc/PYNQ-Z2 v1.0.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/design_1_wrapper_propImpl.xdc].
@@ -199,31 +203,31 @@ Parsing XDC File [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/dont_tou
 Finished Parsing XDC File [C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1468.184 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1465.438 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1468.184 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1465.438 ; gain = 0.000
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1468.184 ; gain = 662.867
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1465.438 ; gain = 662.922
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1468.184 ; gain = 662.867
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1465.438 ; gain = 662.922
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1468.184 ; gain = 662.867
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1465.438 ; gain = 662.922
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1468.184 ; gain = 662.867
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1465.438 ; gain = 662.922
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -245,25 +249,25 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1480.219 ; gain = 674.902
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1471.035 ; gain = 668.520
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 1650.727 ; gain = 845.410
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 1644.082 ; gain = 841.566
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 1650.727 ; gain = 845.410
+Finished Timing Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 1644.156 ; gain = 841.641
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 1660.285 ; gain = 854.969
+Finished Technology Mapping : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1653.742 ; gain = 851.227
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -281,37 +285,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1909.898 ; gain = 1104.582
+Finished IO Insertion : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1903.098 ; gain = 1100.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1909.898 ; gain = 1104.582
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1903.098 ; gain = 1100.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1909.898 ; gain = 1104.582
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1903.098 ; gain = 1100.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1909.898 ; gain = 1104.582
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1903.098 ; gain = 1100.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1909.898 ; gain = 1104.582
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1903.098 ; gain = 1100.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1909.898 ; gain = 1104.582
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1903.098 ; gain = 1100.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -324,10 +328,11 @@ Report BlackBoxes:
 |1     |design_1_CounterFrames_0_0         |         1|
 |2     |design_1_RandomNumberGenerator_0_0 |         1|
 |3     |design_1_RandomSeedGenerator_0_0   |         1|
-|4     |design_1_Video_pattern_0_0         |         1|
-|5     |design_1_Video_timings_0_0         |         1|
-|6     |design_1_clk_wiz_0_0               |         1|
-|7     |design_1_rgb2dvi_0_0               |         1|
+|4     |design_1_ShowColorAtRestart_0_0    |         1|
+|5     |design_1_Video_pattern_0_0         |         1|
+|6     |design_1_Video_timings_0_0         |         1|
+|7     |design_1_clk_wiz_0_0               |         1|
+|8     |design_1_rgb2dvi_0_0               |         1|
 +------+-----------------------------------+----------+
 
 Report Cell Usage: 
@@ -337,32 +342,33 @@ Report Cell Usage:
 |1     |design_1_CounterFrames_0         |     1|
 |2     |design_1_RandomNumberGenerator_0 |     1|
 |3     |design_1_RandomSeedGenerator_0   |     1|
-|4     |design_1_Video_pattern_0         |     1|
-|5     |design_1_Video_timings_0         |     1|
-|6     |design_1_clk_wiz_0               |     1|
-|7     |design_1_rgb2dvi_0               |     1|
-|8     |IBUF                             |     1|
+|4     |design_1_ShowColorAtRestart_0    |     1|
+|5     |design_1_Video_pattern_0         |     1|
+|6     |design_1_Video_timings_0         |     1|
+|7     |design_1_clk_wiz_0               |     1|
+|8     |design_1_rgb2dvi_0               |     1|
+|9     |IBUF                             |     1|
 +------+---------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1909.898 ; gain = 1104.582
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1903.098 ; gain = 1100.582
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:11 ; elapsed = 00:00:16 . Memory (MB): peak = 1909.898 ; gain = 1104.582
-Synthesis Optimization Complete : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1909.898 ; gain = 1104.582
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:11 ; elapsed = 00:00:17 . Memory (MB): peak = 1903.098 ; gain = 1100.582
+Synthesis Optimization Complete : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1903.098 ; gain = 1100.582
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1919.000 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1905.578 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1922.652 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1909.230 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Synth Design complete | Checksum: 7c841f45
+Synth Design complete | Checksum: 808e074f
 INFO: [Common 17-83] Releasing license: Synthesis
-46 Infos, 100 Warnings, 0 Critical Warnings and 0 Errors encountered.
+48 Infos, 100 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:19 ; elapsed = 00:00:23 . Memory (MB): peak = 1922.652 ; gain = 1350.836
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1922.652 ; gain = 0.000
+synth_design: Time (s): cpu = 00:00:20 ; elapsed = 00:00:24 . Memory (MB): peak = 1909.230 ; gain = 1338.133
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1909.230 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/synth_1/design_1_wrapper.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 16:36:59 2026...
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 18:20:40 2026...

@@ -18,7 +18,8 @@
       "xlconcat_0": "",
       "CounterFrames_0": "",
       "RandomSeedGenerator_0": "",
-      "RandomNumberGenerator_0": ""
+      "RandomNumberGenerator_0": "",
+      "ShowColorAtRestart_0": ""
     },
     "ports": {
       "iRst": {
@@ -193,6 +194,9 @@
           },
           "Rst": {
             "type": "rst",
+            "direction": "I"
+          },
+          "DisplayColor": {
             "direction": "I"
           },
           "i_CountH": {
@@ -497,6 +501,56 @@
             "right": "0"
           }
         }
+      },
+      "ShowColorAtRestart_0": {
+        "vlnv": "xilinx.com:module_ref:ShowColorAtRestart:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_ShowColorAtRestart_0_0",
+        "xci_path": "ip\\design_1_ShowColorAtRestart_0_0\\design_1_ShowColorAtRestart_0_0.xci",
+        "inst_hier_path": "ShowColorAtRestart_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "ShowColorAtRestart",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "NewWave": {
+            "direction": "I"
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "NewFrame": {
+            "direction": "I"
+          },
+          "ShowColor": {
+            "direction": "O"
+          }
+        }
       }
     },
     "nets": {
@@ -504,7 +558,8 @@
         "ports": [
           "CounterFrames_0/XFramesPast",
           "RandomSeedGenerator_0/Button",
-          "RandomNumberGenerator_0/SeedChange"
+          "RandomNumberGenerator_0/SeedChange",
+          "ShowColorAtRestart_0/NewWave"
         ]
       },
       "RandomNumberGenerator_0_color1": {
@@ -537,9 +592,16 @@
           "RandomNumberGenerator_0/seed"
         ]
       },
+      "ShowColorAtRestart_0_ShowColor": {
+        "ports": [
+          "ShowColorAtRestart_0/ShowColor",
+          "Video_pattern_0/DisplayColor"
+        ]
+      },
       "Video_pattern_0_newFrame": {
         "ports": [
           "Video_pattern_0/newFrame",
+          "ShowColorAtRestart_0/NewFrame",
           "CounterFrames_0/newFrame"
         ]
       },
@@ -597,9 +659,10 @@
           "Video_timings_0/iClk",
           "rgb2dvi_0/PixelClk",
           "RandomSeedGenerator_0/Clk",
-          "CounterFrames_0/Clk",
           "RandomNumberGenerator_0/Clk",
-          "Video_pattern_0/Clk"
+          "Video_pattern_0/Clk",
+          "ShowColorAtRestart_0/Clk",
+          "CounterFrames_0/Clk"
         ]
       },
       "clk_wiz_0_clk_out2": {
@@ -620,8 +683,9 @@
           "rgb2dvi_0/aRst",
           "Video_timings_0/iRst",
           "RandomSeedGenerator_0/Rst",
-          "CounterFrames_0/Rst",
-          "Video_pattern_0/Rst"
+          "Video_pattern_0/Rst",
+          "ShowColorAtRestart_0/Rst",
+          "CounterFrames_0/Rst"
         ]
       },
       "rgb2dvi_0_TMDS_Clk_n": {

@@ -2,7 +2,7 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
--- Date        : Thu Dec  3 16:05:36 2026
+-- Date        : Thu Dec  3 18:11:13 2026
 -- Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub
 --               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_CounterFrames_0_0/design_1_CounterFrames_0_0_stub.vhdl
@@ -24,7 +24,7 @@ entity design_1_CounterFrames_0_0 is
   attribute CHECK_LICENSE_TYPE : string;
   attribute CHECK_LICENSE_TYPE of design_1_CounterFrames_0_0 : entity is "design_1_CounterFrames_0_0,CounterFrames,{}";
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of design_1_CounterFrames_0_0 : entity is "design_1_CounterFrames_0_0,CounterFrames,{x_ipProduct=Vivado 2025.2.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=CounterFrames,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,LIM=120,N=7}";
+  attribute CORE_GENERATION_INFO of design_1_CounterFrames_0_0 : entity is "design_1_CounterFrames_0_0,CounterFrames,{x_ipProduct=Vivado 2025.2.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=CounterFrames,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,LIM=300,N=9}";
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of design_1_CounterFrames_0_0 : entity is "yes";
   attribute IP_DEFINITION_SOURCE : string;

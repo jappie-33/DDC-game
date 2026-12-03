@@ -2,7 +2,7 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
-// Date        : Thu Dec  3 16:05:36 2026
+// Date        : Thu Dec  3 18:11:13 2026
 // Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_CounterFrames_0_0/design_1_CounterFrames_0_0_sim_netlist.v
@@ -53,7 +53,10 @@ module design_1_CounterFrames_0_0_CounterFrames
   wire Rst;
   wire XFramesPast;
   wire XFramesPast_INST_0_i_1_n_0;
-  wire [6:0]counter;
+  wire [8:0]counter;
+  wire \counter[4]_i_2_n_0 ;
+  wire \counter[5]_i_2_n_0 ;
+  wire \counter[8]_i_2_n_0 ;
   wire \counter_reg_n_0_[0] ;
   wire \counter_reg_n_0_[1] ;
   wire \counter_reg_n_0_[2] ;
@@ -61,25 +64,28 @@ module design_1_CounterFrames_0_0_CounterFrames
   wire \counter_reg_n_0_[4] ;
   wire \counter_reg_n_0_[5] ;
   wire \counter_reg_n_0_[6] ;
+  wire \counter_reg_n_0_[7] ;
+  wire \counter_reg_n_0_[8] ;
   wire newFrame;
 
   LUT6 #(
-    .INIT(64'h0000000000800000)) 
+    .INIT(64'h0000000080000000)) 
     XFramesPast_INST_0
-       (.I0(\counter_reg_n_0_[5] ),
-        .I1(\counter_reg_n_0_[6] ),
-        .I2(newFrame),
-        .I3(\counter_reg_n_0_[3] ),
-        .I4(\counter_reg_n_0_[4] ),
+       (.I0(newFrame),
+        .I1(\counter_reg_n_0_[3] ),
+        .I2(\counter_reg_n_0_[0] ),
+        .I3(\counter_reg_n_0_[1] ),
+        .I4(\counter_reg_n_0_[5] ),
         .I5(XFramesPast_INST_0_i_1_n_0),
         .O(XFramesPast));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
-  LUT3 #(
-    .INIT(8'h7F)) 
+  LUT5 #(
+    .INIT(32'hFFFFFFEF)) 
     XFramesPast_INST_0_i_1
-       (.I0(\counter_reg_n_0_[1] ),
-        .I1(\counter_reg_n_0_[0] ),
-        .I2(\counter_reg_n_0_[2] ),
+       (.I0(\counter_reg_n_0_[2] ),
+        .I1(\counter_reg_n_0_[7] ),
+        .I2(\counter_reg_n_0_[8] ),
+        .I3(\counter_reg_n_0_[6] ),
+        .I4(\counter_reg_n_0_[4] ),
         .O(XFramesPast_INST_0_i_1_n_0));
   (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT1 #(
@@ -91,57 +97,102 @@ module design_1_CounterFrames_0_0_CounterFrames
   LUT2 #(
     .INIT(4'h6)) 
     \counter[1]_i_1 
-       (.I0(\counter_reg_n_0_[0] ),
-        .I1(\counter_reg_n_0_[1] ),
-        .O(counter[1]));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
-  LUT3 #(
-    .INIT(8'h78)) 
-    \counter[2]_i_1 
        (.I0(\counter_reg_n_0_[1] ),
         .I1(\counter_reg_n_0_[0] ),
-        .I2(\counter_reg_n_0_[2] ),
+        .O(counter[1]));
+  LUT6 #(
+    .INIT(64'h00F7FF00FF00FF00)) 
+    \counter[2]_i_1 
+       (.I0(\counter_reg_n_0_[3] ),
+        .I1(\counter_reg_n_0_[5] ),
+        .I2(XFramesPast_INST_0_i_1_n_0),
+        .I3(\counter_reg_n_0_[2] ),
+        .I4(\counter_reg_n_0_[0] ),
+        .I5(\counter_reg_n_0_[1] ),
         .O(counter[2]));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
-  LUT5 #(
-    .INIT(32'hAAAA1555)) 
+  LUT6 #(
+    .INIT(64'h0FD0F0F0F0F0F0F0)) 
     \counter[3]_i_1 
-       (.I0(XFramesPast_INST_0_i_1_n_0),
-        .I1(\counter_reg_n_0_[4] ),
-        .I2(\counter_reg_n_0_[5] ),
-        .I3(\counter_reg_n_0_[6] ),
-        .I4(\counter_reg_n_0_[3] ),
+       (.I0(\counter_reg_n_0_[5] ),
+        .I1(XFramesPast_INST_0_i_1_n_0),
+        .I2(\counter_reg_n_0_[3] ),
+        .I3(\counter_reg_n_0_[2] ),
+        .I4(\counter_reg_n_0_[1] ),
+        .I5(\counter_reg_n_0_[0] ),
         .O(counter[3]));
   (* SOFT_HLUTNM = "soft_lutpair0" *) 
   LUT5 #(
-    .INIT(32'hFF0015AA)) 
+    .INIT(32'hF0F00DD0)) 
     \counter[4]_i_1 
-       (.I0(\counter_reg_n_0_[3] ),
-        .I1(\counter_reg_n_0_[6] ),
-        .I2(\counter_reg_n_0_[5] ),
-        .I3(\counter_reg_n_0_[4] ),
-        .I4(XFramesPast_INST_0_i_1_n_0),
-        .O(counter[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
-  LUT5 #(
-    .INIT(32'hF01CF0F0)) 
-    \counter[5]_i_1 
-       (.I0(\counter_reg_n_0_[6] ),
-        .I1(\counter_reg_n_0_[3] ),
-        .I2(\counter_reg_n_0_[5] ),
-        .I3(XFramesPast_INST_0_i_1_n_0),
-        .I4(\counter_reg_n_0_[4] ),
-        .O(counter[5]));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
-  LUT5 #(
-    .INIT(32'hDFDF2000)) 
-    \counter[6]_i_1 
-       (.I0(\counter_reg_n_0_[4] ),
+       (.I0(\counter_reg_n_0_[5] ),
         .I1(XFramesPast_INST_0_i_1_n_0),
-        .I2(\counter_reg_n_0_[5] ),
+        .I2(\counter_reg_n_0_[4] ),
+        .I3(\counter_reg_n_0_[2] ),
+        .I4(\counter[4]_i_2_n_0 ),
+        .O(counter[4]));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT3 #(
+    .INIT(8'h7F)) 
+    \counter[4]_i_2 
+       (.I0(\counter_reg_n_0_[1] ),
+        .I1(\counter_reg_n_0_[0] ),
+        .I2(\counter_reg_n_0_[3] ),
+        .O(\counter[4]_i_2_n_0 ));
+  LUT6 #(
+    .INIT(64'h38CCCCCCCCCCCCCC)) 
+    \counter[5]_i_1 
+       (.I0(XFramesPast_INST_0_i_1_n_0),
+        .I1(\counter_reg_n_0_[5] ),
+        .I2(\counter[5]_i_2_n_0 ),
         .I3(\counter_reg_n_0_[3] ),
-        .I4(\counter_reg_n_0_[6] ),
+        .I4(\counter_reg_n_0_[0] ),
+        .I5(\counter_reg_n_0_[1] ),
+        .O(counter[5]));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    \counter[5]_i_2 
+       (.I0(\counter_reg_n_0_[2] ),
+        .I1(\counter_reg_n_0_[4] ),
+        .O(\counter[5]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  LUT4 #(
+    .INIT(16'hAA6A)) 
+    \counter[6]_i_1 
+       (.I0(\counter_reg_n_0_[6] ),
+        .I1(\counter_reg_n_0_[4] ),
+        .I2(\counter_reg_n_0_[2] ),
+        .I3(\counter[8]_i_2_n_0 ),
         .O(counter[6]));
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  LUT5 #(
+    .INIT(32'hAAAA6AAA)) 
+    \counter[7]_i_1 
+       (.I0(\counter_reg_n_0_[7] ),
+        .I1(\counter_reg_n_0_[6] ),
+        .I2(\counter_reg_n_0_[2] ),
+        .I3(\counter_reg_n_0_[4] ),
+        .I4(\counter[8]_i_2_n_0 ),
+        .O(counter[7]));
+  LUT6 #(
+    .INIT(64'hAAAAAAAA6AAAAAA8)) 
+    \counter[8]_i_1 
+       (.I0(\counter_reg_n_0_[8] ),
+        .I1(\counter_reg_n_0_[2] ),
+        .I2(\counter_reg_n_0_[4] ),
+        .I3(\counter_reg_n_0_[6] ),
+        .I4(\counter_reg_n_0_[7] ),
+        .I5(\counter[8]_i_2_n_0 ),
+        .O(counter[8]));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT4 #(
+    .INIT(16'h7FFF)) 
+    \counter[8]_i_2 
+       (.I0(\counter_reg_n_0_[3] ),
+        .I1(\counter_reg_n_0_[0] ),
+        .I2(\counter_reg_n_0_[1] ),
+        .I3(\counter_reg_n_0_[5] ),
+        .O(\counter[8]_i_2_n_0 ));
   FDRE \counter_reg[0] 
        (.C(Clk),
         .CE(newFrame),
@@ -183,6 +234,18 @@ module design_1_CounterFrames_0_0_CounterFrames
         .CE(newFrame),
         .D(counter[6]),
         .Q(\counter_reg_n_0_[6] ),
+        .R(Rst));
+  FDRE \counter_reg[7] 
+       (.C(Clk),
+        .CE(newFrame),
+        .D(counter[7]),
+        .Q(\counter_reg_n_0_[7] ),
+        .R(Rst));
+  FDRE \counter_reg[8] 
+       (.C(Clk),
+        .CE(newFrame),
+        .D(counter[8]),
+        .Q(\counter_reg_n_0_[8] ),
         .R(Rst));
 endmodule
 `ifndef GLBL

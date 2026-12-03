@@ -58,6 +58,7 @@
 module design_1_Video_pattern_0_0 (
   Clk,
   Rst,
+  DisplayColor,
   i_CountH,
   i_CountV,
   Color1,
@@ -79,6 +80,7 @@ input wire Clk;
 (* X_INTERFACE_MODE = "slave" *)
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME Rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 input wire Rst;
+input wire DisplayColor;
 input wire [9 : 0] i_CountH;
 input wire [9 : 0] i_CountV;
 input wire [2 : 0] Color1;
@@ -94,6 +96,7 @@ output wire newFrame;
   Video_pattern inst (
     .Clk(Clk),
     .Rst(Rst),
+    .DisplayColor(DisplayColor),
     .i_CountH(i_CountH),
     .i_CountV(i_CountV),
     .Color1(Color1),

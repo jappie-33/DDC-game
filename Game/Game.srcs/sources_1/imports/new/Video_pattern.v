@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 module Video_pattern(
-input Clk,Rst,
+input Clk,Rst,DisplayColor,
 input[9:0] i_CountH,i_CountV,
 input [2:0] Color1,Color2,Color3,Color4,
 output [7:0] oRed,oBlue,oGreen,
@@ -33,6 +33,7 @@ wire inSquare1 =(i_CountH <=10'd320 && i_CountV<= 10'd240); // Vakje links boven
 wire inSquare2 = (i_CountH> 10'd320 && i_CountV<=10'd240); // Vakje rechts boven
 wire inSquare3 = (i_CountH< 10'd320 && i_CountV>10'd240); // Vakje Links onder
 wire inSquare4 = (i_CountH>10'd320 && i_CountV>10'd240); // vakje rechts onder
+wire DisplaySquare = (i_CountH >= 10'd270 && i_CountH < 10'd370 && i_CountV >= 10'd20 && i_CountV < 10'd120); 
 wire FrameCount = (i_CountH == 1 && i_CountV == 1); // is 1 x per frame hoog ==> gebruikt voor tellen van frames
 reg [23:0] rgb;
 // Assignem van variable
@@ -56,13 +57,22 @@ endfunction
 always @(posedge Clk)
 
 begin
-    if (inFrame)
-    begin
-        if (inSquare1) rgb=NumberToRGB(Color1);
-        if (inSquare2) rgb=NumberToRGB(Color2);
-        if (inSquare3) rgb=NumberToRGB(Color3);
-        if (inSquare4) rgb=NumberToRGB(Color4);
-    end
+    if (inFrame)begin
+        if (DisplayColor) begin
+            if (DisplaySquare) rgb = 24'h000000;
+            else if (inSquare1) rgb=NumberToRGB(Color1);
+            else if (inSquare2) rgb=NumberToRGB(Color2);
+            else if (inSquare3) rgb=NumberToRGB(Color3);
+            else if (inSquare4) rgb=NumberToRGB(Color4);
+            end
+        else begin
+            if (inSquare1) rgb=NumberToRGB(Color1);
+            if (inSquare2) rgb=NumberToRGB(Color2);
+            if (inSquare3) rgb=NumberToRGB(Color3);
+            if (inSquare4) rgb=NumberToRGB(Color4);
+            end
+        end
+    
     else rgb=24'h000000; // buiten het frame is zowel oRed,oGreen en oBlue =0
 end
 endmodule

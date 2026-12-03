@@ -2,7 +2,7 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
--- Date        : Thu Dec  3 16:36:25 2026
+-- Date        : Thu Dec  3 18:11:13 2026
 -- Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub
 --               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_Video_pattern_0_0/design_1_Video_pattern_0_0_stub.vhdl
@@ -17,6 +17,7 @@ entity design_1_Video_pattern_0_0 is
   Port ( 
     Clk : in STD_LOGIC;
     Rst : in STD_LOGIC;
+    DisplayColor : in STD_LOGIC;
     i_CountH : in STD_LOGIC_VECTOR ( 9 downto 0 );
     i_CountV : in STD_LOGIC_VECTOR ( 9 downto 0 );
     Color1 : in STD_LOGIC_VECTOR ( 2 downto 0 );
@@ -44,7 +45,7 @@ architecture stub of design_1_Video_pattern_0_0 is
   attribute syn_black_box : boolean;
   attribute black_box_pad_pin : string;
   attribute syn_black_box of stub : architecture is true;
-  attribute black_box_pad_pin of stub : architecture is "Clk,Rst,i_CountH[9:0],i_CountV[9:0],Color1[2:0],Color2[2:0],Color3[2:0],Color4[2:0],oRed[7:0],oBlue[7:0],oGreen[7:0],oActive,newFrame";
+  attribute black_box_pad_pin of stub : architecture is "Clk,Rst,DisplayColor,i_CountH[9:0],i_CountV[9:0],Color1[2:0],Color2[2:0],Color3[2:0],Color4[2:0],oRed[7:0],oBlue[7:0],oGreen[7:0],oActive,newFrame";
   attribute X_INTERFACE_INFO : string;
   attribute X_INTERFACE_INFO of Clk : signal is "xilinx.com:signal:clock:1.0 Clk CLK";
   attribute X_INTERFACE_MODE : string;

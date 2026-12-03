@@ -38,6 +38,7 @@
       "ports": {
         "Clk": [ { "direction": "in" } ],
         "Rst": [ { "direction": "in" } ],
+        "DisplayColor": [ { "direction": "in" } ],
         "i_CountH": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "i_CountV": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "Color1": [ { "direction": "in", "size_left": "2", "size_right": "0" } ],
@@ -84,5 +85,5 @@
       }
     }
   },
-  "checksum": "80aa4af5"
+  "checksum": "e7d991f2"
 }

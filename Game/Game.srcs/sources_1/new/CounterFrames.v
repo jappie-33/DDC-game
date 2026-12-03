@@ -21,7 +21,7 @@
 
 
 module CounterFrames#(
-parameter LIM = 120,
+parameter LIM = 300,
 parameter N = $clog2(LIM-1)
 )
 (

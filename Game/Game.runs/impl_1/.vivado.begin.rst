@@ -38,3 +38,23 @@
     <Process Command="vivado.bat" Owner="kuipe" Host="LAPTOP-3IB4FOB4" Pid="17732" HostCore="28" HostMemory="034049155072">
     </Process>
 </ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado.bat" Owner="kuipe" Host="LAPTOP-3IB4FOB4" Pid="12596" HostCore="28" HostMemory="034049155072">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado.bat" Owner="kuipe" Host="LAPTOP-3IB4FOB4" Pid="25256" HostCore="28" HostMemory="034049155072">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado.bat" Owner="kuipe" Host="LAPTOP-3IB4FOB4" Pid="13096" HostCore="28" HostMemory="034049155072">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado.bat" Owner="kuipe" Host="LAPTOP-3IB4FOB4" Pid="16340" HostCore="28" HostMemory="034049155072">
+    </Process>
+</ProcessHandle>

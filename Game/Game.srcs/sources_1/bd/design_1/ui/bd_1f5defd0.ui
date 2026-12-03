@@ -1,50 +1,52 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"0.797474",
-   "Default View_TopLeft":"-83,-172",
+   "Default View_TopLeft":"-73,-112",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
 #  -string -flagsOSRD
-preplace port port-id_iRst -pg 1 -lvl 0 -x -10 -y 210 -defaultsOSRD
-preplace port port-id_iClk -pg 1 -lvl 0 -x -10 -y 470 -defaultsOSRD
-preplace port port-id_TMDS_Clk_p -pg 1 -lvl 8 -x 1890 -y 370 -defaultsOSRD
-preplace port port-id_TMDS_Clk_n -pg 1 -lvl 8 -x 1890 -y 400 -defaultsOSRD
-preplace portBus TMDS_Data_p -pg 1 -lvl 8 -x 1890 -y 430 -defaultsOSRD
-preplace portBus TMDS_Data_n -pg 1 -lvl 8 -x 1890 -y 460 -defaultsOSRD
-preplace inst Video_timings_0 -pg 1 -lvl 4 -x 840 -y 370 -defaultsOSRD
-preplace inst Video_pattern_0 -pg 1 -lvl 5 -x 1140 -y 140 -defaultsOSRD
-preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 110 -y 470 -defaultsOSRD
-preplace inst rgb2dvi_0 -pg 1 -lvl 7 -x 1710 -y 410 -defaultsOSRD
-preplace inst xlconcat_0 -pg 1 -lvl 6 -x 1420 -y 140 -defaultsOSRD
-preplace inst CounterFrames_0 -pg 1 -lvl 2 -x 340 -y 190 -defaultsOSRD
-preplace inst RandomSeedGenerator_0 -pg 1 -lvl 3 -x 590 -y 270 -defaultsOSRD
-preplace inst RandomNumberGenerator_0 -pg 1 -lvl 4 -x 840 -y 180 -defaultsOSRD
-preplace netloc CounterFrames_0_XFramesPast 1 2 2 480 180 N
-preplace netloc RandomNumberGenerator_0_color1 1 4 1 N 150
-preplace netloc RandomNumberGenerator_0_color2 1 4 1 N 170
-preplace netloc RandomNumberGenerator_0_color3 1 4 1 N 190
-preplace netloc RandomNumberGenerator_0_color4 1 4 1 N 210
-preplace netloc RandomSeedGenerator_0_Seed 1 3 1 700 200n
-preplace netloc Video_pattern_0_newFrame 1 1 5 210 10 NJ 10 NJ 10 NJ 10 1270
-preplace netloc Video_pattern_0_oActive 1 5 2 1290 360 1530J
-preplace netloc Video_pattern_0_oBlue 1 5 1 1280 120n
-preplace netloc Video_pattern_0_oGreen 1 5 1 1290 120n
-preplace netloc Video_pattern_0_oRed 1 5 1 1300 100n
-preplace netloc Video_timings_0_oCountH 1 4 1 990 110n
-preplace netloc Video_timings_0_oCountV 1 4 1 1010 130n
-preplace netloc Video_timings_0_oHS 1 4 3 N 380 NJ 380 NJ
-preplace netloc Video_timings_0_oVS 1 4 3 N 400 NJ 400 NJ
-preplace netloc clk_wiz_0_clk_out1 1 1 6 210 290 480 350 710 90 980 460 NJ 460 NJ
-preplace netloc clk_wiz_0_clk_out2 1 1 6 NJ 480 NJ 480 NJ 480 NJ 480 NJ 480 N
-preplace netloc iClk_1 1 0 1 NJ 470
-preplace netloc iRst_0_1 1 0 7 NJ 210 200 110 470 360 700 280 1000 370 NJ 370 1520J
-preplace netloc rgb2dvi_0_TMDS_Clk_n 1 7 1 1870J 400n
-preplace netloc rgb2dvi_0_TMDS_Clk_p 1 7 1 1870J 370n
-preplace netloc rgb2dvi_0_TMDS_Data_n 1 7 1 1870J 450n
-preplace netloc rgb2dvi_0_TMDS_Data_p 1 7 1 NJ 430
-preplace netloc xlconcat_0_dout 1 6 1 1540 140n
-levelinfo -pg 1 -10 110 340 590 840 1140 1420 1710 1890
-pagesize -pg 1 -db -bbox -sgen -90 0 2060 540
+preplace port port-id_iRst -pg 1 -lvl 0 -x 0 -y 350 -defaultsOSRD
+preplace port port-id_iClk -pg 1 -lvl 0 -x 0 -y 590 -defaultsOSRD
+preplace port port-id_TMDS_Clk_p -pg 1 -lvl 8 -x 1940 -y 490 -defaultsOSRD
+preplace port port-id_TMDS_Clk_n -pg 1 -lvl 8 -x 1940 -y 520 -defaultsOSRD
+preplace portBus TMDS_Data_p -pg 1 -lvl 8 -x 1940 -y 550 -defaultsOSRD
+preplace portBus TMDS_Data_n -pg 1 -lvl 8 -x 1940 -y 580 -defaultsOSRD
+preplace inst Video_timings_0 -pg 1 -lvl 4 -x 880 -y 90 -defaultsOSRD
+preplace inst Video_pattern_0 -pg 1 -lvl 5 -x 1200 -y 260 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 110 -y 590 -defaultsOSRD
+preplace inst rgb2dvi_0 -pg 1 -lvl 7 -x 1760 -y 530 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 6 -x 1460 -y 200 -defaultsOSRD
+preplace inst CounterFrames_0 -pg 1 -lvl 2 -x 350 -y 330 -defaultsOSRD
+preplace inst RandomSeedGenerator_0 -pg 1 -lvl 3 -x 610 -y 330 -defaultsOSRD
+preplace inst RandomNumberGenerator_0 -pg 1 -lvl 4 -x 880 -y 310 -defaultsOSRD
+preplace inst ShowColorAtRestart_0 -pg 1 -lvl 4 -x 880 -y 510 -defaultsOSRD
+preplace netloc CounterFrames_0_XFramesPast 1 2 2 480 250 730
+preplace netloc RandomNumberGenerator_0_color1 1 4 1 N 280
+preplace netloc RandomNumberGenerator_0_color2 1 4 1 N 300
+preplace netloc RandomNumberGenerator_0_color3 1 4 1 N 320
+preplace netloc RandomNumberGenerator_0_color4 1 4 1 N 340
+preplace netloc RandomSeedGenerator_0_Seed 1 3 1 N 330
+preplace netloc Video_pattern_0_newFrame 1 1 5 220 240 NJ 240 740 200 1060J 120 1330
+preplace netloc Video_pattern_0_oActive 1 5 2 1350 540 NJ
+preplace netloc Video_pattern_0_oBlue 1 5 1 1350 200n
+preplace netloc Video_pattern_0_oGreen 1 5 1 1340 180n
+preplace netloc Video_pattern_0_oRed 1 5 1 N 220
+preplace netloc Video_timings_0_oCountH 1 4 1 1050 60n
+preplace netloc Video_timings_0_oCountV 1 4 1 1020 80n
+preplace netloc Video_timings_0_oHS 1 4 3 1010J 90 NJ 90 1600
+preplace netloc Video_timings_0_oVS 1 4 3 1040J 110 NJ 110 1560
+preplace netloc clk_wiz_0_clk_out1 1 1 6 220 420 500 420 720 180 1030 80 NJ 80 1590J
+preplace netloc clk_wiz_0_clk_out2 1 1 6 NJ 600 NJ 600 NJ 600 NJ 600 NJ 600 N
+preplace netloc iClk_1 1 0 1 NJ 590
+preplace netloc iRst_0_1 1 0 7 NJ 350 210 410 490 410 750 190 1070 100 NJ 100 1570J
+preplace netloc rgb2dvi_0_TMDS_Clk_n 1 7 1 1920J 520n
+preplace netloc rgb2dvi_0_TMDS_Clk_p 1 7 1 1920J 490n
+preplace netloc rgb2dvi_0_TMDS_Data_n 1 7 1 1920J 570n
+preplace netloc rgb2dvi_0_TMDS_Data_p 1 7 1 NJ 550
+preplace netloc xlconcat_0_dout 1 6 1 1580 200n
+preplace netloc ShowColorAtRestart_0_ShowColor 1 4 1 1070 220n
+levelinfo -pg 1 0 110 350 610 880 1200 1460 1760 1940
+pagesize -pg 1 -db -bbox -sgen -80 0 2110 660
 "
 }
 0
