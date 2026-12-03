@@ -2,7 +2,7 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
--- Date        : Thu Dec  3 15:34:28 2026
+-- Date        : Thu Dec  3 16:03:49 2026
 -- Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_RandomSeedGenerator_0_0/design_1_RandomSeedGenerator_0_0_sim_netlist.vhdl
@@ -45,9 +45,9 @@ begin
     )
         port map (
       I0 => Rst,
-      I1 => counter_reg(3),
-      I2 => counter_reg(1),
-      I3 => counter_reg(2),
+      I1 => counter_reg(2),
+      I2 => counter_reg(3),
+      I3 => counter_reg(1),
       I4 => counter_reg(0),
       O => \/i__n_0\
     );

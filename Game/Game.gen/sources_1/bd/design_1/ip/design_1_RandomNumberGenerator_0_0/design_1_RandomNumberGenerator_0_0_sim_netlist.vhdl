@@ -2,7 +2,7 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
--- Date        : Thu Dec  3 16:36:25 2026
+-- Date        : Thu Dec  3 19:49:21 2026
 -- Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_RandomNumberGenerator_0_0/design_1_RandomNumberGenerator_0_0_sim_netlist.vhdl
@@ -18,8 +18,9 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_RandomNumberGenerator_0_0_RandomNumberGenerator is
   port (
     color4 : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    color2 : out STD_LOGIC_VECTOR ( 2 downto 0 );
     color1 : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    SelectSquare : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    color2 : out STD_LOGIC_VECTOR ( 2 downto 0 );
     color3 : out STD_LOGIC_VECTOR ( 2 downto 0 );
     SeedChange : in STD_LOGIC;
     seed : in STD_LOGIC_VECTOR ( 3 downto 0 );
@@ -32,149 +33,173 @@ end design_1_RandomNumberGenerator_0_0_RandomNumberGenerator;
 architecture STRUCTURE of design_1_RandomNumberGenerator_0_0_RandomNumberGenerator is
   signal x : STD_LOGIC_VECTOR ( 3 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \color1[0]_INST_0\ : label is "soft_lutpair1";
-  attribute SOFT_HLUTNM of \color1[1]_INST_0\ : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of \color1[2]_INST_0\ : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of \color2[0]_INST_0\ : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \color2[1]_INST_0\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of \color2[2]_INST_0\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \color3[0]_INST_0\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of \color3[1]_INST_0\ : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \color3[2]_INST_0\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \SelectSquare[0]_INST_0\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \SelectSquare[1]_INST_0\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \color1[0]_INST_0\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of \color1[1]_INST_0\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \color1[2]_INST_0\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \color2[0]_INST_0\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \color2[1]_INST_0\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \color2[2]_INST_0\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \color3[0]_INST_0\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \color3[1]_INST_0\ : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \color3[2]_INST_0\ : label is "soft_lutpair6";
   attribute SOFT_HLUTNM of \color4[0]_INST_0\ : label is "soft_lutpair0";
   attribute SOFT_HLUTNM of \color4[1]_INST_0\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \color4[2]_INST_0\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \color4[2]_INST_0\ : label is "soft_lutpair5";
 begin
-\color1[0]_INST_0\: unisim.vcomponents.LUT4
+\SelectSquare[0]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"E598"
+      INIT => X"8AE3"
     )
         port map (
-      I0 => x(0),
-      I1 => x(1),
-      I2 => x(3),
+      I0 => x(3),
+      I1 => x(0),
+      I2 => x(1),
       I3 => x(2),
+      O => SelectSquare(0)
+    );
+\SelectSquare[1]_INST_0\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"1CCE"
+    )
+        port map (
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(1),
+      I3 => x(0),
+      O => SelectSquare(1)
+    );
+\color1[0]_INST_0\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"BC86"
+    )
+        port map (
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(0),
+      I3 => x(1),
       O => color1(0)
     );
 \color1[1]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"A1DC"
+      INIT => X"CA1E"
     )
         port map (
-      I0 => x(0),
-      I1 => x(3),
-      I2 => x(2),
-      I3 => x(1),
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(1),
+      I3 => x(0),
       O => color1(1)
     );
 \color1[2]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"5BA2"
+      INIT => X"678A"
     )
         port map (
-      I0 => x(0),
-      I1 => x(2),
-      I2 => x(1),
-      I3 => x(3),
+      I0 => x(3),
+      I1 => x(1),
+      I2 => x(2),
+      I3 => x(0),
       O => color1(2)
     );
 \color2[0]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B817"
+      INIT => X"C19B"
     )
         port map (
-      I0 => x(0),
-      I1 => x(1),
-      I2 => x(3),
-      I3 => x(2),
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(0),
+      I3 => x(1),
       O => color2(0)
     );
 \color2[1]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"43F2"
+      INIT => X"19DC"
     )
         port map (
-      I0 => x(0),
-      I1 => x(3),
-      I2 => x(2),
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(0),
       I3 => x(1),
       O => color2(1)
     );
 \color2[2]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"E057"
+      INIT => X"A1D5"
     )
         port map (
-      I0 => x(0),
+      I0 => x(3),
       I1 => x(2),
       I2 => x(1),
-      I3 => x(3),
+      I3 => x(0),
       O => color2(2)
     );
 \color3[0]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"173A"
+      INIT => X"157C"
     )
         port map (
-      I0 => x(0),
-      I1 => x(3),
-      I2 => x(1),
-      I3 => x(2),
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(0),
+      I3 => x(1),
       O => color3(0)
     );
 \color3[1]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"9A71"
+      INIT => X"9C71"
     )
         port map (
-      I0 => x(0),
-      I1 => x(3),
+      I0 => x(3),
+      I1 => x(2),
       I2 => x(1),
-      I3 => x(2),
+      I3 => x(0),
       O => color3(1)
     );
 \color3[2]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"BC2C"
+      INIT => X"D4AA"
     )
         port map (
-      I0 => x(0),
-      I1 => x(3),
-      I2 => x(1),
-      I3 => x(2),
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(0),
+      I3 => x(1),
       O => color3(2)
     );
 \color4[0]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"76A1"
+      INIT => X"5CE1"
     )
         port map (
-      I0 => x(0),
-      I1 => x(3),
-      I2 => x(2),
-      I3 => x(1),
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(1),
+      I3 => x(0),
       O => color4(0)
     );
 \color4[1]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"18ED"
+      INIT => X"7239"
     )
         port map (
-      I0 => x(0),
-      I1 => x(1),
-      I2 => x(3),
-      I3 => x(2),
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(1),
+      I3 => x(0),
       O => color4(1)
     );
 \color4[2]_INST_0\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"6173"
+      INIT => X"459D"
     )
         port map (
-      I0 => x(0),
-      I1 => x(3),
-      I2 => x(2),
-      I3 => x(1),
+      I0 => x(3),
+      I1 => x(2),
+      I2 => x(1),
+      I3 => x(0),
       O => color4(2)
     );
 \x_reg[0]\: unisim.vcomponents.FDRE
@@ -234,7 +259,8 @@ entity design_1_RandomNumberGenerator_0_0 is
     color1 : out STD_LOGIC_VECTOR ( 2 downto 0 );
     color2 : out STD_LOGIC_VECTOR ( 2 downto 0 );
     color3 : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    color4 : out STD_LOGIC_VECTOR ( 2 downto 0 )
+    color4 : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    SelectSquare : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of design_1_RandomNumberGenerator_0_0 : entity is true;
@@ -260,6 +286,7 @@ inst: entity work.design_1_RandomNumberGenerator_0_0_RandomNumberGenerator
      port map (
       Clk => Clk,
       SeedChange => SeedChange,
+      SelectSquare(1 downto 0) => SelectSquare(1 downto 0),
       color1(2 downto 0) => color1(2 downto 0),
       color2(2 downto 0) => color2(2 downto 0),
       color3(2 downto 0) => color3(2 downto 0),

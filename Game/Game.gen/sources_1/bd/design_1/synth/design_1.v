@@ -2,7 +2,7 @@
 //Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
-//Date        : Thu Dec  3 18:10:39 2026
+//Date        : Thu Dec  3 19:57:26 2026
 //Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -26,6 +26,7 @@ module design_1
   input iRst;
 
   wire CounterFrames_0_XFramesPast;
+  wire [1:0]RandomNumberGenerator_0_SelectSquare;
   wire [2:0]RandomNumberGenerator_0_color1;
   wire [2:0]RandomNumberGenerator_0_color2;
   wire [2:0]RandomNumberGenerator_0_color3;
@@ -59,6 +60,7 @@ module design_1
   design_1_RandomNumberGenerator_0_0 RandomNumberGenerator_0
        (.Clk(clk_wiz_0_clk_out1),
         .SeedChange(CounterFrames_0_XFramesPast),
+        .SelectSquare(RandomNumberGenerator_0_SelectSquare),
         .color1(RandomNumberGenerator_0_color1),
         .color2(RandomNumberGenerator_0_color2),
         .color3(RandomNumberGenerator_0_color3),
@@ -83,6 +85,7 @@ module design_1
         .Color4(RandomNumberGenerator_0_color4),
         .DisplayColor(ShowColorAtRestart_0_ShowColor),
         .Rst(iRst),
+        .SelectSquare(RandomNumberGenerator_0_SelectSquare),
         .i_CountH(Video_timings_0_oCountH),
         .i_CountV(Video_timings_0_oCountV),
         .newFrame(Video_pattern_0_newFrame),

@@ -75,7 +75,7 @@ input wire NewFrame;
 output wire ShowColor;
 
   ShowColorAtRestart #(
-    .LIM(90),
+    .LIM(120),
     .N(7)
   ) inst (
     .NewWave(NewWave),

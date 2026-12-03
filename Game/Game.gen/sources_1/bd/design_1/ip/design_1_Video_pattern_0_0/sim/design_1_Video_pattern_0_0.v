@@ -64,6 +64,7 @@ module design_1_Video_pattern_0_0 (
   Color2,
   Color3,
   Color4,
+  SelectSquare,
   oRed,
   oBlue,
   oGreen,
@@ -86,6 +87,7 @@ input wire [2 : 0] Color1;
 input wire [2 : 0] Color2;
 input wire [2 : 0] Color3;
 input wire [2 : 0] Color4;
+input wire [1 : 0] SelectSquare;
 output wire [7 : 0] oRed;
 output wire [7 : 0] oBlue;
 output wire [7 : 0] oGreen;
@@ -102,6 +104,7 @@ output wire newFrame;
     .Color2(Color2),
     .Color3(Color3),
     .Color4(Color4),
+    .SelectSquare(SelectSquare),
     .oRed(oRed),
     .oBlue(oBlue),
     .oGreen(oGreen),

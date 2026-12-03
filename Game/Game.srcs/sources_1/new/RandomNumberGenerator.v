@@ -23,7 +23,8 @@
 module RandomNumberGenerator(
 input Clk,SeedChange,
 input wire [3:0] seed,
-output reg [2:0] color1,color2,color3,color4
+output reg [2:0] color1,color2,color3,color4,
+output reg [1:0] SelectSquare
 
 );
 reg  [3:0] x = 0;
@@ -31,6 +32,7 @@ wire [3:0] x1 = ((5 * x)  + 3) % 16;
 wire [3:0] x2 = ((5 * x1) + 3) % 16;
 wire [3:0] x3 = ((5 * x2) + 3) % 16;
 wire [3:0] x4 = ((5 * x3) + 3) % 16;
+wire [3:0] x5 = ((5 * x4) + 3) % 16;
 always@(posedge Clk)
 begin 
 if (SeedChange == 1)
@@ -46,10 +48,17 @@ else if (val == 3 || val == 14)  ValueToColor = 5;
 else if (val == 7 || val == 9)  ValueToColor = 6;
 else ValueToColor = 7;
 endfunction
+function [1:0] ValueToSquare(input [3:0] val);
+if (val == 2 || val == 7 || val == 9  || val == 14) ValueToSquare = 1;
+else if (val == 0 || val == 5 || val == 11 || val == 13) ValueToSquare = 2;
+else if (val == 3 || val == 6 || val == 8  || val == 15) ValueToSquare = 3;
+else ValueToSquare = 4; 
+endfunction
 always @(*) begin
 color1 = ValueToColor(x);
 color2 = ValueToColor(x1);
 color3 = ValueToColor(x2);
 color4 = ValueToColor(x3);
+SelectSquare = ValueToSquare (x5);
 end
 endmodule

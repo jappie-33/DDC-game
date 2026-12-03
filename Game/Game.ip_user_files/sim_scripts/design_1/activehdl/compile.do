@@ -42,6 +42,7 @@ vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../Game.gen/sources_1/bd/desi
 "../../../bd/design_1/ip/design_1_CounterFrames_0_0/sim/design_1_CounterFrames_0_0.v" \
 "../../../bd/design_1/ip/design_1_RandomSeedGenerator_0_0/sim/design_1_RandomSeedGenerator_0_0.v" \
 "../../../bd/design_1/ip/design_1_RandomNumberGenerator_0_0/sim/design_1_RandomNumberGenerator_0_0.v" \
+"../../../bd/design_1/ip/design_1_ShowColorAtRestart_0_0/sim/design_1_ShowColorAtRestart_0_0.v" \
 "../../../bd/design_1/sim/design_1.v" \
 
 vlog -work xil_defaultlib \

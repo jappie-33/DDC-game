@@ -2,7 +2,7 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
-// Date        : Thu Dec  3 16:36:25 2026
+// Date        : Thu Dec  3 19:49:21 2026
 // Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_RandomNumberGenerator_0_0/design_1_RandomNumberGenerator_0_0_sim_netlist.v
@@ -23,7 +23,8 @@ module design_1_RandomNumberGenerator_0_0
     color1,
     color2,
     color3,
-    color4);
+    color4,
+    SelectSquare);
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 Clk CLK" *) (* X_INTERFACE_MODE = "slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME Clk, FREQ_HZ 25000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN /clk_wiz_0_clk_out1, INSERT_VIP 0" *) input Clk;
   input SeedChange;
   input [3:0]seed;
@@ -31,9 +32,11 @@ module design_1_RandomNumberGenerator_0_0
   output [2:0]color2;
   output [2:0]color3;
   output [2:0]color4;
+  output [1:0]SelectSquare;
 
   wire Clk;
   wire SeedChange;
+  wire [1:0]SelectSquare;
   wire [2:0]color1;
   wire [2:0]color2;
   wire [2:0]color3;
@@ -43,6 +46,7 @@ module design_1_RandomNumberGenerator_0_0
   design_1_RandomNumberGenerator_0_0_RandomNumberGenerator inst
        (.Clk(Clk),
         .SeedChange(SeedChange),
+        .SelectSquare(SelectSquare),
         .color1(color1),
         .color2(color2),
         .color3(color3),
@@ -53,15 +57,17 @@ endmodule
 (* ORIG_REF_NAME = "RandomNumberGenerator" *) 
 module design_1_RandomNumberGenerator_0_0_RandomNumberGenerator
    (color4,
-    color2,
     color1,
+    SelectSquare,
+    color2,
     color3,
     SeedChange,
     seed,
     Clk);
   output [2:0]color4;
-  output [2:0]color2;
   output [2:0]color1;
+  output [1:0]SelectSquare;
+  output [2:0]color2;
   output [2:0]color3;
   input SeedChange;
   input [3:0]seed;
@@ -69,6 +75,7 @@ module design_1_RandomNumberGenerator_0_0_RandomNumberGenerator
 
   wire Clk;
   wire SeedChange;
+  wire [1:0]SelectSquare;
   wire [2:0]color1;
   wire [2:0]color2;
   wire [2:0]color3;
@@ -78,111 +85,129 @@ module design_1_RandomNumberGenerator_0_0_RandomNumberGenerator
 
   (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT4 #(
-    .INIT(16'hE598)) 
-    \color1[0]_INST_0 
-       (.I0(x[0]),
-        .I1(x[1]),
-        .I2(x[3]),
+    .INIT(16'h8AE3)) 
+    \SelectSquare[0]_INST_0 
+       (.I0(x[3]),
+        .I1(x[0]),
+        .I2(x[1]),
         .I3(x[2]),
-        .O(color1[0]));
+        .O(SelectSquare[0]));
   (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT4 #(
-    .INIT(16'hA1DC)) 
-    \color1[1]_INST_0 
-       (.I0(x[0]),
-        .I1(x[3]),
-        .I2(x[2]),
-        .I3(x[1]),
-        .O(color1[1]));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
-  LUT4 #(
-    .INIT(16'h5BA2)) 
-    \color1[2]_INST_0 
-       (.I0(x[0]),
+    .INIT(16'h1CCE)) 
+    \SelectSquare[1]_INST_0 
+       (.I0(x[3]),
         .I1(x[2]),
         .I2(x[1]),
-        .I3(x[3]),
-        .O(color1[2]));
+        .I3(x[0]),
+        .O(SelectSquare[1]));
   (* SOFT_HLUTNM = "soft_lutpair0" *) 
   LUT4 #(
-    .INIT(16'hB817)) 
-    \color2[0]_INST_0 
-       (.I0(x[0]),
-        .I1(x[1]),
-        .I2(x[3]),
-        .I3(x[2]),
-        .O(color2[0]));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
-  LUT4 #(
-    .INIT(16'h43F2)) 
-    \color2[1]_INST_0 
-       (.I0(x[0]),
-        .I1(x[3]),
-        .I2(x[2]),
-        .I3(x[1]),
-        .O(color2[1]));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
-  LUT4 #(
-    .INIT(16'hE057)) 
-    \color2[2]_INST_0 
-       (.I0(x[0]),
+    .INIT(16'hBC86)) 
+    \color1[0]_INST_0 
+       (.I0(x[3]),
         .I1(x[2]),
-        .I2(x[1]),
-        .I3(x[3]),
-        .O(color2[2]));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
-  LUT4 #(
-    .INIT(16'h173A)) 
-    \color3[0]_INST_0 
-       (.I0(x[0]),
-        .I1(x[3]),
-        .I2(x[1]),
-        .I3(x[2]),
-        .O(color3[0]));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
-  LUT4 #(
-    .INIT(16'h9A71)) 
-    \color3[1]_INST_0 
-       (.I0(x[0]),
-        .I1(x[3]),
-        .I2(x[1]),
-        .I3(x[2]),
-        .O(color3[1]));
+        .I2(x[0]),
+        .I3(x[1]),
+        .O(color1[0]));
   (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT4 #(
-    .INIT(16'hBC2C)) 
-    \color3[2]_INST_0 
-       (.I0(x[0]),
-        .I1(x[3]),
+    .INIT(16'hCA1E)) 
+    \color1[1]_INST_0 
+       (.I0(x[3]),
+        .I1(x[2]),
         .I2(x[1]),
-        .I3(x[2]),
+        .I3(x[0]),
+        .O(color1[1]));
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  LUT4 #(
+    .INIT(16'h678A)) 
+    \color1[2]_INST_0 
+       (.I0(x[3]),
+        .I1(x[1]),
+        .I2(x[2]),
+        .I3(x[0]),
+        .O(color1[2]));
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  LUT4 #(
+    .INIT(16'hC19B)) 
+    \color2[0]_INST_0 
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[0]),
+        .I3(x[1]),
+        .O(color2[0]));
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  LUT4 #(
+    .INIT(16'h19DC)) 
+    \color2[1]_INST_0 
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[0]),
+        .I3(x[1]),
+        .O(color2[1]));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT4 #(
+    .INIT(16'hA1D5)) 
+    \color2[2]_INST_0 
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[1]),
+        .I3(x[0]),
+        .O(color2[2]));
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  LUT4 #(
+    .INIT(16'h157C)) 
+    \color3[0]_INST_0 
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[0]),
+        .I3(x[1]),
+        .O(color3[0]));
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  LUT4 #(
+    .INIT(16'h9C71)) 
+    \color3[1]_INST_0 
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[1]),
+        .I3(x[0]),
+        .O(color3[1]));
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  LUT4 #(
+    .INIT(16'hD4AA)) 
+    \color3[2]_INST_0 
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[0]),
+        .I3(x[1]),
         .O(color3[2]));
   (* SOFT_HLUTNM = "soft_lutpair0" *) 
   LUT4 #(
-    .INIT(16'h76A1)) 
+    .INIT(16'h5CE1)) 
     \color4[0]_INST_0 
-       (.I0(x[0]),
-        .I1(x[3]),
-        .I2(x[2]),
-        .I3(x[1]),
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[1]),
+        .I3(x[0]),
         .O(color4[0]));
   (* SOFT_HLUTNM = "soft_lutpair5" *) 
   LUT4 #(
-    .INIT(16'h18ED)) 
+    .INIT(16'h7239)) 
     \color4[1]_INST_0 
-       (.I0(x[0]),
-        .I1(x[1]),
-        .I2(x[3]),
-        .I3(x[2]),
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[1]),
+        .I3(x[0]),
         .O(color4[1]));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
   LUT4 #(
-    .INIT(16'h6173)) 
+    .INIT(16'h459D)) 
     \color4[2]_INST_0 
-       (.I0(x[0]),
-        .I1(x[3]),
-        .I2(x[2]),
-        .I3(x[1]),
+       (.I0(x[3]),
+        .I1(x[2]),
+        .I2(x[1]),
+        .I3(x[0]),
         .O(color4[2]));
   FDRE #(
     .INIT(1'b0)) 

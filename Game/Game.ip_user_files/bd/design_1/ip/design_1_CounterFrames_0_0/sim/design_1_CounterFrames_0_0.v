@@ -73,8 +73,8 @@ input wire Rst;
 output wire XFramesPast;
 
   CounterFrames #(
-    .LIM(120),
-    .N(7)
+    .LIM(300),
+    .N(9)
   ) inst (
     .newFrame(newFrame),
     .Clk(Clk),

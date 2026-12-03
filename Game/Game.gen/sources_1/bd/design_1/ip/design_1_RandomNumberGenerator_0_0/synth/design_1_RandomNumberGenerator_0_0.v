@@ -62,7 +62,8 @@ module design_1_RandomNumberGenerator_0_0 (
   color1,
   color2,
   color3,
-  color4
+  color4,
+  SelectSquare
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 Clk CLK" *)
@@ -75,6 +76,7 @@ output wire [2 : 0] color1;
 output wire [2 : 0] color2;
 output wire [2 : 0] color3;
 output wire [2 : 0] color4;
+output wire [1 : 0] SelectSquare;
 
   RandomNumberGenerator inst (
     .Clk(Clk),
@@ -83,6 +85,7 @@ output wire [2 : 0] color4;
     .color1(color1),
     .color2(color2),
     .color3(color3),
-    .color4(color4)
+    .color4(color4),
+    .SelectSquare(SelectSquare)
   );
 endmodule

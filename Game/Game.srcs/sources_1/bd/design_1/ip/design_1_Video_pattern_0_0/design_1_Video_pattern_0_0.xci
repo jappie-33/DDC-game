@@ -45,6 +45,7 @@
         "Color2": [ { "direction": "in", "size_left": "2", "size_right": "0" } ],
         "Color3": [ { "direction": "in", "size_left": "2", "size_right": "0" } ],
         "Color4": [ { "direction": "in", "size_left": "2", "size_right": "0" } ],
+        "SelectSquare": [ { "direction": "in", "size_left": "1", "size_right": "0" } ],
         "oRed": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
         "oBlue": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
         "oGreen": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
@@ -85,5 +86,5 @@
       }
     }
   },
-  "checksum": "e7d991f2"
+  "checksum": "415f564a"
 }

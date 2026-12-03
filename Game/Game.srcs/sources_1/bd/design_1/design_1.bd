@@ -229,6 +229,11 @@
             "left": "2",
             "right": "0"
           },
+          "SelectSquare": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
           "oRed": {
             "direction": "O",
             "left": "7",
@@ -499,6 +504,11 @@
             "direction": "O",
             "left": "2",
             "right": "0"
+          },
+          "SelectSquare": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
           }
         }
       },
@@ -562,6 +572,12 @@
           "ShowColorAtRestart_0/NewWave"
         ]
       },
+      "RandomNumberGenerator_0_SelectSquare": {
+        "ports": [
+          "RandomNumberGenerator_0/SelectSquare",
+          "Video_pattern_0/SelectSquare"
+        ]
+      },
       "RandomNumberGenerator_0_color1": {
         "ports": [
           "RandomNumberGenerator_0/color1",
@@ -601,8 +617,8 @@
       "Video_pattern_0_newFrame": {
         "ports": [
           "Video_pattern_0/newFrame",
-          "ShowColorAtRestart_0/NewFrame",
-          "CounterFrames_0/newFrame"
+          "CounterFrames_0/newFrame",
+          "ShowColorAtRestart_0/NewFrame"
         ]
       },
       "Video_pattern_0_oActive": {
@@ -659,10 +675,10 @@
           "Video_timings_0/iClk",
           "rgb2dvi_0/PixelClk",
           "RandomSeedGenerator_0/Clk",
+          "CounterFrames_0/Clk",
           "RandomNumberGenerator_0/Clk",
-          "Video_pattern_0/Clk",
           "ShowColorAtRestart_0/Clk",
-          "CounterFrames_0/Clk"
+          "Video_pattern_0/Clk"
         ]
       },
       "clk_wiz_0_clk_out2": {
@@ -683,9 +699,9 @@
           "rgb2dvi_0/aRst",
           "Video_timings_0/iRst",
           "RandomSeedGenerator_0/Rst",
-          "Video_pattern_0/Rst",
+          "CounterFrames_0/Rst",
           "ShowColorAtRestart_0/Rst",
-          "CounterFrames_0/Rst"
+          "Video_pattern_0/Rst"
         ]
       },
       "rgb2dvi_0_TMDS_Clk_n": {

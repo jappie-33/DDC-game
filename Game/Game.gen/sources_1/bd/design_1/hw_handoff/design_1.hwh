@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec  3 18:10:39 2026" VIVADOVERSION="2025.2.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec  3 19:57:26 2026" VIVADOVERSION="2025.2.1">
 
   <SYSTEMINFO ARCH="zynq" BOARD="tul.com.tw:pynq-z2:part0:1.0" DEVICE="7z020" NAME="design_1" PACKAGE="clg400" SPEEDGRADE="-1"/>
 
@@ -34,9 +34,9 @@
         <CONNECTION INSTANCE="rgb2dvi_0" PORT="aRst"/>
         <CONNECTION INSTANCE="Video_timings_0" PORT="iRst"/>
         <CONNECTION INSTANCE="RandomSeedGenerator_0" PORT="Rst"/>
-        <CONNECTION INSTANCE="Video_pattern_0" PORT="Rst"/>
-        <CONNECTION INSTANCE="ShowColorAtRestart_0" PORT="Rst"/>
         <CONNECTION INSTANCE="CounterFrames_0" PORT="Rst"/>
+        <CONNECTION INSTANCE="ShowColorAtRestart_0" PORT="Rst"/>
+        <CONNECTION INSTANCE="Video_pattern_0" PORT="Rst"/>
       </CONNECTIONS>
     </PORT>
   </EXTERNALPORTS>
@@ -93,6 +93,11 @@
         <PORT DIR="I" NAME="SeedChange" SIGIS="undef" SIGNAME="CounterFrames_0_XFramesPast">
           <CONNECTIONS>
             <CONNECTION INSTANCE="CounterFrames_0" PORT="XFramesPast"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="SelectSquare" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_SelectSquare">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Video_pattern_0" PORT="SelectSquare"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="2" NAME="color1" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_color1">
@@ -158,7 +163,7 @@
     <MODULE COREREVISION="1" FULLNAME="/ShowColorAtRestart_0" HWVERSION="1.0" INSTANCE="ShowColorAtRestart_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="ShowColorAtRestart" VLNV="xilinx.com:module_ref:ShowColorAtRestart:1.0">
       <DOCUMENTS/>
       <PARAMETERS>
-        <PARAMETER NAME="LIM" VALUE="90"/>
+        <PARAMETER NAME="LIM" VALUE="120"/>
         <PARAMETER NAME="N" VALUE="7"/>
         <PARAMETER NAME="Component_Name" VALUE="design_1_ShowColorAtRestart_0_0"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
@@ -234,6 +239,11 @@
             <CONNECTION INSTANCE="External_Ports" PORT="iRst"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" LEFT="1" NAME="SelectSquare" RIGHT="0" SIGIS="undef" SIGNAME="RandomNumberGenerator_0_SelectSquare">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="SelectSquare"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" LEFT="9" NAME="i_CountH" RIGHT="0" SIGIS="undef" SIGNAME="Video_timings_0_oCountH">
           <CONNECTIONS>
             <CONNECTION INSTANCE="Video_timings_0" PORT="oCountH"/>
@@ -246,8 +256,8 @@
         </PORT>
         <PORT DIR="O" NAME="newFrame" SIGIS="undef" SIGNAME="Video_pattern_0_newFrame">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ShowColorAtRestart_0" PORT="NewFrame"/>
             <CONNECTION INSTANCE="CounterFrames_0" PORT="newFrame"/>
+            <CONNECTION INSTANCE="ShowColorAtRestart_0" PORT="NewFrame"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="oActive" SIGIS="undef" SIGNAME="Video_pattern_0_oActive">
@@ -915,10 +925,10 @@
             <CONNECTION INSTANCE="Video_timings_0" PORT="iClk"/>
             <CONNECTION INSTANCE="rgb2dvi_0" PORT="PixelClk"/>
             <CONNECTION INSTANCE="RandomSeedGenerator_0" PORT="Clk"/>
-            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="Clk"/>
-            <CONNECTION INSTANCE="Video_pattern_0" PORT="Clk"/>
-            <CONNECTION INSTANCE="ShowColorAtRestart_0" PORT="Clk"/>
             <CONNECTION INSTANCE="CounterFrames_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="RandomNumberGenerator_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="ShowColorAtRestart_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="Video_pattern_0" PORT="Clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="250000000" DIR="O" NAME="clk_out2" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out2">

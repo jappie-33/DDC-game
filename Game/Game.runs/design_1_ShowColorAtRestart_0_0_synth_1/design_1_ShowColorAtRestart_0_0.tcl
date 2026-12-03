@@ -57,8 +57,6 @@ if {$::dispatch::connected} {
 
 OPTRACE "design_1_ShowColorAtRestart_0_0_synth_1" START { ROLLUP_AUTO }
 set_param general.usePosixSpawnForFork 1
-set_param chipscope.maxJobs 7
-set_param xicom.use_bs_reader 1
 set_msg_config -id {HDL-1065} -limit 10000
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
@@ -83,7 +81,7 @@ set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_verilog -library xil_defaultlib C:/Users/kuipe/vivado/DDC-game/Game/Game.srcs/sources_1/new/ShowColorAtRestart.v
-read_ip -quiet c:/Users/kuipe/vivado/DDC-game/Game/Game.srcs/sources_1/bd/design_1/ip/design_1_ShowColorAtRestart_0_0/design_1_ShowColorAtRestart_0_0.xci
+read_ip -quiet C:/Users/kuipe/vivado/DDC-game/Game/Game.srcs/sources_1/bd/design_1/ip/design_1_ShowColorAtRestart_0_0/design_1_ShowColorAtRestart_0_0.xci
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

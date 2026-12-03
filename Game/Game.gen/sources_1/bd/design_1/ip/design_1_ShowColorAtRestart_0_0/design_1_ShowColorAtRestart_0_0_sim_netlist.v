@@ -2,7 +2,7 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
-// Date        : Thu Dec  3 18:11:13 2026
+// Date        : Thu Dec  3 19:49:20 2026
 // Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_ShowColorAtRestart_0_0/design_1_ShowColorAtRestart_0_0_sim_netlist.v
@@ -65,8 +65,10 @@ module design_1_ShowColorAtRestart_0_0_ShowColorAtRestart
   wire [0:0]counter;
   wire \counter[6]_i_1_n_0 ;
   wire \counter[6]_i_4_n_0 ;
-  wire [6:1]counter_reg;
+  wire [6:3]counter_reg;
   wire \counter_reg_n_0_[0] ;
+  wire \counter_reg_n_0_[1] ;
+  wire \counter_reg_n_0_[2] ;
   wire [6:0]p_0_in;
 
   LUT5 #(
@@ -78,15 +80,14 @@ module design_1_ShowColorAtRestart_0_0_ShowColorAtRestart
         .I3(NewWave),
         .I4(Rst),
         .O(ShowColor_i_1_n_0));
-  LUT6 #(
-    .INIT(64'h01555555FFFFFFFF)) 
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT4 #(
+    .INIT(16'h7FFF)) 
     ShowColor_i_2
-       (.I0(counter_reg[5]),
-        .I1(counter_reg[1]),
-        .I2(counter_reg[2]),
-        .I3(counter_reg[4]),
-        .I4(counter_reg[3]),
-        .I5(counter_reg[6]),
+       (.I0(counter_reg[4]),
+        .I1(counter_reg[3]),
+        .I2(counter_reg[6]),
+        .I3(counter_reg[5]),
         .O(ShowColor_i_2_n_0));
   FDRE ShowColor_reg
        (.C(Clk),
@@ -94,43 +95,43 @@ module design_1_ShowColorAtRestart_0_0_ShowColorAtRestart
         .D(ShowColor_i_1_n_0),
         .Q(ShowColor),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \counter[0]_i_1 
        (.I0(\counter_reg_n_0_[0] ),
         .O(p_0_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \counter[1]_i_1 
        (.I0(\counter_reg_n_0_[0] ),
-        .I1(counter_reg[1]),
+        .I1(\counter_reg_n_0_[1] ),
         .O(p_0_in[1]));
   (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \counter[2]_i_1 
        (.I0(\counter_reg_n_0_[0] ),
-        .I1(counter_reg[1]),
-        .I2(counter_reg[2]),
+        .I1(\counter_reg_n_0_[1] ),
+        .I2(\counter_reg_n_0_[2] ),
         .O(p_0_in[2]));
   (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \counter[3]_i_1 
-       (.I0(counter_reg[1]),
+       (.I0(\counter_reg_n_0_[1] ),
         .I1(\counter_reg_n_0_[0] ),
-        .I2(counter_reg[2]),
+        .I2(\counter_reg_n_0_[2] ),
         .I3(counter_reg[3]),
         .O(p_0_in[3]));
   (* SOFT_HLUTNM = "soft_lutpair0" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \counter[4]_i_1 
-       (.I0(counter_reg[2]),
+       (.I0(\counter_reg_n_0_[2] ),
         .I1(\counter_reg_n_0_[0] ),
-        .I2(counter_reg[1]),
+        .I2(\counter_reg_n_0_[1] ),
         .I3(counter_reg[3]),
         .I4(counter_reg[4]),
         .O(p_0_in[4]));
@@ -138,9 +139,9 @@ module design_1_ShowColorAtRestart_0_0_ShowColorAtRestart
     .INIT(64'h7FFFFFFF80000000)) 
     \counter[5]_i_1 
        (.I0(counter_reg[3]),
-        .I1(counter_reg[1]),
+        .I1(\counter_reg_n_0_[1] ),
         .I2(\counter_reg_n_0_[0] ),
-        .I3(counter_reg[2]),
+        .I3(\counter_reg_n_0_[2] ),
         .I4(counter_reg[4]),
         .I5(counter_reg[5]),
         .O(p_0_in[5]));
@@ -150,12 +151,16 @@ module design_1_ShowColorAtRestart_0_0_ShowColorAtRestart
        (.I0(Rst),
         .I1(NewWave),
         .O(\counter[6]_i_1_n_0 ));
-  LUT2 #(
-    .INIT(4'h8)) 
+  LUT5 #(
+    .INIT(32'h2AAAAAAA)) 
     \counter[6]_i_2 
        (.I0(NewFrame),
-        .I1(ShowColor_i_2_n_0),
+        .I1(counter_reg[5]),
+        .I2(counter_reg[6]),
+        .I3(counter_reg[3]),
+        .I4(counter_reg[4]),
         .O(counter));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \counter[6]_i_3 
@@ -168,9 +173,9 @@ module design_1_ShowColorAtRestart_0_0_ShowColorAtRestart
     .INIT(32'h80000000)) 
     \counter[6]_i_4 
        (.I0(counter_reg[4]),
-        .I1(counter_reg[2]),
+        .I1(\counter_reg_n_0_[2] ),
         .I2(\counter_reg_n_0_[0] ),
-        .I3(counter_reg[1]),
+        .I3(\counter_reg_n_0_[1] ),
         .I4(counter_reg[3]),
         .O(\counter[6]_i_4_n_0 ));
   FDRE \counter_reg[0] 
@@ -183,13 +188,13 @@ module design_1_ShowColorAtRestart_0_0_ShowColorAtRestart
        (.C(Clk),
         .CE(counter),
         .D(p_0_in[1]),
-        .Q(counter_reg[1]),
+        .Q(\counter_reg_n_0_[1] ),
         .R(\counter[6]_i_1_n_0 ));
   FDRE \counter_reg[2] 
        (.C(Clk),
         .CE(counter),
         .D(p_0_in[2]),
-        .Q(counter_reg[2]),
+        .Q(\counter_reg_n_0_[2] ),
         .R(\counter[6]_i_1_n_0 ));
   FDRE \counter_reg[3] 
        (.C(Clk),

@@ -73,7 +73,7 @@ input wire Clk;
 output wire [3 : 0] Seed;
 
   RandomSeedGenerator #(
-    .LIM(11),
+    .LIM(13),
     .N(4)
   ) inst (
     .Button(Button),

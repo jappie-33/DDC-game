@@ -2,7 +2,7 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
--- Date        : Thu Dec  3 18:11:13 2026
+-- Date        : Thu Dec  3 19:49:20 2026
 -- Host        : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               c:/Users/kuipe/vivado/DDC-game/Game/Game.gen/sources_1/bd/design_1/ip/design_1_ShowColorAtRestart_0_0/design_1_ShowColorAtRestart_0_0_sim_netlist.vhdl
@@ -34,15 +34,19 @@ architecture STRUCTURE of design_1_ShowColorAtRestart_0_0_ShowColorAtRestart is
   signal counter : STD_LOGIC_VECTOR ( 0 to 0 );
   signal \counter[6]_i_1_n_0\ : STD_LOGIC;
   signal \counter[6]_i_4_n_0\ : STD_LOGIC;
-  signal counter_reg : STD_LOGIC_VECTOR ( 6 downto 1 );
+  signal counter_reg : STD_LOGIC_VECTOR ( 6 downto 3 );
   signal \counter_reg_n_0_[0]\ : STD_LOGIC;
+  signal \counter_reg_n_0_[1]\ : STD_LOGIC;
+  signal \counter_reg_n_0_[2]\ : STD_LOGIC;
   signal p_0_in : STD_LOGIC_VECTOR ( 6 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \counter[0]_i_1\ : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of \counter[1]_i_1\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of ShowColor_i_2 : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \counter[0]_i_1\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \counter[1]_i_1\ : label is "soft_lutpair3";
   attribute SOFT_HLUTNM of \counter[2]_i_1\ : label is "soft_lutpair1";
   attribute SOFT_HLUTNM of \counter[3]_i_1\ : label is "soft_lutpair1";
   attribute SOFT_HLUTNM of \counter[4]_i_1\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of \counter[6]_i_3\ : label is "soft_lutpair2";
   attribute SOFT_HLUTNM of \counter[6]_i_4\ : label is "soft_lutpair0";
 begin
   ShowColor <= \^showcolor\;
@@ -58,17 +62,15 @@ ShowColor_i_1: unisim.vcomponents.LUT5
       I4 => Rst,
       O => ShowColor_i_1_n_0
     );
-ShowColor_i_2: unisim.vcomponents.LUT6
+ShowColor_i_2: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"01555555FFFFFFFF"
+      INIT => X"7FFF"
     )
         port map (
-      I0 => counter_reg(5),
-      I1 => counter_reg(1),
-      I2 => counter_reg(2),
-      I3 => counter_reg(4),
-      I4 => counter_reg(3),
-      I5 => counter_reg(6),
+      I0 => counter_reg(4),
+      I1 => counter_reg(3),
+      I2 => counter_reg(6),
+      I3 => counter_reg(5),
       O => ShowColor_i_2_n_0
     );
 ShowColor_reg: unisim.vcomponents.FDRE
@@ -93,7 +95,7 @@ ShowColor_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => \counter_reg_n_0_[0]\,
-      I1 => counter_reg(1),
+      I1 => \counter_reg_n_0_[1]\,
       O => p_0_in(1)
     );
 \counter[2]_i_1\: unisim.vcomponents.LUT3
@@ -102,8 +104,8 @@ ShowColor_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => \counter_reg_n_0_[0]\,
-      I1 => counter_reg(1),
-      I2 => counter_reg(2),
+      I1 => \counter_reg_n_0_[1]\,
+      I2 => \counter_reg_n_0_[2]\,
       O => p_0_in(2)
     );
 \counter[3]_i_1\: unisim.vcomponents.LUT4
@@ -111,9 +113,9 @@ ShowColor_reg: unisim.vcomponents.FDRE
       INIT => X"7F80"
     )
         port map (
-      I0 => counter_reg(1),
+      I0 => \counter_reg_n_0_[1]\,
       I1 => \counter_reg_n_0_[0]\,
-      I2 => counter_reg(2),
+      I2 => \counter_reg_n_0_[2]\,
       I3 => counter_reg(3),
       O => p_0_in(3)
     );
@@ -122,9 +124,9 @@ ShowColor_reg: unisim.vcomponents.FDRE
       INIT => X"7FFF8000"
     )
         port map (
-      I0 => counter_reg(2),
+      I0 => \counter_reg_n_0_[2]\,
       I1 => \counter_reg_n_0_[0]\,
-      I2 => counter_reg(1),
+      I2 => \counter_reg_n_0_[1]\,
       I3 => counter_reg(3),
       I4 => counter_reg(4),
       O => p_0_in(4)
@@ -135,9 +137,9 @@ ShowColor_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => counter_reg(3),
-      I1 => counter_reg(1),
+      I1 => \counter_reg_n_0_[1]\,
       I2 => \counter_reg_n_0_[0]\,
-      I3 => counter_reg(2),
+      I3 => \counter_reg_n_0_[2]\,
       I4 => counter_reg(4),
       I5 => counter_reg(5),
       O => p_0_in(5)
@@ -151,13 +153,16 @@ ShowColor_reg: unisim.vcomponents.FDRE
       I1 => NewWave,
       O => \counter[6]_i_1_n_0\
     );
-\counter[6]_i_2\: unisim.vcomponents.LUT2
+\counter[6]_i_2\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"8"
+      INIT => X"2AAAAAAA"
     )
         port map (
       I0 => NewFrame,
-      I1 => ShowColor_i_2_n_0,
+      I1 => counter_reg(5),
+      I2 => counter_reg(6),
+      I3 => counter_reg(3),
+      I4 => counter_reg(4),
       O => counter(0)
     );
 \counter[6]_i_3\: unisim.vcomponents.LUT3
@@ -176,9 +181,9 @@ ShowColor_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => counter_reg(4),
-      I1 => counter_reg(2),
+      I1 => \counter_reg_n_0_[2]\,
       I2 => \counter_reg_n_0_[0]\,
-      I3 => counter_reg(1),
+      I3 => \counter_reg_n_0_[1]\,
       I4 => counter_reg(3),
       O => \counter[6]_i_4_n_0\
     );
@@ -195,7 +200,7 @@ ShowColor_reg: unisim.vcomponents.FDRE
       C => Clk,
       CE => counter(0),
       D => p_0_in(1),
-      Q => counter_reg(1),
+      Q => \counter_reg_n_0_[1]\,
       R => \counter[6]_i_1_n_0\
     );
 \counter_reg[2]\: unisim.vcomponents.FDRE
@@ -203,7 +208,7 @@ ShowColor_reg: unisim.vcomponents.FDRE
       C => Clk,
       CE => counter(0),
       D => p_0_in(2),
-      Q => counter_reg(2),
+      Q => \counter_reg_n_0_[2]\,
       R => \counter[6]_i_1_n_0\
     );
 \counter_reg[3]\: unisim.vcomponents.FDRE
