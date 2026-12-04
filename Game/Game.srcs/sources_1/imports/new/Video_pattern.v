@@ -23,8 +23,9 @@ module Video_pattern(
 input Clk,Rst,DisplayColor,
 input[9:0] i_CountH,i_CountV,
 input [2:0] Color1,Color2,Color3,Color4,
-input [1:0] SelectSquare,
+input [1:0] SelectSquare, State,
 output [7:0] oRed,oBlue,oGreen,
+output [1:0] lives,
 output oActive,
 output newFrame
 );
@@ -68,21 +69,29 @@ always @(posedge Clk)
 
 begin
     if (inFrame)begin
-        if (DisplayColor) begin
-            if (DisplaySquare) rgb = NumberToRGB(TargetColor);
-            else if (DisplaySquareBorder) rgb = 24'h000000;
-            else if (inSquare1) rgb=NumberToRGB(Color1);
-            else if (inSquare2) rgb=NumberToRGB(Color2);
-            else if (inSquare3) rgb=NumberToRGB(Color3);
-            else if (inSquare4) rgb=NumberToRGB(Color4);
-            end
-        else begin
-            if (inSquare1) rgb=NumberToRGB(Color1);
-            if (inSquare2) rgb=NumberToRGB(Color2);
-            if (inSquare3) rgb=NumberToRGB(Color3);
-            if (inSquare4) rgb=NumberToRGB(Color4);
-            end
+        if (State == 1) begin
+            rgb = 24'h000000;
         end
+        else if (State == 2 ) begin
+            if (DisplayColor) begin
+                if (DisplaySquare) rgb = NumberToRGB(TargetColor);
+                else if (DisplaySquareBorder) rgb = 24'h000000;
+                else if (inSquare1) rgb=NumberToRGB(Color1);
+                else if (inSquare2) rgb=NumberToRGB(Color2);
+                else if (inSquare3) rgb=NumberToRGB(Color3);
+                else if (inSquare4) rgb=NumberToRGB(Color4);
+             end
+                else begin
+                    if (inSquare1) rgb=NumberToRGB(Color1);
+                    if (inSquare2) rgb=NumberToRGB(Color2);
+                    if (inSquare3) rgb=NumberToRGB(Color3);
+                    if (inSquare4) rgb=NumberToRGB(Color4);
+                end
+        end
+        else if ( State == 0) begin
+            rgb = 24'h000000;
+        end
+    end
     
     else rgb=24'h000000; // buiten het frame is zowel oRed,oGreen en oBlue =0
 end
