@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
-| Date             : Wed Nov 18 20:29:13 2026
+| Date             : Thu Dec  3 20:00:22 2026
 | Host             : ADQ5QC175DA94 running 64-bit major release  (build 9200)
 | Command          : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 | Design           : design_1_wrapper
@@ -30,7 +30,7 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.354        |
+| Total On-Chip Power (W)  | 0.355        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
 | Dynamic (W)              | 0.245        |
@@ -53,15 +53,15 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.003 |       10 |       --- |             --- |
-| Slice Logic    |    <0.001 |      452 |       --- |             --- |
-|   LUT as Logic |    <0.001 |      211 |     53200 |            0.40 |
-|   Register     |    <0.001 |      150 |    106400 |            0.14 |
-|   Others       |     0.000 |       27 |       --- |             --- |
-| Signals        |    <0.001 |      344 |       --- |             --- |
+| Slice Logic    |    <0.001 |      542 |       --- |             --- |
+|   LUT as Logic |    <0.001 |      244 |     53200 |            0.46 |
+|   Register     |    <0.001 |      181 |    106400 |            0.17 |
+|   Others       |     0.000 |       33 |       --- |             --- |
+| Signals        |    <0.001 |      415 |       --- |             --- |
 | MMCM           |     0.107 |        1 |         4 |           25.00 |
 | I/O            |     0.134 |       10 |       125 |            8.00 |
 | Static Power   |     0.110 |          |           |                 |
-| Total          |     0.354 |          |           |                 |
+| Total          |     0.355 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 

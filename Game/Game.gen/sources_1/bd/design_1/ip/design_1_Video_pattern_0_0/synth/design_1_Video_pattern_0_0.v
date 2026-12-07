@@ -56,33 +56,60 @@
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module design_1_Video_pattern_0_0 (
-  iClk,
-  iRst,
+  Clk,
+  Rst,
+  DisplayColor,
   i_CountH,
   i_CountV,
+  Color1,
+  Color2,
+  Color3,
+  Color4,
+  SelectSquare,
   oRed,
   oBlue,
   oGreen,
-  oActive
+  oActive,
+  newFrame
 );
 
-input wire iClk;
-input wire iRst;
+(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 Clk CLK" *)
+(* X_INTERFACE_MODE = "slave" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME Clk, ASSOCIATED_RESET Rst, FREQ_HZ 25000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN /clk_wiz_0_clk_out1, INSERT_VIP 0" *)
+input wire Clk;
+(* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 Rst RST" *)
+(* X_INTERFACE_MODE = "slave" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME Rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+input wire Rst;
+input wire DisplayColor;
 input wire [9 : 0] i_CountH;
 input wire [9 : 0] i_CountV;
+input wire [2 : 0] Color1;
+input wire [2 : 0] Color2;
+input wire [2 : 0] Color3;
+input wire [2 : 0] Color4;
+input wire [1 : 0] SelectSquare;
 output wire [7 : 0] oRed;
 output wire [7 : 0] oBlue;
 output wire [7 : 0] oGreen;
 output wire oActive;
+output wire newFrame;
 
   Video_pattern inst (
-    .iClk(iClk),
-    .iRst(iRst),
+    .Clk(Clk),
+    .Rst(Rst),
+    .DisplayColor(DisplayColor),
     .i_CountH(i_CountH),
     .i_CountV(i_CountV),
+    .Color1(Color1),
+    .Color2(Color2),
+    .Color3(Color3),
+    .Color4(Color4),
+    .SelectSquare(SelectSquare),
     .oRed(oRed),
     .oBlue(oBlue),
     .oGreen(oGreen),
-    .oActive(oActive)
+    .oActive(oActive),
+    .newFrame(newFrame)
   );
 endmodule

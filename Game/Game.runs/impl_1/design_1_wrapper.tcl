@@ -1,5 +1,5 @@
 namespace eval ::optrace {
-  variable script "C:/Users/kuipe/vivado/Game/Game.runs/impl_1/design_1_wrapper.tcl"
+  variable script "C:/Users/kuipe/vivado/DDC-game/Game/Game.runs/impl_1/design_1_wrapper.tcl"
   variable category "vivado_impl"
 }
 
@@ -111,7 +111,7 @@ set rc [catch {
   set_param xicom.use_bs_reader 1
   set_param runs.launchOptions { -jobs 14  }
   open_checkpoint design_1_wrapper_routed.dcp
-  set_property webtalk.parent_dir C:/Users/kuipe/vivado/Game/Game.cache/wt [current_project]
+  set_property webtalk.parent_dir C:/Users/kuipe/vivado/DDC-game/Game/Game.cache/wt [current_project]
 set_property TOP design_1_wrapper [current_fileset]
 OPTRACE "read constraints: write_bitstream" START { }
 OPTRACE "read constraints: write_bitstream" END { }
