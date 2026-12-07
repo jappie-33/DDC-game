@@ -309,13 +309,13 @@
             "value": "25"
           },
           "CLKOUT2_JITTER": {
-            "value": "104.759"
+            "value": "119.348"
           },
           "CLKOUT2_PHASE_ERROR": {
             "value": "96.948"
           },
           "CLKOUT2_REQUESTED_OUT_FREQ": {
-            "value": "250"
+            "value": "125"
           },
           "CLKOUT2_USED": {
             "value": "true"
@@ -330,7 +330,7 @@
             "value": "40.000"
           },
           "MMCM_CLKOUT1_DIVIDE": {
-            "value": "4"
+            "value": "8"
           },
           "NUM_OUT_CLKS": {
             "value": "2"
@@ -1136,8 +1136,8 @@
           "debounce_switch_1/i_Clk",
           "debounce_switch_2/i_Clk",
           "debounce_switch_3/i_Clk",
-          "CircleOverlay_0/iClk",
-          "LED_toggling_FSM_0/iClk"
+          "LED_toggling_FSM_0/iClk",
+          "CircleOverlay_0/iClk"
         ]
       },
       "clk_wiz_0_clk_out2": {
