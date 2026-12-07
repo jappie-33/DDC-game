@@ -1,0 +1,22 @@
+# Vivado tijdelijke bestanden
+*.jou
+*.log
+*.str
+
+# Cache en gegenereerde bestanden
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+
+# Back-ups
+*.backup.*
+*.tmp
+
+# Windows en VS Code
+Thumbs.db
+.vscode/
+**/dfx_runtime.txt
+**/*.dcp
