@@ -8,13 +8,13 @@
     "gen_directory": "../../../../../../Game.gen/sources_1/bd/design_1/ip/design_1_CounterFrames_0_0",
     "parameters": {
       "component_parameters": {
-        "LIM": [ { "value": "300", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "N": [ { "value": "9", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "LIM": [ { "value": "180", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "N": [ { "value": "8", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "Component_Name": [ { "value": "design_1_CounterFrames_0_0", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
-        "LIM": [ { "value": "300", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "N": [ { "value": "9", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+        "LIM": [ { "value": "180", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "N": [ { "value": "8", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },
       "project_parameters": {
         "ARCHITECTURE": [ { "value": "zynq", "resolve_type": "generated", "usage": "all" } ],
@@ -81,5 +81,5 @@
       }
     }
   },
-  "checksum": "329dcad1"
+  "checksum": "fbc94171"
 }

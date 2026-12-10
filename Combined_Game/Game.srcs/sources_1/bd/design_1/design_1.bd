@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x150B0EC66C515E48",
+      "boundary_crc": "0xACD3D6A326146058",
       "device": "xc7z020clg400-1",
       "gen_directory": "../../../../Game.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -26,7 +26,8 @@
       "debounce_switch_1": "",
       "debounce_switch_2": "",
       "debounce_switch_3": "",
-      "debounce_switch_5": ""
+      "debounce_switch_5": "",
+      "GameLives_0": ""
     },
     "ports": {
       "iRst": {
@@ -123,17 +124,10 @@
       "iPR": {
         "direction": "I"
       },
-      "oLEDUp": {
-        "direction": "O"
-      },
-      "oLEDDown": {
-        "direction": "O"
-      },
-      "oLEDLeft": {
-        "direction": "O"
-      },
-      "oLEDRight": {
-        "direction": "O"
+      "oLEDs": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
       }
     },
     "components": {
@@ -285,6 +279,9 @@
           },
           "newFrame": {
             "direction": "O"
+          },
+          "iGameOver": {
+            "direction": "I"
           }
         }
       },
@@ -951,6 +948,92 @@
             "direction": "O"
           }
         }
+      },
+      "GameLives_0": {
+        "vlnv": "xilinx.com:module_ref:GameLives:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_GameLives_0_0",
+        "xci_path": "ip\\design_1_GameLives_0_0\\design_1_GameLives_0_0.xci",
+        "inst_hier_path": "GameLives_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "GameLives",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iRst": {
+            "direction": "I"
+          },
+          "iClk": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "iCheck": {
+            "direction": "I"
+          },
+          "iShapeX": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iShapeY": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iShapeSize": {
+            "direction": "I",
+            "left": "5",
+            "right": "0"
+          },
+          "iColor1": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "iColor2": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "iColor3": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "iColor4": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "iSelectSquare": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "oLEDs": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "oGameOver": {
+            "direction": "O"
+          }
+        }
       }
     },
     "nets": {
@@ -977,78 +1060,75 @@
           "CounterFrames_0/XFramesPast",
           "RandomSeedGenerator_0/Button",
           "RandomNumberGenerator_0/SeedChange",
-          "ShowColorAtRestart_0/NewWave"
+          "ShowColorAtRestart_0/NewWave",
+          "GameLives_0/iCheck"
         ]
       },
-      "LED_toggling_FSM_0_oLEDDown": {
+      "GameLives_0_oGameOver": {
         "ports": [
-          "LED_toggling_FSM_0/oLEDDown",
-          "oLEDDown"
+          "GameLives_0/oGameOver",
+          "Video_pattern_0/iGameOver"
         ]
       },
-      "LED_toggling_FSM_0_oLEDLeft": {
+      "GameLives_0_oLEDs": {
         "ports": [
-          "LED_toggling_FSM_0/oLEDLeft",
-          "oLEDLeft"
-        ]
-      },
-      "LED_toggling_FSM_0_oLEDRight": {
-        "ports": [
-          "LED_toggling_FSM_0/oLEDRight",
-          "oLEDRight"
-        ]
-      },
-      "LED_toggling_FSM_0_oLEDUp": {
-        "ports": [
-          "LED_toggling_FSM_0/oLEDUp",
-          "oLEDUp"
+          "GameLives_0/oLEDs",
+          "oLEDs"
         ]
       },
       "LED_toggling_FSM_0_oShapeSize": {
         "ports": [
           "LED_toggling_FSM_0/oShapeSize",
+          "GameLives_0/iShapeSize",
           "CircleOverlay_0/iShapeSize"
         ]
       },
       "LED_toggling_FSM_0_oShapeX": {
         "ports": [
           "LED_toggling_FSM_0/oShapeX",
+          "GameLives_0/iShapeX",
           "CircleOverlay_0/iShapeX"
         ]
       },
       "LED_toggling_FSM_0_oShapeY": {
         "ports": [
           "LED_toggling_FSM_0/oShapeY",
+          "GameLives_0/iShapeY",
           "CircleOverlay_0/iShapeY"
         ]
       },
       "RandomNumberGenerator_0_SelectSquare": {
         "ports": [
           "RandomNumberGenerator_0/SelectSquare",
+          "GameLives_0/iSelectSquare",
           "Video_pattern_0/SelectSquare"
         ]
       },
       "RandomNumberGenerator_0_color1": {
         "ports": [
           "RandomNumberGenerator_0/color1",
+          "GameLives_0/iColor1",
           "Video_pattern_0/Color1"
         ]
       },
       "RandomNumberGenerator_0_color2": {
         "ports": [
           "RandomNumberGenerator_0/color2",
+          "GameLives_0/iColor2",
           "Video_pattern_0/Color2"
         ]
       },
       "RandomNumberGenerator_0_color3": {
         "ports": [
           "RandomNumberGenerator_0/color3",
+          "GameLives_0/iColor3",
           "Video_pattern_0/Color3"
         ]
       },
       "RandomNumberGenerator_0_color4": {
         "ports": [
           "RandomNumberGenerator_0/color4",
+          "GameLives_0/iColor4",
           "Video_pattern_0/Color4"
         ]
       },
@@ -1067,8 +1147,8 @@
       "Video_pattern_0_newFrame": {
         "ports": [
           "Video_pattern_0/newFrame",
-          "CounterFrames_0/newFrame",
-          "ShowColorAtRestart_0/NewFrame"
+          "ShowColorAtRestart_0/NewFrame",
+          "CounterFrames_0/newFrame"
         ]
       },
       "Video_pattern_0_oActive": {
@@ -1127,16 +1207,17 @@
           "Video_timings_0/iClk",
           "rgb2dvi_0/PixelClk",
           "RandomSeedGenerator_0/Clk",
-          "CounterFrames_0/Clk",
           "RandomNumberGenerator_0/Clk",
           "ShowColorAtRestart_0/Clk",
-          "Video_pattern_0/Clk",
           "debounce_switch_5/i_Clk",
           "debounce_switch_0/i_Clk",
           "debounce_switch_1/i_Clk",
           "debounce_switch_2/i_Clk",
           "debounce_switch_3/i_Clk",
           "LED_toggling_FSM_0/iClk",
+          "CounterFrames_0/Clk",
+          "GameLives_0/iClk",
+          "Video_pattern_0/Clk",
           "CircleOverlay_0/iClk"
         ]
       },
@@ -1188,10 +1269,11 @@
           "rgb2dvi_0/aRst",
           "Video_timings_0/iRst",
           "RandomSeedGenerator_0/Rst",
-          "CounterFrames_0/Rst",
           "ShowColorAtRestart_0/Rst",
-          "Video_pattern_0/Rst",
           "debounce_switch_0/i_Switch",
+          "CounterFrames_0/Rst",
+          "GameLives_0/iRst",
+          "Video_pattern_0/Rst",
           "CircleOverlay_0/iRst"
         ]
       },

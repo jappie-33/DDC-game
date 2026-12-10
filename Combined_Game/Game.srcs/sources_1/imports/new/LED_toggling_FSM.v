@@ -16,8 +16,8 @@ module LED_toggling_FSM(
     localparam SL = 3'd3;
     localparam SR = 3'd4;
 
-    localparam [5:0] SHAPE_SIZE = 6'd50;
-    localparam [9:0] STEP       = 10'd5;
+    localparam [5:0] SHAPE_SIZE = 6'd40;
+    localparam [9:0] STEP       = 10'd2;
     localparam [9:0] MAX_X      = 10'd640 - SHAPE_SIZE;
     localparam [9:0] MAX_Y      = 10'd480 - SHAPE_SIZE;
 
@@ -27,7 +27,7 @@ module LED_toggling_FSM(
 
     reg [9:0] rShapeX, rShapeY;
 
-    timer_1s #(.CLK_FREQ(250_000)) timer_1s_inst(
+    timer_1s #(.CLK_FREQ(833_333)) timer_1s_inst(
         .iClk(iClk),
         .iRst(rRst_T),
         .oQ(timer)

@@ -47,6 +47,7 @@ module CircleOverlay(
 
     assign SignalSum = {1'b0, SignalH} + {1'b0, SignalV};
     
+    
     always @(posedge iClk) begin
     if (iRst) begin
     CountH_Delayed <= 10'd0;

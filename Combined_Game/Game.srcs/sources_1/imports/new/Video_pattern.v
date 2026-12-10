@@ -8,7 +8,8 @@ module Video_pattern(
     input [1:0] SelectSquare,
     output [7:0] oRed, oBlue, oGreen,
     output oActive,
-    output newFrame
+    output newFrame,
+    input wire iGameOver
 );
 
     // Controle van het zichtbare beeld
@@ -72,7 +73,10 @@ module Video_pattern(
     always @(posedge Clk) begin
 
         if (!inFrame) begin
-            rgb <= 24'h000000;
+            rgb <= 24'hFF0000;
+        end
+        else if (iGameOver) begin
+            rgb <= 24'hFF0000;
         end
 
         else if (DisplayColor && DisplaySquare) begin

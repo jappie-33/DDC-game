@@ -1,87 +1,83 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.445577",
-   "Default View_TopLeft":"-83,-7",
+   "Default View_ScaleFactor":"0.582192",
+   "Default View_TopLeft":"852,132",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
 #  -string -flagsOSRD
-preplace port port-id_iRst -pg 1 -lvl 0 -x -10 -y 470 -defaultsOSRD
-preplace port port-id_iClk -pg 1 -lvl 0 -x -10 -y 260 -defaultsOSRD
-preplace port port-id_TMDS_Clk_p -pg 1 -lvl 9 -x 2490 -y 110 -defaultsOSRD
-preplace port port-id_TMDS_Clk_n -pg 1 -lvl 9 -x 2490 -y 130 -defaultsOSRD
-preplace port port-id_iPU -pg 1 -lvl 0 -x -10 -y 1040 -defaultsOSRD
-preplace port port-id_iPD -pg 1 -lvl 0 -x -10 -y 800 -defaultsOSRD
-preplace port port-id_iPL -pg 1 -lvl 0 -x -10 -y 680 -defaultsOSRD
-preplace port port-id_iPR -pg 1 -lvl 0 -x -10 -y 920 -defaultsOSRD
-preplace port port-id_oLEDUp -pg 1 -lvl 9 -x 2490 -y 500 -defaultsOSRD
-preplace port port-id_oLEDDown -pg 1 -lvl 9 -x 2490 -y 520 -defaultsOSRD
-preplace port port-id_oLEDLeft -pg 1 -lvl 9 -x 2490 -y 540 -defaultsOSRD
-preplace port port-id_oLEDRight -pg 1 -lvl 9 -x 2490 -y 560 -defaultsOSRD
-preplace portBus TMDS_Data_p -pg 1 -lvl 9 -x 2490 -y 150 -defaultsOSRD
-preplace portBus TMDS_Data_n -pg 1 -lvl 9 -x 2490 -y 170 -defaultsOSRD
-preplace inst Video_timings_0 -pg 1 -lvl 4 -x 910 -y 180 -defaultsOSRD
-preplace inst Video_pattern_0 -pg 1 -lvl 5 -x 1280 -y 330 -defaultsOSRD
-preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 110 -y 260 -defaultsOSRD
-preplace inst rgb2dvi_0 -pg 1 -lvl 8 -x 2300 -y 130 -defaultsOSRD
-preplace inst xlconcat_0 -pg 1 -lvl 7 -x 1980 -y 270 -defaultsOSRD
-preplace inst CounterFrames_0 -pg 1 -lvl 2 -x 360 -y 560 -defaultsOSRD
-preplace inst RandomSeedGenerator_0 -pg 1 -lvl 3 -x 620 -y 380 -defaultsOSRD
-preplace inst RandomNumberGenerator_0 -pg 1 -lvl 4 -x 910 -y 380 -defaultsOSRD
-preplace inst ShowColorAtRestart_0 -pg 1 -lvl 4 -x 910 -y 580 -defaultsOSRD
-preplace inst LED_toggling_FSM_0 -pg 1 -lvl 8 -x 2300 -y 560 -defaultsOSRD
-preplace inst CircleOverlay_0 -pg 1 -lvl 6 -x 1680 -y 270 -defaultsOSRD
-preplace inst debounce_switch_0 -pg 1 -lvl 7 -x 1980 -y 530 -defaultsOSRD
-preplace inst debounce_switch_1 -pg 1 -lvl 7 -x 1980 -y 1030 -defaultsOSRD
-preplace inst debounce_switch_2 -pg 1 -lvl 7 -x 1980 -y 790 -defaultsOSRD
-preplace inst debounce_switch_3 -pg 1 -lvl 7 -x 1980 -y 670 -defaultsOSRD
-preplace inst debounce_switch_5 -pg 1 -lvl 7 -x 1980 -y 910 -defaultsOSRD
-preplace netloc CircleOverlay_0_oBlue 1 6 1 1850 250n
-preplace netloc CircleOverlay_0_oGreen 1 6 1 1860 250n
-preplace netloc CircleOverlay_0_oRed 1 6 1 N 290
-preplace netloc CounterFrames_0_XFramesPast 1 2 2 510 300 740
-preplace netloc LED_toggling_FSM_0_oLEDDown 1 8 1 NJ 520
-preplace netloc LED_toggling_FSM_0_oLEDLeft 1 8 1 NJ 540
-preplace netloc LED_toggling_FSM_0_oLEDRight 1 8 1 NJ 560
-preplace netloc LED_toggling_FSM_0_oLEDUp 1 8 1 NJ 500
-preplace netloc LED_toggling_FSM_0_oShapeSize 1 5 4 1530 600 NJ 600 2090J 680 2460
-preplace netloc LED_toggling_FSM_0_oShapeX 1 5 4 1540 60 NJ 60 2120J 260 2460
-preplace netloc LED_toggling_FSM_0_oShapeY 1 5 4 1540 420 NJ 420 NJ 420 2470
-preplace netloc RandomNumberGenerator_0_SelectSquare 1 4 1 N 420
-preplace netloc RandomNumberGenerator_0_color1 1 4 1 N 340
-preplace netloc RandomNumberGenerator_0_color2 1 4 1 N 360
-preplace netloc RandomNumberGenerator_0_color3 1 4 1 N 380
-preplace netloc RandomNumberGenerator_0_color4 1 4 1 N 400
-preplace netloc RandomSeedGenerator_0_Seed 1 3 1 730 380n
-preplace netloc ShowColorAtRestart_0_ShowColor 1 4 1 1130 280n
-preplace netloc Video_pattern_0_newFrame 1 1 5 230 480 NJ 480 730 480 NJ 480 1430
-preplace netloc Video_pattern_0_oActive 1 5 3 1460J 70 NJ 70 2130
-preplace netloc Video_pattern_0_oBlue 1 5 1 1450 310n
-preplace netloc Video_pattern_0_oGreen 1 5 1 1430 330n
-preplace netloc Video_pattern_0_oRed 1 5 1 1440 290n
-preplace netloc Video_timings_0_oCountH 1 4 2 1070 160 1500
-preplace netloc Video_timings_0_oCountV 1 4 2 1120 170 1470
-preplace netloc Video_timings_0_oHS 1 4 4 1110 110 1520J 100 NJ 100 NJ
-preplace netloc Video_timings_0_oVS 1 4 4 1100 80 NJ 80 NJ 80 2090J
-preplace netloc clk_wiz_0_clk_out1 1 1 7 210 290 490 290 760 270 1130 180 1490 120 1840 180 2140
-preplace netloc clk_wiz_0_clk_out2 1 1 7 200J 80 NJ 80 NJ 80 1090J 90 NJ 90 NJ 90 2110
-preplace netloc debounce_switch_0_o_Switch 1 7 1 N 530
-preplace netloc debounce_switch_1_o_Switch 1 7 1 2120 550n
-preplace netloc debounce_switch_2_o_Switch 1 7 1 2100 570n
-preplace netloc debounce_switch_3_o_Switch 1 7 1 2110 590n
-preplace netloc debounce_switch_5_o_Switch 1 7 1 2130 610n
-preplace netloc iClk_1 1 0 1 NJ 260
-preplace netloc iRst_0_1 1 0 8 NJ 470 220 380 500 280 750 90 1080 100 1510 110 1870 160 N
-preplace netloc i_Switch_0_1 1 0 7 NJ 1040 NJ 1040 NJ 1040 NJ 1040 NJ 1040 NJ 1040 NJ
-preplace netloc i_Switch_1_1 1 0 7 NJ 800 NJ 800 NJ 800 NJ 800 NJ 800 NJ 800 NJ
-preplace netloc i_Switch_2_1 1 0 7 NJ 680 NJ 680 NJ 680 NJ 680 NJ 680 NJ 680 NJ
-preplace netloc i_Switch_3_1 1 0 7 NJ 920 NJ 920 NJ 920 NJ 920 NJ 920 NJ 920 NJ
-preplace netloc rgb2dvi_0_TMDS_Clk_n 1 8 1 NJ 130
-preplace netloc rgb2dvi_0_TMDS_Clk_p 1 8 1 NJ 110
-preplace netloc rgb2dvi_0_TMDS_Data_n 1 8 1 NJ 170
-preplace netloc rgb2dvi_0_TMDS_Data_p 1 8 1 NJ 150
-preplace netloc xlconcat_0_dout 1 7 1 2100 80n
-levelinfo -pg 1 -10 110 360 620 910 1280 1680 1980 2300 2490
-pagesize -pg 1 -db -bbox -sgen -90 0 2670 1100
+preplace port port-id_iRst -pg 1 -lvl 0 -x 0 -y 810 -defaultsOSRD
+preplace port port-id_iClk -pg 1 -lvl 0 -x 0 -y 940 -defaultsOSRD
+preplace port port-id_TMDS_Clk_p -pg 1 -lvl 9 -x 2500 -y 560 -defaultsOSRD
+preplace port port-id_TMDS_Clk_n -pg 1 -lvl 9 -x 2500 -y 580 -defaultsOSRD
+preplace port port-id_iPU -pg 1 -lvl 0 -x 0 -y 1330 -defaultsOSRD
+preplace port port-id_iPD -pg 1 -lvl 0 -x 0 -y 650 -defaultsOSRD
+preplace port port-id_iPL -pg 1 -lvl 0 -x 0 -y 710 -defaultsOSRD
+preplace port port-id_iPR -pg 1 -lvl 0 -x 0 -y 870 -defaultsOSRD
+preplace portBus TMDS_Data_p -pg 1 -lvl 9 -x 2500 -y 600 -defaultsOSRD
+preplace portBus TMDS_Data_n -pg 1 -lvl 9 -x 2500 -y 620 -defaultsOSRD
+preplace portBus oLEDs -pg 1 -lvl 9 -x 2500 -y 280 -defaultsOSRD
+preplace inst Video_timings_0 -pg 1 -lvl 4 -x 920 -y 480 -defaultsOSRD
+preplace inst Video_pattern_0 -pg 1 -lvl 5 -x 1330 -y 160 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 110 -y 940 -defaultsOSRD
+preplace inst rgb2dvi_0 -pg 1 -lvl 8 -x 2320 -y 580 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 7 -x 1980 -y 530 -defaultsOSRD
+preplace inst CounterFrames_0 -pg 1 -lvl 2 -x 360 -y 790 -defaultsOSRD
+preplace inst RandomSeedGenerator_0 -pg 1 -lvl 3 -x 610 -y 800 -defaultsOSRD
+preplace inst RandomNumberGenerator_0 -pg 1 -lvl 4 -x 920 -y 280 -defaultsOSRD
+preplace inst ShowColorAtRestart_0 -pg 1 -lvl 4 -x 920 -y 1040 -defaultsOSRD
+preplace inst LED_toggling_FSM_0 -pg 1 -lvl 5 -x 1330 -y 640 -defaultsOSRD
+preplace inst CircleOverlay_0 -pg 1 -lvl 6 -x 1730 -y 530 -defaultsOSRD
+preplace inst debounce_switch_0 -pg 1 -lvl 4 -x 920 -y 1200 -defaultsOSRD
+preplace inst debounce_switch_1 -pg 1 -lvl 4 -x 920 -y 1320 -defaultsOSRD
+preplace inst debounce_switch_2 -pg 1 -lvl 4 -x 920 -y 640 -defaultsOSRD
+preplace inst debounce_switch_3 -pg 1 -lvl 4 -x 920 -y 760 -defaultsOSRD
+preplace inst debounce_switch_5 -pg 1 -lvl 4 -x 920 -y 880 -defaultsOSRD
+preplace inst GameLives_0 -pg 1 -lvl 8 -x 2320 -y 290 -defaultsOSRD
+preplace netloc CircleOverlay_0_oBlue 1 6 1 1870 510n
+preplace netloc CircleOverlay_0_oGreen 1 6 1 1880 510n
+preplace netloc CircleOverlay_0_oRed 1 6 1 N 550
+preplace netloc CounterFrames_0_XFramesPast 1 2 6 490 720 760 380 NJ 380 NJ 380 NJ 380 2100
+preplace netloc GameLives_0_oLEDs 1 8 1 NJ 280
+preplace netloc LED_toggling_FSM_0_oShapeSize 1 5 3 1570 290 NJ 290 NJ
+preplace netloc LED_toggling_FSM_0_oShapeX 1 5 3 1520 250 NJ 250 NJ
+preplace netloc LED_toggling_FSM_0_oShapeY 1 5 3 1490 270 NJ 270 NJ
+preplace netloc RandomNumberGenerator_0_SelectSquare 1 4 4 1170 370 NJ 370 NJ 370 2110
+preplace netloc RandomNumberGenerator_0_color1 1 4 4 1130 320 1550J 310 NJ 310 NJ
+preplace netloc RandomNumberGenerator_0_color2 1 4 4 1140 330 NJ 330 NJ 330 NJ
+preplace netloc RandomNumberGenerator_0_color3 1 4 4 1150 340 NJ 340 NJ 340 2160J
+preplace netloc RandomNumberGenerator_0_color4 1 4 4 1160 350 NJ 350 NJ 350 2150J
+preplace netloc RandomSeedGenerator_0_Seed 1 3 1 740 300n
+preplace netloc ShowColorAtRestart_0_ShowColor 1 4 1 1080 100n
+preplace netloc Video_pattern_0_newFrame 1 1 5 230 1010 NJ 1010 720 1130 NJ 1130 1480
+preplace netloc Video_pattern_0_oActive 1 5 3 NJ 180 NJ 180 2130
+preplace netloc Video_pattern_0_oBlue 1 5 1 1560 140n
+preplace netloc Video_pattern_0_oGreen 1 5 1 1530 160n
+preplace netloc Video_pattern_0_oRed 1 5 1 1540 120n
+preplace netloc Video_timings_0_oCountH 1 4 2 1110 480 NJ
+preplace netloc Video_timings_0_oCountV 1 4 2 1120 500 NJ
+preplace netloc Video_timings_0_oHS 1 4 4 1110J 510 1510J 680 NJ 680 2080
+preplace netloc Video_timings_0_oVS 1 4 4 1090J 520 1500J 690 NJ 690 2150
+preplace netloc clk_wiz_0_clk_out1 1 1 7 210 870 500 880 730 570 1100 390 1590 240 NJ 240 2140
+preplace netloc clk_wiz_0_clk_out2 1 1 7 NJ 950 NJ 950 NJ 950 NJ 950 NJ 950 NJ 950 2160
+preplace netloc debounce_switch_0_o_Switch 1 4 1 1130 610n
+preplace netloc debounce_switch_1_o_Switch 1 4 1 1180 630n
+preplace netloc debounce_switch_2_o_Switch 1 4 1 1070 640n
+preplace netloc debounce_switch_3_o_Switch 1 4 1 1100 670n
+preplace netloc debounce_switch_5_o_Switch 1 4 1 1170 690n
+preplace netloc iClk_1 1 0 1 NJ 940
+preplace netloc iRst_0_1 1 0 8 NJ 810 220 880 490 960 770 390 1090 400 1580 230 NJ 230 2090
+preplace netloc i_Switch_0_1 1 0 4 NJ 1330 NJ 1330 NJ 1330 NJ
+preplace netloc i_Switch_1_1 1 0 4 NJ 650 NJ 650 NJ 650 NJ
+preplace netloc i_Switch_2_1 1 0 4 NJ 710 NJ 710 NJ 710 750J
+preplace netloc i_Switch_3_1 1 0 4 NJ 870 200J 890 NJ 890 NJ
+preplace netloc rgb2dvi_0_TMDS_Clk_n 1 8 1 NJ 580
+preplace netloc rgb2dvi_0_TMDS_Clk_p 1 8 1 NJ 560
+preplace netloc rgb2dvi_0_TMDS_Data_n 1 8 1 NJ 620
+preplace netloc rgb2dvi_0_TMDS_Data_p 1 8 1 NJ 600
+preplace netloc xlconcat_0_dout 1 7 1 N 530
+preplace netloc GameLives_0_oGameOver 1 4 5 1180 360 NJ 360 NJ 360 2120J 450 2480
+levelinfo -pg 1 0 110 360 610 920 1330 1730 1980 2320 2500
+pagesize -pg 1 -db -bbox -sgen -80 0 2680 1390
 "
 }
 0
