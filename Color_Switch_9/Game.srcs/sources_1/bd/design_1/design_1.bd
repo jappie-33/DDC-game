@@ -1,0 +1,1443 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x17F28AD2842072D6",
+      "device": "xc7z020clg400-1",
+      "gen_directory": "../../../../Game.gen/sources_1/bd/design_1",
+      "name": "design_1",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "None",
+      "tool_version": "2025.2.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "Video_timings_0": "",
+      "Video_pattern_0": "",
+      "clk_wiz_0": "",
+      "rgb2dvi_0": "",
+      "xlconcat_0": "",
+      "CounterFrames_0": "",
+      "RandomSeedGenerator_0": "",
+      "RandomNumberGenerator_0": "",
+      "ShowColorAtRestart_0": "",
+      "LED_toggling_FSM_0": "",
+      "CircleOverlay_0": "",
+      "GameLives_0": "",
+      "FSMGameFiles_0": "",
+      "InputVerwerking_0": ""
+    },
+    "ports": {
+      "iRst": {
+        "direction": "I"
+      },
+      "iClk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "design_1_iClk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "125000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "TMDS_Clk_p": {
+        "type": "clk",
+        "direction": "O",
+        "parameters": {
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "TMDS_Clk_n": {
+        "type": "clk",
+        "direction": "O",
+        "parameters": {
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "TMDS_Data_p": {
+        "direction": "O",
+        "left": "2",
+        "right": "0"
+      },
+      "TMDS_Data_n": {
+        "direction": "O",
+        "left": "2",
+        "right": "0"
+      },
+      "iPU": {
+        "direction": "I"
+      },
+      "iPD": {
+        "direction": "I"
+      },
+      "iPL": {
+        "direction": "I"
+      },
+      "iPR": {
+        "direction": "I"
+      },
+      "oLEDs": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
+      },
+      "iSW1": {
+        "direction": "I"
+      }
+    },
+    "components": {
+      "Video_timings_0": {
+        "vlnv": "xilinx.com:module_ref:Video_timings:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_Video_timings_0_0",
+        "xci_path": "ip\\design_1_Video_timings_0_0\\design_1_Video_timings_0_0.xci",
+        "inst_hier_path": "Video_timings_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Video_timings",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iClk": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "iRst": {
+            "direction": "I"
+          },
+          "oCountH": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "oCountV": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "oHS": {
+            "direction": "O"
+          },
+          "oVS": {
+            "direction": "O"
+          }
+        }
+      },
+      "Video_pattern_0": {
+        "vlnv": "xilinx.com:module_ref:Video_pattern:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_Video_pattern_0_0",
+        "xci_path": "ip\\design_1_Video_pattern_0_0\\design_1_Video_pattern_0_0.xci",
+        "inst_hier_path": "Video_pattern_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Video_pattern",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "DisplayColor": {
+            "direction": "I"
+          },
+          "iState": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "i_CountH": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "i_CountV": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "Color1": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "Color2": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "Color3": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "Color4": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "Color5": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "Color6": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "Color7": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "Color8": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "Color9": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "SelectSquare": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "oRed": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "oBlue": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "oGreen": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "oActive": {
+            "direction": "O"
+          },
+          "newFrame": {
+            "direction": "O"
+          }
+        }
+      },
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "ip_revision": "18",
+        "xci_name": "design_1_clk_wiz_0_0",
+        "xci_path": "ip\\design_1_clk_wiz_0_0\\design_1_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "CLKIN1_JITTER_PS": {
+            "value": "80.0"
+          },
+          "CLKOUT1_JITTER": {
+            "value": "165.419"
+          },
+          "CLKOUT1_PHASE_ERROR": {
+            "value": "96.948"
+          },
+          "CLKOUT1_REQUESTED_OUT_FREQ": {
+            "value": "25"
+          },
+          "CLKOUT2_JITTER": {
+            "value": "119.348"
+          },
+          "CLKOUT2_PHASE_ERROR": {
+            "value": "96.948"
+          },
+          "CLKOUT2_REQUESTED_OUT_FREQ": {
+            "value": "125"
+          },
+          "CLKOUT2_USED": {
+            "value": "true"
+          },
+          "MMCM_CLKFBOUT_MULT_F": {
+            "value": "8.000"
+          },
+          "MMCM_CLKIN1_PERIOD": {
+            "value": "8.000"
+          },
+          "MMCM_CLKOUT0_DIVIDE_F": {
+            "value": "40.000"
+          },
+          "MMCM_CLKOUT1_DIVIDE": {
+            "value": "8"
+          },
+          "NUM_OUT_CLKS": {
+            "value": "2"
+          },
+          "USE_LOCKED": {
+            "value": "false"
+          },
+          "USE_RESET": {
+            "value": "false"
+          }
+        }
+      },
+      "rgb2dvi_0": {
+        "vlnv": "digilentinc.com:ip:rgb2dvi:1.4",
+        "ip_revision": "8",
+        "xci_name": "design_1_rgb2dvi_0_0",
+        "xci_path": "ip\\design_1_rgb2dvi_0_0\\design_1_rgb2dvi_0_0.xci",
+        "inst_hier_path": "rgb2dvi_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "kGenerateSerialClk": {
+            "value": "false"
+          }
+        }
+      },
+      "xlconcat_0": {
+        "vlnv": "xilinx.com:ip:xlconcat:2.1",
+        "ip_revision": "7",
+        "xci_name": "design_1_xlconcat_0_0",
+        "xci_path": "ip\\design_1_xlconcat_0_0\\design_1_xlconcat_0_0.xci",
+        "inst_hier_path": "xlconcat_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "IN0_WIDTH": {
+            "value": "8"
+          },
+          "IN1_WIDTH": {
+            "value": "8"
+          },
+          "IN2_WIDTH": {
+            "value": "8"
+          },
+          "NUM_PORTS": {
+            "value": "3"
+          },
+          "dout_width": {
+            "value": "24"
+          }
+        }
+      },
+      "CounterFrames_0": {
+        "vlnv": "xilinx.com:module_ref:CounterFrames:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_CounterFrames_0_0",
+        "xci_path": "ip\\design_1_CounterFrames_0_0\\design_1_CounterFrames_0_0.xci",
+        "inst_hier_path": "CounterFrames_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "CounterFrames",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "newFrame": {
+            "direction": "I"
+          },
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "Enable": {
+            "direction": "I"
+          },
+          "ResetWave": {
+            "direction": "I"
+          },
+          "XFramesPast": {
+            "direction": "O"
+          }
+        }
+      },
+      "RandomSeedGenerator_0": {
+        "vlnv": "xilinx.com:module_ref:RandomSeedGenerator:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_RandomSeedGenerator_0_0",
+        "xci_path": "ip\\design_1_RandomSeedGenerator_0_0\\design_1_RandomSeedGenerator_0_0.xci",
+        "inst_hier_path": "RandomSeedGenerator_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "RandomSeedGenerator",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "Button": {
+            "direction": "I"
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Seed": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        }
+      },
+      "RandomNumberGenerator_0": {
+        "vlnv": "xilinx.com:module_ref:RandomNumberGenerator:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_RandomNumberGenerator_0_0",
+        "xci_path": "ip\\design_1_RandomNumberGenerator_0_0\\design_1_RandomNumberGenerator_0_0.xci",
+        "inst_hier_path": "RandomNumberGenerator_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "RandomNumberGenerator",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "SeedChange": {
+            "direction": "I"
+          },
+          "seed": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "color1": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "color2": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "color3": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "color4": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "color5": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "color6": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "color7": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "color8": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "color9": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "SelectSquare": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        }
+      },
+      "ShowColorAtRestart_0": {
+        "vlnv": "xilinx.com:module_ref:ShowColorAtRestart:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_ShowColorAtRestart_0_0",
+        "xci_path": "ip\\design_1_ShowColorAtRestart_0_0\\design_1_ShowColorAtRestart_0_0.xci",
+        "inst_hier_path": "ShowColorAtRestart_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "ShowColorAtRestart",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "NewWave": {
+            "direction": "I"
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "iResetGame": {
+            "direction": "I"
+          },
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "NewFrame": {
+            "direction": "I"
+          },
+          "ShowColor": {
+            "direction": "O"
+          }
+        }
+      },
+      "LED_toggling_FSM_0": {
+        "vlnv": "xilinx.com:module_ref:LED_toggling_FSM:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_LED_toggling_FSM_0_0",
+        "xci_path": "ip\\design_1_LED_toggling_FSM_0_0\\design_1_LED_toggling_FSM_0_0.xci",
+        "inst_hier_path": "LED_toggling_FSM_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "LED_toggling_FSM",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iClk": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "iRst": {
+            "direction": "I"
+          },
+          "iResetGame": {
+            "direction": "I"
+          },
+          "iGameActive": {
+            "direction": "I"
+          },
+          "iPU": {
+            "direction": "I"
+          },
+          "iPD": {
+            "direction": "I"
+          },
+          "iPL": {
+            "direction": "I"
+          },
+          "iPR": {
+            "direction": "I"
+          },
+          "oLEDUp": {
+            "direction": "O"
+          },
+          "oLEDDown": {
+            "direction": "O"
+          },
+          "oLEDLeft": {
+            "direction": "O"
+          },
+          "oLEDRight": {
+            "direction": "O"
+          },
+          "oShapeX": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "oShapeY": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "oShapeSize": {
+            "direction": "O",
+            "left": "5",
+            "right": "0"
+          }
+        }
+      },
+      "CircleOverlay_0": {
+        "vlnv": "xilinx.com:module_ref:CircleOverlay:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_CircleOverlay_0_0",
+        "xci_path": "ip\\design_1_CircleOverlay_0_0\\design_1_CircleOverlay_0_0.xci",
+        "inst_hier_path": "CircleOverlay_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "CircleOverlay",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iClk": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "iRst": {
+            "direction": "I"
+          },
+          "iEnable": {
+            "direction": "I"
+          },
+          "iCountH": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iCountV": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iShapeX": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iShapeY": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iShapeSize": {
+            "direction": "I",
+            "left": "5",
+            "right": "0"
+          },
+          "iBlue": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "iGreen": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "iRed": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "oBlue": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "oGreen": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "oRed": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "GameLives_0": {
+        "vlnv": "xilinx.com:module_ref:GameLives:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_GameLives_0_0",
+        "xci_path": "ip\\design_1_GameLives_0_0\\design_1_GameLives_0_0.xci",
+        "inst_hier_path": "GameLives_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "GameLives",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iRst": {
+            "direction": "I"
+          },
+          "iResetLives": {
+            "direction": "I"
+          },
+          "iClk": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "iCheck": {
+            "direction": "I"
+          },
+          "iGameActive": {
+            "direction": "I"
+          },
+          "iShapeX": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iShapeY": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iShapeSize": {
+            "direction": "I",
+            "left": "5",
+            "right": "0"
+          },
+          "iColor1": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iColor2": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iColor3": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iColor4": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iColor5": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iColor6": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iColor7": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iColor8": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iColor9": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iSelectSquare": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "oLEDs": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "oGameOver": {
+            "direction": "O"
+          }
+        }
+      },
+      "FSMGameFiles_0": {
+        "vlnv": "xilinx.com:module_ref:FSMGameFiles:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_FSMGameFiles_0_0",
+        "xci_path": "ip\\design_1_FSMGameFiles_0_0\\design_1_FSMGameFiles_0_0.xci",
+        "inst_hier_path": "FSMGameFiles_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "FSMGameFiles",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iGameOver": {
+            "direction": "I"
+          },
+          "StartReset": {
+            "direction": "I"
+          },
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "state": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "resetLives": {
+            "direction": "O"
+          },
+          "oGameActive": {
+            "direction": "O"
+          }
+        }
+      },
+      "InputVerwerking_0": {
+        "vlnv": "xilinx.com:module_ref:InputVerwerking:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_InputVerwerking_0_0",
+        "xci_path": "ip\\design_1_InputVerwerking_0_0\\design_1_InputVerwerking_0_0.xci",
+        "inst_hier_path": "InputVerwerking_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "InputVerwerking",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "SW1": {
+            "direction": "I"
+          },
+          "PU": {
+            "direction": "I"
+          },
+          "PD": {
+            "direction": "I"
+          },
+          "PL": {
+            "direction": "I"
+          },
+          "PR": {
+            "direction": "I"
+          },
+          "oRst": {
+            "direction": "O"
+          },
+          "oStartReset": {
+            "direction": "O"
+          },
+          "oPU": {
+            "direction": "O"
+          },
+          "oPD": {
+            "direction": "O"
+          },
+          "oPL": {
+            "direction": "O"
+          },
+          "oPR": {
+            "direction": "O"
+          }
+        }
+      }
+    },
+    "nets": {
+      "CircleOverlay_0_oBlue": {
+        "ports": [
+          "CircleOverlay_0/oBlue",
+          "xlconcat_0/In1"
+        ]
+      },
+      "CircleOverlay_0_oGreen": {
+        "ports": [
+          "CircleOverlay_0/oGreen",
+          "xlconcat_0/In0"
+        ]
+      },
+      "CircleOverlay_0_oRed": {
+        "ports": [
+          "CircleOverlay_0/oRed",
+          "xlconcat_0/In2"
+        ]
+      },
+      "CounterFrames_0_XFramesPast": {
+        "ports": [
+          "CounterFrames_0/XFramesPast",
+          "RandomSeedGenerator_0/Button",
+          "RandomNumberGenerator_0/SeedChange",
+          "GameLives_0/iCheck",
+          "ShowColorAtRestart_0/NewWave"
+        ]
+      },
+      "FSMGameFiles_0_oGameActive": {
+        "ports": [
+          "FSMGameFiles_0/oGameActive",
+          "GameLives_0/iGameActive",
+          "CounterFrames_0/Enable",
+          "LED_toggling_FSM_0/iGameActive",
+          "CircleOverlay_0/iEnable"
+        ]
+      },
+      "FSMGameFiles_0_resetLives": {
+        "ports": [
+          "FSMGameFiles_0/resetLives",
+          "GameLives_0/iResetLives",
+          "CounterFrames_0/ResetWave",
+          "ShowColorAtRestart_0/iResetGame",
+          "LED_toggling_FSM_0/iResetGame"
+        ]
+      },
+      "FSMGameFiles_0_state": {
+        "ports": [
+          "FSMGameFiles_0/state",
+          "Video_pattern_0/iState"
+        ]
+      },
+      "GameLives_0_oGameOver": {
+        "ports": [
+          "GameLives_0/oGameOver",
+          "FSMGameFiles_0/iGameOver"
+        ]
+      },
+      "GameLives_0_oLEDs": {
+        "ports": [
+          "GameLives_0/oLEDs",
+          "oLEDs"
+        ]
+      },
+      "InputVerwerking_0_oPD": {
+        "ports": [
+          "InputVerwerking_0/oPD",
+          "LED_toggling_FSM_0/iPD"
+        ]
+      },
+      "InputVerwerking_0_oPL": {
+        "ports": [
+          "InputVerwerking_0/oPL",
+          "LED_toggling_FSM_0/iPL"
+        ]
+      },
+      "InputVerwerking_0_oPR": {
+        "ports": [
+          "InputVerwerking_0/oPR",
+          "LED_toggling_FSM_0/iPR"
+        ]
+      },
+      "InputVerwerking_0_oPU": {
+        "ports": [
+          "InputVerwerking_0/oPU",
+          "LED_toggling_FSM_0/iPU"
+        ]
+      },
+      "InputVerwerking_0_oRst": {
+        "ports": [
+          "InputVerwerking_0/oRst",
+          "FSMGameFiles_0/Rst",
+          "CounterFrames_0/Rst",
+          "Video_timings_0/iRst",
+          "ShowColorAtRestart_0/Rst",
+          "Video_pattern_0/Rst",
+          "LED_toggling_FSM_0/iRst",
+          "CircleOverlay_0/iRst",
+          "GameLives_0/iRst",
+          "RandomSeedGenerator_0/Rst",
+          "rgb2dvi_0/aRst"
+        ]
+      },
+      "InputVerwerking_0_oStartReset": {
+        "ports": [
+          "InputVerwerking_0/oStartReset",
+          "FSMGameFiles_0/StartReset"
+        ]
+      },
+      "LED_toggling_FSM_0_oShapeSize": {
+        "ports": [
+          "LED_toggling_FSM_0/oShapeSize",
+          "GameLives_0/iShapeSize",
+          "CircleOverlay_0/iShapeSize"
+        ]
+      },
+      "LED_toggling_FSM_0_oShapeX": {
+        "ports": [
+          "LED_toggling_FSM_0/oShapeX",
+          "GameLives_0/iShapeX",
+          "CircleOverlay_0/iShapeX"
+        ]
+      },
+      "LED_toggling_FSM_0_oShapeY": {
+        "ports": [
+          "LED_toggling_FSM_0/oShapeY",
+          "GameLives_0/iShapeY",
+          "CircleOverlay_0/iShapeY"
+        ]
+      },
+      "RandomNumberGenerator_0_SelectSquare": {
+        "ports": [
+          "RandomNumberGenerator_0/SelectSquare",
+          "GameLives_0/iSelectSquare",
+          "Video_pattern_0/SelectSquare"
+        ]
+      },
+      "RandomNumberGenerator_0_color1": {
+        "ports": [
+          "RandomNumberGenerator_0/color1",
+          "GameLives_0/iColor1",
+          "Video_pattern_0/Color1"
+        ]
+      },
+      "RandomNumberGenerator_0_color2": {
+        "ports": [
+          "RandomNumberGenerator_0/color2",
+          "GameLives_0/iColor2",
+          "Video_pattern_0/Color2"
+        ]
+      },
+      "RandomNumberGenerator_0_color3": {
+        "ports": [
+          "RandomNumberGenerator_0/color3",
+          "GameLives_0/iColor3",
+          "Video_pattern_0/Color3"
+        ]
+      },
+      "RandomNumberGenerator_0_color4": {
+        "ports": [
+          "RandomNumberGenerator_0/color4",
+          "GameLives_0/iColor4",
+          "Video_pattern_0/Color4"
+        ]
+      },
+      "RandomNumberGenerator_0_color5": {
+        "ports": [
+          "RandomNumberGenerator_0/color5",
+          "GameLives_0/iColor5",
+          "Video_pattern_0/Color5"
+        ]
+      },
+      "RandomNumberGenerator_0_color6": {
+        "ports": [
+          "RandomNumberGenerator_0/color6",
+          "GameLives_0/iColor6",
+          "Video_pattern_0/Color6"
+        ]
+      },
+      "RandomNumberGenerator_0_color7": {
+        "ports": [
+          "RandomNumberGenerator_0/color7",
+          "GameLives_0/iColor7",
+          "Video_pattern_0/Color7"
+        ]
+      },
+      "RandomNumberGenerator_0_color8": {
+        "ports": [
+          "RandomNumberGenerator_0/color8",
+          "GameLives_0/iColor8",
+          "Video_pattern_0/Color8"
+        ]
+      },
+      "RandomNumberGenerator_0_color9": {
+        "ports": [
+          "RandomNumberGenerator_0/color9",
+          "GameLives_0/iColor9",
+          "Video_pattern_0/Color9"
+        ]
+      },
+      "RandomSeedGenerator_0_Seed": {
+        "ports": [
+          "RandomSeedGenerator_0/Seed",
+          "RandomNumberGenerator_0/seed"
+        ]
+      },
+      "ShowColorAtRestart_0_ShowColor": {
+        "ports": [
+          "ShowColorAtRestart_0/ShowColor",
+          "Video_pattern_0/DisplayColor"
+        ]
+      },
+      "Video_pattern_0_newFrame": {
+        "ports": [
+          "Video_pattern_0/newFrame",
+          "CounterFrames_0/newFrame",
+          "ShowColorAtRestart_0/NewFrame"
+        ]
+      },
+      "Video_pattern_0_oActive": {
+        "ports": [
+          "Video_pattern_0/oActive",
+          "rgb2dvi_0/vid_pVDE"
+        ]
+      },
+      "Video_pattern_0_oBlue": {
+        "ports": [
+          "Video_pattern_0/oBlue",
+          "CircleOverlay_0/iBlue"
+        ]
+      },
+      "Video_pattern_0_oGreen": {
+        "ports": [
+          "Video_pattern_0/oGreen",
+          "CircleOverlay_0/iGreen"
+        ]
+      },
+      "Video_pattern_0_oRed": {
+        "ports": [
+          "Video_pattern_0/oRed",
+          "CircleOverlay_0/iRed"
+        ]
+      },
+      "Video_timings_0_oCountH": {
+        "ports": [
+          "Video_timings_0/oCountH",
+          "CircleOverlay_0/iCountH",
+          "Video_pattern_0/i_CountH"
+        ]
+      },
+      "Video_timings_0_oCountV": {
+        "ports": [
+          "Video_timings_0/oCountV",
+          "CircleOverlay_0/iCountV",
+          "Video_pattern_0/i_CountV"
+        ]
+      },
+      "Video_timings_0_oHS": {
+        "ports": [
+          "Video_timings_0/oHS",
+          "rgb2dvi_0/vid_pHSync"
+        ]
+      },
+      "Video_timings_0_oVS": {
+        "ports": [
+          "Video_timings_0/oVS",
+          "rgb2dvi_0/vid_pVSync"
+        ]
+      },
+      "clk_wiz_0_clk_out1": {
+        "ports": [
+          "clk_wiz_0/clk_out1",
+          "rgb2dvi_0/PixelClk",
+          "RandomSeedGenerator_0/Clk",
+          "RandomNumberGenerator_0/Clk",
+          "GameLives_0/iClk",
+          "CounterFrames_0/Clk",
+          "ShowColorAtRestart_0/Clk",
+          "LED_toggling_FSM_0/iClk",
+          "CircleOverlay_0/iClk",
+          "FSMGameFiles_0/Clk",
+          "Video_timings_0/iClk",
+          "Video_pattern_0/Clk",
+          "InputVerwerking_0/Clk"
+        ]
+      },
+      "clk_wiz_0_clk_out2": {
+        "ports": [
+          "clk_wiz_0/clk_out2",
+          "rgb2dvi_0/SerialClk"
+        ]
+      },
+      "iClk_1": {
+        "ports": [
+          "iClk",
+          "clk_wiz_0/clk_in1"
+        ]
+      },
+      "iPD_1": {
+        "ports": [
+          "iPD",
+          "InputVerwerking_0/PD"
+        ]
+      },
+      "iPL_1": {
+        "ports": [
+          "iPL",
+          "InputVerwerking_0/PL"
+        ]
+      },
+      "iPR_1": {
+        "ports": [
+          "iPR",
+          "InputVerwerking_0/PR"
+        ]
+      },
+      "iPU_1": {
+        "ports": [
+          "iPU",
+          "InputVerwerking_0/PU"
+        ]
+      },
+      "iRst_1": {
+        "ports": [
+          "iRst",
+          "InputVerwerking_0/Rst"
+        ]
+      },
+      "iSW1_1": {
+        "ports": [
+          "iSW1",
+          "InputVerwerking_0/SW1"
+        ]
+      },
+      "rgb2dvi_0_TMDS_Clk_n": {
+        "ports": [
+          "rgb2dvi_0/TMDS_Clk_n",
+          "TMDS_Clk_n"
+        ]
+      },
+      "rgb2dvi_0_TMDS_Clk_p": {
+        "ports": [
+          "rgb2dvi_0/TMDS_Clk_p",
+          "TMDS_Clk_p"
+        ]
+      },
+      "rgb2dvi_0_TMDS_Data_n": {
+        "ports": [
+          "rgb2dvi_0/TMDS_Data_n",
+          "TMDS_Data_n"
+        ]
+      },
+      "rgb2dvi_0_TMDS_Data_p": {
+        "ports": [
+          "rgb2dvi_0/TMDS_Data_p",
+          "TMDS_Data_p"
+        ]
+      },
+      "xlconcat_0_dout": {
+        "ports": [
+          "xlconcat_0/dout",
+          "rgb2dvi_0/vid_pData"
+        ]
+      }
+    }
+  }
+}

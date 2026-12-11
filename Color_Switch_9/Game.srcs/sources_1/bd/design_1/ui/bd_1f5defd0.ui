@@ -1,0 +1,91 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.463672",
+   "Default View_TopLeft":"-82,-99",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace port port-id_iRst -pg 1 -lvl 0 -x 0 -y 910 -defaultsOSRD
+preplace port port-id_iClk -pg 1 -lvl 0 -x 0 -y 840 -defaultsOSRD
+preplace port port-id_TMDS_Clk_p -pg 1 -lvl 11 -x 3070 -y 560 -defaultsOSRD
+preplace port port-id_TMDS_Clk_n -pg 1 -lvl 11 -x 3070 -y 590 -defaultsOSRD
+preplace port port-id_iPU -pg 1 -lvl 0 -x 0 -y 970 -defaultsOSRD
+preplace port port-id_iPD -pg 1 -lvl 0 -x 0 -y 1000 -defaultsOSRD
+preplace port port-id_iPL -pg 1 -lvl 0 -x 0 -y 1030 -defaultsOSRD
+preplace port port-id_iPR -pg 1 -lvl 0 -x 0 -y 1060 -defaultsOSRD
+preplace port port-id_iSW1 -pg 1 -lvl 0 -x 0 -y 940 -defaultsOSRD
+preplace portBus TMDS_Data_p -pg 1 -lvl 11 -x 3070 -y 620 -defaultsOSRD
+preplace portBus TMDS_Data_n -pg 1 -lvl 11 -x 3070 -y 650 -defaultsOSRD
+preplace portBus oLEDs -pg 1 -lvl 11 -x 3070 -y 220 -defaultsOSRD
+preplace inst Video_timings_0 -pg 1 -lvl 6 -x 1460 -y 790 -defaultsOSRD
+preplace inst Video_pattern_0 -pg 1 -lvl 7 -x 1920 -y 580 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 110 -y 840 -defaultsOSRD
+preplace inst rgb2dvi_0 -pg 1 -lvl 10 -x 2890 -y 600 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 9 -x 2570 -y 550 -defaultsOSRD
+preplace inst CounterFrames_0 -pg 1 -lvl 4 -x 880 -y 600 -defaultsOSRD
+preplace inst RandomSeedGenerator_0 -pg 1 -lvl 5 -x 1150 -y 590 -defaultsOSRD
+preplace inst RandomNumberGenerator_0 -pg 1 -lvl 6 -x 1460 -y 340 -defaultsOSRD
+preplace inst ShowColorAtRestart_0 -pg 1 -lvl 6 -x 1460 -y 590 -defaultsOSRD
+preplace inst LED_toggling_FSM_0 -pg 1 -lvl 7 -x 1920 -y 950 -defaultsOSRD
+preplace inst CircleOverlay_0 -pg 1 -lvl 8 -x 2320 -y 550 -defaultsOSRD
+preplace inst GameLives_0 -pg 1 -lvl 10 -x 2890 -y 230 -defaultsOSRD
+preplace inst FSMGameFiles_0 -pg 1 -lvl 3 -x 580 -y 640 -defaultsOSRD
+preplace inst InputVerwerking_0 -pg 1 -lvl 2 -x 320 -y 970 -defaultsOSRD
+preplace netloc CircleOverlay_0_oBlue 1 8 1 2460 530n
+preplace netloc CircleOverlay_0_oGreen 1 8 1 2470 530n
+preplace netloc CircleOverlay_0_oRed 1 8 1 N 570
+preplace netloc CounterFrames_0_XFramesPast 1 4 6 1010 510 1280 120 NJ 120 NJ 120 NJ 120 NJ
+preplace netloc FSMGameFiles_0_oGameActive 1 3 7 730 170 NJ 170 NJ 170 1610 170 2180 140 NJ 140 NJ
+preplace netloc FSMGameFiles_0_resetLives 1 3 7 720 710 NJ 710 1310 690 1670 80 NJ 80 NJ 80 NJ
+preplace netloc FSMGameFiles_0_state 1 3 4 720J 490 NJ 490 NJ 490 N
+preplace netloc GameLives_0_oGameOver 1 2 9 450 160 NJ 160 NJ 160 NJ 160 NJ 160 2060J 190 NJ 190 2720J 460 3050
+preplace netloc GameLives_0_oLEDs 1 10 1 NJ 220
+preplace netloc LED_toggling_FSM_0_oShapeSize 1 7 3 2140 200 NJ 200 NJ
+preplace netloc LED_toggling_FSM_0_oShapeX 1 7 3 2100 160 NJ 160 NJ
+preplace netloc LED_toggling_FSM_0_oShapeY 1 7 3 2120 180 NJ 180 NJ
+preplace netloc RandomNumberGenerator_0_SelectSquare 1 6 4 1650 310 2150J 380 NJ 380 2680J
+preplace netloc RandomNumberGenerator_0_color1 1 6 4 1730 220 NJ 220 NJ 220 NJ
+preplace netloc RandomNumberGenerator_0_color2 1 6 4 1710 240 NJ 240 NJ 240 NJ
+preplace netloc RandomNumberGenerator_0_color3 1 6 4 1630 260 NJ 260 NJ 260 NJ
+preplace netloc RandomNumberGenerator_0_color4 1 6 4 1640 290 NJ 290 NJ 290 2680J
+preplace netloc RandomNumberGenerator_0_color5 1 6 4 1740 300 NJ 300 NJ 300 NJ
+preplace netloc RandomNumberGenerator_0_color6 1 6 4 1680 320 NJ 320 NJ 320 NJ
+preplace netloc RandomNumberGenerator_0_color7 1 6 4 1750 330 NJ 330 NJ 330 2730J
+preplace netloc RandomNumberGenerator_0_color8 1 6 4 1760 360 NJ 360 NJ 360 NJ
+preplace netloc RandomNumberGenerator_0_color9 1 6 4 1770 370 NJ 370 NJ 370 2710J
+preplace netloc RandomSeedGenerator_0_Seed 1 5 1 1270 360n
+preplace netloc ShowColorAtRestart_0_ShowColor 1 6 1 1620 470n
+preplace netloc Video_pattern_0_newFrame 1 3 5 750 720 1040J 700 1260 180 1720J 270 2060
+preplace netloc Video_pattern_0_oActive 1 7 3 2110J 390 NJ 390 2670
+preplace netloc Video_pattern_0_oBlue 1 7 1 2090 560n
+preplace netloc Video_pattern_0_oGreen 1 7 1 2070 580n
+preplace netloc Video_pattern_0_oRed 1 7 1 2080 540n
+preplace netloc Video_timings_0_oCountH 1 6 2 1690 340 2070
+preplace netloc Video_timings_0_oCountV 1 6 2 1780 790 2130
+preplace netloc Video_timings_0_oHS 1 6 4 NJ 800 NJ 800 NJ 800 2680
+preplace netloc Video_timings_0_oVS 1 6 4 1620J 810 NJ 810 NJ 810 2710
+preplace netloc clk_wiz_0_clk_out1 1 1 9 210 830 430 540 740 500 1020 500 1290 190 1660 280 2160 310 NJ 310 2700
+preplace netloc clk_wiz_0_clk_out2 1 1 9 NJ 850 430 880 NJ 880 NJ 880 NJ 880 1630J 820 NJ 820 NJ 820 2730
+preplace netloc iClk_1 1 0 1 NJ 840
+preplace netloc rgb2dvi_0_TMDS_Clk_n 1 10 1 3050J 590n
+preplace netloc rgb2dvi_0_TMDS_Clk_p 1 10 1 3050J 560n
+preplace netloc rgb2dvi_0_TMDS_Data_n 1 10 1 3050J 640n
+preplace netloc rgb2dvi_0_TMDS_Data_p 1 10 1 NJ 620
+preplace netloc xlconcat_0_dout 1 9 1 N 550
+preplace netloc iRst_1 1 0 2 NJ 910 200
+preplace netloc iSW1_1 1 0 2 NJ 940 210
+preplace netloc iPD_1 1 0 2 NJ 1000 200
+preplace netloc iPL_1 1 0 2 NJ 1030 200
+preplace netloc iPU_1 1 0 2 NJ 970 N
+preplace netloc iPR_1 1 0 2 NJ 1060 210
+preplace netloc InputVerwerking_0_oRst 1 2 8 440 550 710 700 1030 670 1300 700 1700 350 2170 350 N 350 2690
+preplace netloc InputVerwerking_0_oStartReset 1 2 1 450 630n
+preplace netloc InputVerwerking_0_oPU 1 2 5 N 960 NJ 960 NJ 960 NJ 960 NJ
+preplace netloc InputVerwerking_0_oPD 1 2 5 N 980 NJ 980 NJ 980 NJ 980 NJ
+preplace netloc InputVerwerking_0_oPL 1 2 5 N 1000 NJ 1000 NJ 1000 NJ 1000 NJ
+preplace netloc InputVerwerking_0_oPR 1 2 5 N 1020 NJ 1020 NJ 1020 NJ 1020 NJ
+levelinfo -pg 1 0 110 320 580 880 1150 1460 1920 2320 2570 2890 3070
+pagesize -pg 1 -db -bbox -sgen -90 0 3240 1090
+"
+}
+0
