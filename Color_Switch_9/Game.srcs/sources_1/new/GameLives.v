@@ -1,8 +1,8 @@
 `timescale 1ns / 1ps
 
 module GameLives(
-    input iRst, iClk,
-    input iCheck,
+    input iRst, iResetLives, iClk,
+    input iCheck, iGameActive,
     input wire [9:0] iShapeX,
     input wire [9:0] iShapeY,
     input wire [5:0]iShapeSize,
@@ -54,10 +54,10 @@ module GameLives(
     end   
     
     always @(posedge iClk) begin
-        if (iRst) begin
+        if (iRst || iResetLives) begin
             rLives <= 3'd4;
         end
-        else if (iCheck && (rLives > 0)) begin
+        else if (iGameActive && iCheck && (rLives > 0)) begin
             if (rCurrentColor != rTargetColor)
                 rLives <= rLives - 1;
         end

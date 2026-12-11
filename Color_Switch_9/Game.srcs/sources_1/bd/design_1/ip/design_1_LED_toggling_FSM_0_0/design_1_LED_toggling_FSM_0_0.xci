@@ -31,14 +31,15 @@
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "../../ipshared" } ],
         "SWVERSION": [ { "value": "2025.2.1" } ],
-        "SYNTHESISFLOW": [ { "value": "OOC_HIERARCHICAL" } ]
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
       }
     },
     "boundary": {
       "ports": {
         "iClk": [ { "direction": "in" } ],
         "iRst": [ { "direction": "in" } ],
-        "iGameOver": [ { "direction": "in" } ],
+        "iResetGame": [ { "direction": "in" } ],
+        "iGameActive": [ { "direction": "in" } ],
         "iPU": [ { "direction": "in" } ],
         "iPD": [ { "direction": "in" } ],
         "iPL": [ { "direction": "in" } ],
@@ -53,5 +54,5 @@
       }
     }
   },
-  "checksum": "c98b5c81"
+  "checksum": "2340f244"
 }

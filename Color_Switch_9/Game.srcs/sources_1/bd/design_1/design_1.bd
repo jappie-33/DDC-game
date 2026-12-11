@@ -1,12 +1,12 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xACD3D6A326146058",
+      "boundary_crc": "0x17F28AD2842072D6",
       "device": "xc7z020clg400-1",
       "gen_directory": "../../../../Game.gen/sources_1/bd/design_1",
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
-      "synth_flow_mode": "Hierarchical",
+      "synth_flow_mode": "None",
       "tool_version": "2025.2.1",
       "validated": "true"
     },
@@ -22,12 +22,9 @@
       "ShowColorAtRestart_0": "",
       "LED_toggling_FSM_0": "",
       "CircleOverlay_0": "",
-      "debounce_switch_0": "",
-      "debounce_switch_1": "",
-      "debounce_switch_2": "",
-      "debounce_switch_3": "",
-      "debounce_switch_5": "",
-      "GameLives_0": ""
+      "GameLives_0": "",
+      "FSMGameFiles_0": "",
+      "InputVerwerking_0": ""
     },
     "ports": {
       "iRst": {
@@ -128,6 +125,9 @@
         "direction": "O",
         "left": "3",
         "right": "0"
+      },
+      "iSW1": {
+        "direction": "I"
       }
     },
     "components": {
@@ -224,8 +224,10 @@
           "DisplayColor": {
             "direction": "I"
           },
-          "iGameOver": {
-            "direction": "I"
+          "iState": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
           },
           "i_CountH": {
             "direction": "I",
@@ -445,6 +447,12 @@
             "type": "rst",
             "direction": "I"
           },
+          "Enable": {
+            "direction": "I"
+          },
+          "ResetWave": {
+            "direction": "I"
+          },
           "XFramesPast": {
             "direction": "O"
           }
@@ -610,6 +618,9 @@
             "type": "rst",
             "direction": "I"
           },
+          "iResetGame": {
+            "direction": "I"
+          },
           "Clk": {
             "type": "clk",
             "direction": "I",
@@ -673,7 +684,10 @@
           "iRst": {
             "direction": "I"
           },
-          "iGameOver": {
+          "iResetGame": {
+            "direction": "I"
+          },
+          "iGameActive": {
             "direction": "I"
           },
           "iPU": {
@@ -750,6 +764,9 @@
           "iRst": {
             "direction": "I"
           },
+          "iEnable": {
+            "direction": "I"
+          },
           "iCountH": {
             "direction": "I",
             "left": "9",
@@ -807,201 +824,6 @@
           }
         }
       },
-      "debounce_switch_0": {
-        "vlnv": "xilinx.com:module_ref:debounce_switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_debounce_switch_0_0",
-        "xci_path": "ip\\design_1_debounce_switch_0_0\\design_1_debounce_switch_0_0.xci",
-        "inst_hier_path": "debounce_switch_0",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "debounce_switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "debounce_switch_1": {
-        "vlnv": "xilinx.com:module_ref:debounce_switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_debounce_switch_0_1",
-        "xci_path": "ip\\design_1_debounce_switch_0_1\\design_1_debounce_switch_0_1.xci",
-        "inst_hier_path": "debounce_switch_1",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "debounce_switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "debounce_switch_2": {
-        "vlnv": "xilinx.com:module_ref:debounce_switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_debounce_switch_0_2",
-        "xci_path": "ip\\design_1_debounce_switch_0_2\\design_1_debounce_switch_0_2.xci",
-        "inst_hier_path": "debounce_switch_2",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "debounce_switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "debounce_switch_3": {
-        "vlnv": "xilinx.com:module_ref:debounce_switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_debounce_switch_0_3",
-        "xci_path": "ip\\design_1_debounce_switch_0_3\\design_1_debounce_switch_0_3.xci",
-        "inst_hier_path": "debounce_switch_3",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "debounce_switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "debounce_switch_5": {
-        "vlnv": "xilinx.com:module_ref:debounce_switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_debounce_switch_0_5",
-        "xci_path": "ip\\design_1_debounce_switch_0_5\\design_1_debounce_switch_0_5.xci",
-        "inst_hier_path": "debounce_switch_5",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "debounce_switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
       "GameLives_0": {
         "vlnv": "xilinx.com:module_ref:GameLives:1.0",
         "ip_revision": "1",
@@ -1016,6 +838,9 @@
         },
         "ports": {
           "iRst": {
+            "direction": "I"
+          },
+          "iResetLives": {
             "direction": "I"
           },
           "iClk": {
@@ -1036,6 +861,9 @@
             }
           },
           "iCheck": {
+            "direction": "I"
+          },
+          "iGameActive": {
             "direction": "I"
           },
           "iShapeX": {
@@ -1112,6 +940,138 @@
             "direction": "O"
           }
         }
+      },
+      "FSMGameFiles_0": {
+        "vlnv": "xilinx.com:module_ref:FSMGameFiles:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_FSMGameFiles_0_0",
+        "xci_path": "ip\\design_1_FSMGameFiles_0_0\\design_1_FSMGameFiles_0_0.xci",
+        "inst_hier_path": "FSMGameFiles_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "FSMGameFiles",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iGameOver": {
+            "direction": "I"
+          },
+          "StartReset": {
+            "direction": "I"
+          },
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "state": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "resetLives": {
+            "direction": "O"
+          },
+          "oGameActive": {
+            "direction": "O"
+          }
+        }
+      },
+      "InputVerwerking_0": {
+        "vlnv": "xilinx.com:module_ref:InputVerwerking:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_InputVerwerking_0_0",
+        "xci_path": "ip\\design_1_InputVerwerking_0_0\\design_1_InputVerwerking_0_0.xci",
+        "inst_hier_path": "InputVerwerking_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "InputVerwerking",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "Rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "Rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "SW1": {
+            "direction": "I"
+          },
+          "PU": {
+            "direction": "I"
+          },
+          "PD": {
+            "direction": "I"
+          },
+          "PL": {
+            "direction": "I"
+          },
+          "PR": {
+            "direction": "I"
+          },
+          "oRst": {
+            "direction": "O"
+          },
+          "oStartReset": {
+            "direction": "O"
+          },
+          "oPU": {
+            "direction": "O"
+          },
+          "oPD": {
+            "direction": "O"
+          },
+          "oPL": {
+            "direction": "O"
+          },
+          "oPR": {
+            "direction": "O"
+          }
+        }
       }
     },
     "nets": {
@@ -1137,16 +1097,39 @@
         "ports": [
           "CounterFrames_0/XFramesPast",
           "RandomSeedGenerator_0/Button",
-          "ShowColorAtRestart_0/NewWave",
+          "RandomNumberGenerator_0/SeedChange",
           "GameLives_0/iCheck",
-          "RandomNumberGenerator_0/SeedChange"
+          "ShowColorAtRestart_0/NewWave"
+        ]
+      },
+      "FSMGameFiles_0_oGameActive": {
+        "ports": [
+          "FSMGameFiles_0/oGameActive",
+          "GameLives_0/iGameActive",
+          "CounterFrames_0/Enable",
+          "LED_toggling_FSM_0/iGameActive",
+          "CircleOverlay_0/iEnable"
+        ]
+      },
+      "FSMGameFiles_0_resetLives": {
+        "ports": [
+          "FSMGameFiles_0/resetLives",
+          "GameLives_0/iResetLives",
+          "CounterFrames_0/ResetWave",
+          "ShowColorAtRestart_0/iResetGame",
+          "LED_toggling_FSM_0/iResetGame"
+        ]
+      },
+      "FSMGameFiles_0_state": {
+        "ports": [
+          "FSMGameFiles_0/state",
+          "Video_pattern_0/iState"
         ]
       },
       "GameLives_0_oGameOver": {
         "ports": [
           "GameLives_0/oGameOver",
-          "Video_pattern_0/iGameOver",
-          "LED_toggling_FSM_0/iGameOver"
+          "FSMGameFiles_0/iGameOver"
         ]
       },
       "GameLives_0_oLEDs": {
@@ -1155,25 +1138,70 @@
           "oLEDs"
         ]
       },
+      "InputVerwerking_0_oPD": {
+        "ports": [
+          "InputVerwerking_0/oPD",
+          "LED_toggling_FSM_0/iPD"
+        ]
+      },
+      "InputVerwerking_0_oPL": {
+        "ports": [
+          "InputVerwerking_0/oPL",
+          "LED_toggling_FSM_0/iPL"
+        ]
+      },
+      "InputVerwerking_0_oPR": {
+        "ports": [
+          "InputVerwerking_0/oPR",
+          "LED_toggling_FSM_0/iPR"
+        ]
+      },
+      "InputVerwerking_0_oPU": {
+        "ports": [
+          "InputVerwerking_0/oPU",
+          "LED_toggling_FSM_0/iPU"
+        ]
+      },
+      "InputVerwerking_0_oRst": {
+        "ports": [
+          "InputVerwerking_0/oRst",
+          "FSMGameFiles_0/Rst",
+          "CounterFrames_0/Rst",
+          "Video_timings_0/iRst",
+          "ShowColorAtRestart_0/Rst",
+          "Video_pattern_0/Rst",
+          "LED_toggling_FSM_0/iRst",
+          "CircleOverlay_0/iRst",
+          "GameLives_0/iRst",
+          "RandomSeedGenerator_0/Rst",
+          "rgb2dvi_0/aRst"
+        ]
+      },
+      "InputVerwerking_0_oStartReset": {
+        "ports": [
+          "InputVerwerking_0/oStartReset",
+          "FSMGameFiles_0/StartReset"
+        ]
+      },
       "LED_toggling_FSM_0_oShapeSize": {
         "ports": [
           "LED_toggling_FSM_0/oShapeSize",
-          "CircleOverlay_0/iShapeSize",
-          "GameLives_0/iShapeSize"
+          "GameLives_0/iShapeSize",
+          "CircleOverlay_0/iShapeSize"
         ]
       },
       "LED_toggling_FSM_0_oShapeX": {
         "ports": [
           "LED_toggling_FSM_0/oShapeX",
-          "CircleOverlay_0/iShapeX",
-          "GameLives_0/iShapeX"
+          "GameLives_0/iShapeX",
+          "CircleOverlay_0/iShapeX"
         ]
       },
       "LED_toggling_FSM_0_oShapeY": {
         "ports": [
           "LED_toggling_FSM_0/oShapeY",
-          "CircleOverlay_0/iShapeY",
-          "GameLives_0/iShapeY"
+          "GameLives_0/iShapeY",
+          "CircleOverlay_0/iShapeY"
         ]
       },
       "RandomNumberGenerator_0_SelectSquare": {
@@ -1214,36 +1242,36 @@
       "RandomNumberGenerator_0_color5": {
         "ports": [
           "RandomNumberGenerator_0/color5",
-          "Video_pattern_0/Color5",
-          "GameLives_0/iColor5"
+          "GameLives_0/iColor5",
+          "Video_pattern_0/Color5"
         ]
       },
       "RandomNumberGenerator_0_color6": {
         "ports": [
           "RandomNumberGenerator_0/color6",
-          "Video_pattern_0/Color6",
-          "GameLives_0/iColor6"
+          "GameLives_0/iColor6",
+          "Video_pattern_0/Color6"
         ]
       },
       "RandomNumberGenerator_0_color7": {
         "ports": [
           "RandomNumberGenerator_0/color7",
-          "Video_pattern_0/Color7",
-          "GameLives_0/iColor7"
+          "GameLives_0/iColor7",
+          "Video_pattern_0/Color7"
         ]
       },
       "RandomNumberGenerator_0_color8": {
         "ports": [
           "RandomNumberGenerator_0/color8",
-          "Video_pattern_0/Color8",
-          "GameLives_0/iColor8"
+          "GameLives_0/iColor8",
+          "Video_pattern_0/Color8"
         ]
       },
       "RandomNumberGenerator_0_color9": {
         "ports": [
           "RandomNumberGenerator_0/color9",
-          "Video_pattern_0/Color9",
-          "GameLives_0/iColor9"
+          "GameLives_0/iColor9",
+          "Video_pattern_0/Color9"
         ]
       },
       "RandomSeedGenerator_0_Seed": {
@@ -1261,8 +1289,8 @@
       "Video_pattern_0_newFrame": {
         "ports": [
           "Video_pattern_0/newFrame",
-          "ShowColorAtRestart_0/NewFrame",
-          "CounterFrames_0/newFrame"
+          "CounterFrames_0/newFrame",
+          "ShowColorAtRestart_0/NewFrame"
         ]
       },
       "Video_pattern_0_oActive": {
@@ -1318,21 +1346,18 @@
       "clk_wiz_0_clk_out1": {
         "ports": [
           "clk_wiz_0/clk_out1",
-          "Video_timings_0/iClk",
           "rgb2dvi_0/PixelClk",
           "RandomSeedGenerator_0/Clk",
-          "ShowColorAtRestart_0/Clk",
-          "debounce_switch_5/i_Clk",
-          "debounce_switch_0/i_Clk",
-          "debounce_switch_1/i_Clk",
-          "debounce_switch_2/i_Clk",
-          "debounce_switch_3/i_Clk",
-          "CounterFrames_0/Clk",
-          "CircleOverlay_0/iClk",
-          "GameLives_0/iClk",
           "RandomNumberGenerator_0/Clk",
+          "GameLives_0/iClk",
+          "CounterFrames_0/Clk",
+          "ShowColorAtRestart_0/Clk",
+          "LED_toggling_FSM_0/iClk",
+          "CircleOverlay_0/iClk",
+          "FSMGameFiles_0/Clk",
+          "Video_timings_0/iClk",
           "Video_pattern_0/Clk",
-          "LED_toggling_FSM_0/iClk"
+          "InputVerwerking_0/Clk"
         ]
       },
       "clk_wiz_0_clk_out2": {
@@ -1341,78 +1366,46 @@
           "rgb2dvi_0/SerialClk"
         ]
       },
-      "debounce_switch_0_o_Switch": {
-        "ports": [
-          "debounce_switch_0/o_Switch",
-          "LED_toggling_FSM_0/iRst"
-        ]
-      },
-      "debounce_switch_1_o_Switch": {
-        "ports": [
-          "debounce_switch_1/o_Switch",
-          "LED_toggling_FSM_0/iPU"
-        ]
-      },
-      "debounce_switch_2_o_Switch": {
-        "ports": [
-          "debounce_switch_2/o_Switch",
-          "LED_toggling_FSM_0/iPD"
-        ]
-      },
-      "debounce_switch_3_o_Switch": {
-        "ports": [
-          "debounce_switch_3/o_Switch",
-          "LED_toggling_FSM_0/iPL"
-        ]
-      },
-      "debounce_switch_5_o_Switch": {
-        "ports": [
-          "debounce_switch_5/o_Switch",
-          "LED_toggling_FSM_0/iPR"
-        ]
-      },
       "iClk_1": {
         "ports": [
           "iClk",
           "clk_wiz_0/clk_in1"
         ]
       },
-      "iRst_0_1": {
-        "ports": [
-          "iRst",
-          "rgb2dvi_0/aRst",
-          "Video_timings_0/iRst",
-          "RandomSeedGenerator_0/Rst",
-          "ShowColorAtRestart_0/Rst",
-          "debounce_switch_0/i_Switch",
-          "CounterFrames_0/Rst",
-          "CircleOverlay_0/iRst",
-          "GameLives_0/iRst",
-          "Video_pattern_0/Rst"
-        ]
-      },
-      "i_Switch_0_1": {
-        "ports": [
-          "iPU",
-          "debounce_switch_1/i_Switch"
-        ]
-      },
-      "i_Switch_1_1": {
+      "iPD_1": {
         "ports": [
           "iPD",
-          "debounce_switch_2/i_Switch"
+          "InputVerwerking_0/PD"
         ]
       },
-      "i_Switch_2_1": {
+      "iPL_1": {
         "ports": [
           "iPL",
-          "debounce_switch_3/i_Switch"
+          "InputVerwerking_0/PL"
         ]
       },
-      "i_Switch_3_1": {
+      "iPR_1": {
         "ports": [
           "iPR",
-          "debounce_switch_5/i_Switch"
+          "InputVerwerking_0/PR"
+        ]
+      },
+      "iPU_1": {
+        "ports": [
+          "iPU",
+          "InputVerwerking_0/PU"
+        ]
+      },
+      "iRst_1": {
+        "ports": [
+          "iRst",
+          "InputVerwerking_0/Rst"
+        ]
+      },
+      "iSW1_1": {
+        "ports": [
+          "iSW1",
+          "InputVerwerking_0/SW1"
         ]
       },
       "rgb2dvi_0_TMDS_Clk_n": {

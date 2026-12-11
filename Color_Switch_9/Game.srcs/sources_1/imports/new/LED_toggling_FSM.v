@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 module LED_toggling_FSM(
-    input wire iClk, iRst, iGameOver,
+    input wire iClk, iRst, iResetGame, iGameActive,
     input wire iPU, iPD, iPL, iPR,
     output wire oLEDUp, oLEDDown, oLEDLeft, oLEDRight,
     output wire [9:0] oShapeX,
@@ -34,7 +34,7 @@ module LED_toggling_FSM(
 
 
     always @(posedge iClk) begin
-        if (iRst == 1)
+        if (iRst == 1 || iResetGame == 1)
             rFSM_Current <= S0;
         else
             rFSM_Current <= wFSM_Next;
@@ -75,11 +75,11 @@ module LED_toggling_FSM(
 
 
     always @(posedge iClk) begin
-        if (iRst == 1) begin
+        if (iRst == 1 || iResetGame == 1) begin
             rShapeX <= 10'd290;
             rShapeY <= 10'd210;
         end
-        else if (timer == 1 && !iGameOver) begin
+        else if (timer == 1 && iGameActive) begin
             case (rFSM_Current)
                 SU: if (rShapeY >= STEP)         rShapeY <= rShapeY - STEP; else rShapeY <= 10'd0;
                 SD: if (rShapeY <= MAX_Y - STEP) rShapeY <= rShapeY + STEP; else rShapeY <= MAX_Y;

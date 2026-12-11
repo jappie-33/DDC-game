@@ -42,7 +42,7 @@ output wire oHS, oVS
     );
 wire r_Enb;
 counter #(.LIM(H_totaal)) //stel de waarde tot waar hij moet tellen in voor de opgeroepe counter
-Counter_H (.iClk(iClk),.iRst(iRst),.oQ(oCountH)); //verbind de poorten van de module aan de poorten in dit design
+Counter_H (.iClk(iClk),.iRst(iRst),.iEn(1'b1),.oQ(oCountH)); //verbind de poorten van de module aan de poorten in dit design
 // Dit kan ook in een always blok als je liever werkt met een IF statement
 assign r_Enb = (oCountH == (H_totaal-1)); //de statement is 1 als oCountH=799 en dan is de enable dus ook 1
 Counter_enable #(.LIM(V_TOT)) // stel de maximale telwaarde van de verticale teller in

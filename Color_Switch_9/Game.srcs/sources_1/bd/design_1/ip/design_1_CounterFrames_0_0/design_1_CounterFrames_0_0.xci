@@ -37,7 +37,7 @@
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "../../ipshared" } ],
         "SWVERSION": [ { "value": "2025.2.1" } ],
-        "SYNTHESISFLOW": [ { "value": "OOC_HIERARCHICAL" } ]
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
       }
     },
     "boundary": {
@@ -45,6 +45,8 @@
         "newFrame": [ { "direction": "in" } ],
         "Clk": [ { "direction": "in" } ],
         "Rst": [ { "direction": "in" } ],
+        "Enable": [ { "direction": "in" } ],
+        "ResetWave": [ { "direction": "in" } ],
         "XFramesPast": [ { "direction": "out" } ]
       },
       "interfaces": {
@@ -81,5 +83,5 @@
       }
     }
   },
-  "checksum": "fbc94171"
+  "checksum": "2a99198c"
 }

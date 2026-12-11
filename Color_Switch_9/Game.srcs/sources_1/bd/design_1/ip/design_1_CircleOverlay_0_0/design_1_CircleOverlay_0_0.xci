@@ -31,13 +31,14 @@
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "../../ipshared" } ],
         "SWVERSION": [ { "value": "2025.2.1" } ],
-        "SYNTHESISFLOW": [ { "value": "OOC_HIERARCHICAL" } ]
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
       }
     },
     "boundary": {
       "ports": {
         "iClk": [ { "direction": "in" } ],
         "iRst": [ { "direction": "in" } ],
+        "iEnable": [ { "direction": "in" } ],
         "iCountH": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iCountV": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShapeX": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
@@ -52,5 +53,5 @@
       }
     }
   },
-  "checksum": "065cb911"
+  "checksum": "34b91852"
 }

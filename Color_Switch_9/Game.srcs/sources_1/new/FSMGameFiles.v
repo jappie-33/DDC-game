@@ -21,10 +21,11 @@
 
 
 module FSMGameFiles(
-input [1:0] lives,
+input iGameOver,
 input StartReset,Clk,Rst,
 output reg [1:0] state,
-output reg resetLives
+output reg resetLives,
+output wire oGameActive
     );
 localparam  [1:0] S1 = 1, S2 = 2 , S3 =0;
 reg [1:0] nextState;
@@ -35,22 +36,29 @@ always @(posedge Clk) begin
         state <= nextState;
 end
 always @(*) begin
+    nextState  = state;
+    resetLives = 1'b0;
     case(state)
         S1: begin
             if( StartReset == 1)begin
                  nextState = S2;
-                 resetLives = 1;
+                 resetLives = 1'b1;
             end
         end
         S2: begin
-            if(lives == 0) nextState = S3;
+            if(iGameOver == 1) nextState = S3;
         end
         S3: begin
             if(StartReset == 1)begin 
                 nextState = S2;
-                resetLives = 1;
+                resetLives = 1'b1;
             end 
-        end 
+        end
+        default: begin
+            nextState  = S1;
+            resetLives = 1'b0;
+        end
     endcase
 end
+assign oGameActive = (state == S2);
 endmodule

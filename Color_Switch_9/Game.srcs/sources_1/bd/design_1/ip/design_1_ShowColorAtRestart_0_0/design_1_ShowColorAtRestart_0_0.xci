@@ -37,13 +37,14 @@
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "../../ipshared" } ],
         "SWVERSION": [ { "value": "2025.2.1" } ],
-        "SYNTHESISFLOW": [ { "value": "OOC_HIERARCHICAL" } ]
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
       }
     },
     "boundary": {
       "ports": {
         "NewWave": [ { "direction": "in" } ],
         "Rst": [ { "direction": "in" } ],
+        "iResetGame": [ { "direction": "in" } ],
         "Clk": [ { "direction": "in" } ],
         "NewFrame": [ { "direction": "in" } ],
         "ShowColor": [ { "direction": "out" } ]
@@ -82,5 +83,5 @@
       }
     }
   },
-  "checksum": "d5a4b33e"
+  "checksum": "e74f9768"
 }

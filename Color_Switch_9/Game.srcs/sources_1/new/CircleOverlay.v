@@ -21,7 +21,7 @@
 
 
 module CircleOverlay(
-    input wire iClk, iRst,
+    input wire iClk, iRst, iEnable,
     input wire [9:0]iCountH,
     input wire [9:0]iCountV,
     input wire [9:0]iShapeX,
@@ -70,7 +70,7 @@ end
     assign SignalH = diffX * diffX;
     assign SignalV = diffY * diffY;
     always @(*) begin
-        if(SignalSum <= (ShapeSize_Delayed/2) * (ShapeSize_Delayed/2)) begin
+        if(iEnable && (SignalSum <= (ShapeSize_Delayed/2) * (ShapeSize_Delayed/2))) begin
             oRed   = 8'd0;
             oGreen = 8'd0;
             oBlue  = 8'd0;

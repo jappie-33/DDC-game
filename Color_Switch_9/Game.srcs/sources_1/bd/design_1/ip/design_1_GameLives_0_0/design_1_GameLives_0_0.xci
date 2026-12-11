@@ -31,14 +31,16 @@
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "../../ipshared" } ],
         "SWVERSION": [ { "value": "2025.2.1" } ],
-        "SYNTHESISFLOW": [ { "value": "OOC_HIERARCHICAL" } ]
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
       }
     },
     "boundary": {
       "ports": {
         "iRst": [ { "direction": "in" } ],
+        "iResetLives": [ { "direction": "in" } ],
         "iClk": [ { "direction": "in" } ],
         "iCheck": [ { "direction": "in" } ],
+        "iGameActive": [ { "direction": "in" } ],
         "iShapeX": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShapeY": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShapeSize": [ { "direction": "in", "size_left": "5", "size_right": "0" } ],
@@ -57,5 +59,5 @@
       }
     }
   },
-  "checksum": "1178c0fb"
+  "checksum": "ac519f2b"
 }

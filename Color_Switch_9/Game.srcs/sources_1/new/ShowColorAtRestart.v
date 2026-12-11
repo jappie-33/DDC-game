@@ -25,13 +25,13 @@ parameter LIM =120,
 parameter N = $clog2(LIM-1)
 )
 (
-input NewWave,Rst,Clk,NewFrame,
+input NewWave,Rst,iResetGame,Clk,NewFrame,
 output reg ShowColor
     );
 reg [N-1:0] counter;
 always @(posedge Clk)
 begin
-if (Rst) begin
+if (Rst || iResetGame) begin
     counter <=0;
     ShowColor <= 1;
     end

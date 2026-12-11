@@ -25,19 +25,19 @@ parameter LIM = 180,
 parameter N = $clog2(LIM-1)
 )
 (
-input newFrame,Clk,Rst,
+input newFrame,Clk,Rst,Enable,ResetWave,
 output XFramesPast
 );
 reg [N-1:0] counter;
 always @ (posedge Clk)
 begin
-if (Rst == 1)
+if (Rst == 1 || ResetWave == 1)
     counter <=0;
-else if (newFrame)
+else if (Enable && newFrame)
     if(counter == LIM - 1)
         counter <= 0;
     else    
         counter <= counter + 1;
 end
-assign XFramesPast = newFrame && counter == LIM - 1;
+assign XFramesPast = Enable && newFrame && counter == LIM - 1;
 endmodule
