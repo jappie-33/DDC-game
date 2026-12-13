@@ -42,5 +42,5 @@ wire Sw1Debounced;
     debounce_switch db_pd  (.i_Clk(Clk), .i_Switch(PD),  .o_Switch(oPD));
     debounce_switch db_pl  (.i_Clk(Clk), .i_Switch(PL),  .o_Switch(oPL));
     debounce_switch db_pr  (.i_Clk(Clk), .i_Switch(PR),  .o_Switch(oPR));
-    SwitchToButton u_sw1_to_btn (.Switch(Sw1Debounced),.Clk(Clk),.Rst(iRst),.Button(oStartReset));
+    SwitchToButton u_sw1_to_btn (.Switch(Sw1Debounced),.Clk(Clk),.Rst(Rst),.Button(oStartReset));
 endmodule

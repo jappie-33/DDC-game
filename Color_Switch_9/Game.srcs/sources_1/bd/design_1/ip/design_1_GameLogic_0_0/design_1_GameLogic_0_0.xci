@@ -1,14 +1,14 @@
 {
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
-    "xci_name": "design_1_GameLives_0_0",
-    "cell_name": "GameLives_0",
-    "component_reference": "xilinx.com:module_ref:GameLives:1.0",
+    "xci_name": "design_1_GameLogic_0_0",
+    "cell_name": "GameLogic_0",
+    "component_reference": "xilinx.com:module_ref:GameLogic:1.0",
     "ip_revision": "1",
-    "gen_directory": "../../../../../../Game.gen/sources_1/bd/design_1/ip/design_1_GameLives_0_0",
+    "gen_directory": "../../../../../../Game.gen/sources_1/bd/design_1/ip/design_1_GameLogic_0_0_1",
     "parameters": {
       "component_parameters": {
-        "Component_Name": [ { "value": "design_1_GameLives_0_0", "resolve_type": "user", "usage": "all" } ]
+        "Component_Name": [ { "value": "design_1_GameLogic_0_0", "resolve_type": "user", "usage": "all" } ]
       },
       "project_parameters": {
         "ARCHITECTURE": [ { "value": "zynq", "resolve_type": "generated", "usage": "all" } ],
@@ -27,7 +27,7 @@
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
         "IPREVISION": [ { "value": "1" } ],
         "MANAGED": [ { "value": "TRUE" } ],
-        "OUTPUTDIR": [ { "value": "../../../../../../Game.gen/sources_1/bd/design_1/ip/design_1_GameLives_0_0" } ],
+        "OUTPUTDIR": [ { "value": "../../../../../../Game.gen/sources_1/bd/design_1/ip/design_1_GameLogic_0_0_1" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "../../ipshared" } ],
         "SWVERSION": [ { "value": "2025.2.1" } ],
@@ -36,28 +36,30 @@
     },
     "boundary": {
       "ports": {
-        "iRst": [ { "direction": "in" } ],
-        "iResetLives": [ { "direction": "in" } ],
         "iClk": [ { "direction": "in" } ],
-        "iCheck": [ { "direction": "in" } ],
-        "iGameActive": [ { "direction": "in" } ],
+        "iRst": [ { "direction": "in" } ],
+        "iStartReset": [ { "direction": "in" } ],
+        "iNewFrame": [ { "direction": "in" } ],
         "iShapeX": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShapeY": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShapeSize": [ { "direction": "in", "size_left": "5", "size_right": "0" } ],
-        "iColor1": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iColor2": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iColor3": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iColor4": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iColor5": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iColor6": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iColor7": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iColor8": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iColor9": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "iSelectSquare": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "oLEDs": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
-        "oGameOver": [ { "direction": "out" } ]
+        "oState": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
+        "oGameActive": [ { "direction": "out" } ],
+        "oResetGame": [ { "direction": "out" } ],
+        "oDisplayColor": [ { "direction": "out" } ],
+        "oColor1": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oColor2": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oColor3": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oColor4": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oColor5": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oColor6": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oColor7": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oColor8": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oColor9": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oSelectSquare": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oLEDs": [ { "direction": "out", "size_left": "3", "size_right": "0" } ]
       }
     }
   },
-  "checksum": "ac519f2b"
+  "checksum": "14e2a063"
 }
